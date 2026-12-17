@@ -210,10 +210,26 @@ def _avg(g):
     return hu(r.mean(), 2) if len(r) else None
 
 
+# 分销/营销内容的识别（2026-12-17：旅行社、分销账号发的“参考价格”“春节航次价格”被当成了消费者声音；Gemini 复审补充特征词）
+SELLER_RX = re.compile(r"参考价|价格表|报价|元/人|/人起|\d{3,}元?起|立减|特价|尾单|秒杀|抢购|下单|报名|预订|预定|订购|咨询(?:热线|电话|请)|私信|私聊|加[vV微]|[vV][xX]|微信号|"
+                       r"客服电话|电话[:：]|热线|联系我|欢迎咨询|名额|余位|团期|班期|出团|代办|旅行社|旅游顾问|航次及价格|航次价格|价格全曝光|船期表|航期|评论区扣|拿行程|"
+                       r"旅游推荐官|旅行推荐官|中老年团|小编|粉丝专享|专享福利|一价全含|一价全包")
+NOISE_RX = re.compile(r"招聘|五险一金|朝九晚五|千元/月|[0-9]千-[0-9]+千|包吃住|诚聘|岗位职责|任职要求")   # 招聘启事等与口碑无关的内容
+
+
+def is_seller(x) -> bool:
+    return bool(SELLER_RX.search(str(x.get("t") if "t" in x else x.get("text") or "")))
+
+
+def is_noise(x) -> bool:
+    return bool(NOISE_RX.search(str(x.get("t") if "t" in x else x.get("text") or "")))
+
+
 def ship_table(D: WeekData) -> list[dict]:
     rows = []
     w, p = D.win(D.W), D.win(D.P)
-    sw, sp = w[w.brand == SELF], p[p.brand == SELF]
+    nonoff = lambda g: g[~g.account_type.fillna("").str.contains("官方")]     # 分船的“全平台提及/互动”不含官方发布（Gemini 复审）
+    sw, sp = nonoff(w[w.brand == SELF]), nonoff(p[p.brand == SELF])
     for sh in SHIPS:
         core = sh.replace("号", "")
         m = lambda df: df[df.ships.fillna("").str.contains(core) | df.t.str.contains(core)]
@@ -301,6 +317,7 @@ def self_candidates(D: WeekData) -> list[dict]:
 def positive_candidates(D: WeekData, k=24) -> list[dict]:
     w = D.win(D.W)
     a = w[(w.brand == SELF) & (w.sentiment == "正面")]
+    a = a[~a.account_type.fillna("").str.contains("官方") & ~a.t.str.contains(NOISE_RX) & ~(a.platform.isin(CONTENT) & a.t.str.contains(SELLER_RX))]   # 好评亮点只要消费者原声（Gemini 复审：混进了分销广告和招聘启事）
     staff = a[a.t.str.contains(r"管家|领班|服务员|经理|主管|NPC|小姐姐|小哥|[一-龥]{2,3}(?:管家|领班)", regex=True)]
     top = a[a.platform.isin(CONTENT)].sort_values("engagement", ascending=False).head(10)
     rest = a[a.platform.isin(OTA)].sort_values("likes", ascending=False).head(8)
@@ -452,7 +469,8 @@ def comments_under(D: WeekData, post_item_ids: list[str], k=8) -> list[dict]:
     """帖子下的一级评论（按点赞排序）。"""
     if not post_item_ids or "parent_id" not in D.it:
         return []
-    c = D.it[(D.it.source_type == "评论区") & D.it.parent_id.isin(post_item_ids)].sort_values("likes", ascending=False).head(k)
+    c = D.win(D.W)                                       # 只要本周的评论（Gemini 复审：12 月的帖子下混进了 2—6 月的旧评论）
+    c = c[(c.source_type == "评论区") & c.parent_id.isin(post_item_ids)].sort_values("likes", ascending=False).head(k)
     return [dict(platform=r.platform, date=str(r.date)[:10], likes=int(r.likes or 0), text=str(r.t)[:120], sentiment=r.sentiment) for r in c.itertuples()]
 
 
@@ -460,9 +478,9 @@ def hot_comments(D: WeekData, brand=SELF, k=12) -> list[dict]:
     """本周该品牌帖子下点赞最高的评论（评论区观点）。"""
     w = D.win(D.W)
     posts = w[(w.brand == brand) & (w.source_type == "内容")].item_id.tolist()
-    c = D.it[(D.it.source_type == "评论区") & D.it.parent_id.isin(posts)] if posts and "parent_id" in D.it else D.it.iloc[0:0]
-    c = c.sort_values(["likes", "engagement"], ascending=False).head(k)
-    return [item_view(r, f"h{i + 1}", 200) | {"likes": int(r.get("likes") or 0)} for i, (_, r) in enumerate(c.iterrows())]
+    c = w[(w.source_type == "评论区") & w.parent_id.isin(posts)] if posts and "parent_id" in w else w.iloc[0:0]      # 只要本周的评论
+    c = c[~c.t.str.contains(NOISE_RX)].sort_values(["likes", "engagement"], ascending=False)
+    return [item_view(r, f"h{i + 1}", 200) | {"likes": int(r.get("likes") or 0)} for i, (_, r) in enumerate(c.head(k).iterrows())]
 
 
 def competitor_key_reviews(D: WeekData, per=3) -> list[dict]:
@@ -607,7 +625,6 @@ def competitor_voices(D: WeekData, low_per=2, high_per=1) -> list[dict]:
         cw = D.ctrip_win(D.W, b)
         if not len(cw):
             continue
-        low = cw[cw.r < 4.0].sort_values(["r", "likes"], ascending=[True, False]).head(low_per)
         bad = dissat_mask(cw) | (cw.r < 3.0)
         low = cw[bad].sort_values(["r", "likes"], ascending=[True, False]).head(low_per)                 # 痛点：文字写出不满（低分优先）
         bad = bad | cw.t.str.contains(r"咸|辣|油腻|太少|不足|问题|抱怨|吐槽|拥挤|排队|嘈杂|不方便|没有|可惜|但是|不过", regex=True)
@@ -621,12 +638,15 @@ def competitor_voices(D: WeekData, low_per=2, high_per=1) -> list[dict]:
 RISKWORDS = r"滑倒|摔|跌|受伤|骨折|安全|隐患|危险|凸起|油腻|湿滑|中毒|拉肚子|投诉|维权|欺诈|骗|宣传不符|与宣传|差距大|落差|退款"
 
 
-def focus_clip(t, n=200, pat=RISKWORDS) -> str:
-    """长文围绕风险或不满关键词截取（评审：竞品二级事件从开头截取，丢掉了安全隐患原话）。"""
+SAFETY = r"滑倒|摔|跌倒|受伤|骨折|碰伤|磕伤|安全|隐患|危险|凸起|湿滑|中毒|拉肚子|变质|异味"
+
+
+def focus_clip(t, n=200, pat=RISKWORDS, first=SAFETY) -> str:
+    """长文围绕风险或不满关键词截取（评审：竞品二级事件从开头截取，丢掉了安全隐患原话）；安全、卫生类词优先于一般不满词（Gemini 复审：先命中“落差”截丢了摔伤原话）。"""
     t = re.sub(r"\s+", " ", str(t or "")).strip()
     if len(t) <= n:
         return t
-    m = re.search(pat, t) or re.search(DISSAT, t)
+    m = (re.search(first, t) if first else None) or re.search(pat, t) or re.search(DISSAT, t)
     if not m:
         return clip(t, n)
     start = max(t.rfind(ch, 0, m.start()) for ch in "。！？；!?;\n") + 1
@@ -645,16 +665,13 @@ def name_clip(t, name, n=90) -> str:
     return ("…" if start > 0 else "") + clip(t[start:], n)
 
 
-# 分销/营销内容的识别（2026-12-17：旅行社、分销账号发的“参考价格”“春节航次价格”被当成了消费者声音）
-SELLER_RX = re.compile(r"参考价|价格表|报价|元/人|/人起|人起|立减|特价|尾单|秒杀|抢购|下单|报名|预订|预定|订购|咨询(?:热线|电话|请)|私信|私聊|加[vV微]|[vV][xX]|微信号|客服电话|电话[:：]|热线|联系我|欢迎咨询|名额|余位|团期|班期|出团|代办|旅行社|旅游顾问")
-
-
 def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -> dict:
     """“舆情内容分析”的材料（2026-12-17 业主：舆情监测的核心是看舆情表达了什么）：
     本周世纪相关的非官方内容——各社交平台帖子（按互动）、评论区评论（按点赞）、交易平台点评（先低分、再按篇幅）；官方账号发布单列并附其下评论。"""
     w = D.win(D.W)
     a = w[w.brand == SELF]
     off = a.account_type.fillna("").str.contains("官方")
+    a = a[~a.t.str.contains(NOISE_RX)]
     soc = a[a.platform.isin(CONTENT) & ~off]
     posts = soc[soc.source_type == "内容"].sort_values("engagement", ascending=False).head(k_posts)
     coms = a[a.platform.isin(CONTENT) & (a.source_type == "评论区")].sort_values("likes", ascending=False).head(k_comments)
@@ -668,7 +685,7 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
         for _, x in df.iterrows():
             v = item_view(x, f"v{len(voices) + 1}", 220)
             v["who"] = x.get("account_type") or ("消费者" if x.get("platform") in OTA else "用户")
-            if x.get("platform") in CONTENT and x.get("source_type") == "内容" and SELLER_RX.search(str(x.get("t") or "")):
+            if x.get("platform") in CONTENT and x.get("source_type") == "内容" and is_seller(x):
                 v["who"] = "分销/营销账号"
             v["likes"] = int(x.get("likes") or 0)
             voices.append(v)

@@ -218,3 +218,12 @@ def test_voices_validation(monkeypatch):
     assert t1["ids"] == ["v1"] and [q["text"] for q in t1["原话"]] == ["到底值不值"]
     assert t2["概述"] == "" and t2["原话"][0]["text"] == "吃饭要靠抢"       # 建议句丢弃，原话保留
     assert out["提问"][0]["问题"] == "传奇号是否值这个价"
+
+
+def test_direction_check():
+    """比较方向写反的句子丢弃（Gemini 两轮复审：“玩乐4.56低于长航4.40”）。"""
+    import narrative as NA
+    assert not NA.direction_ok("世纪邮轮玩乐4.56，低于长航（4.40）、重轮（4.40）")
+    assert not NA.direction_ok("世纪住宿4.67高于美维5.00")
+    assert NA.direction_ok("世纪邮轮玩乐4.56，低于美维（4.75）、总统（4.67），高于长航（4.40）")
+    assert NA.direction_ok("年内低分占比1.7%，排第2")

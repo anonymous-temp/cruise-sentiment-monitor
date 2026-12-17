@@ -330,6 +330,7 @@ class Doc:
         for j, h in enumerate(headers):
             self.cell(t.rows[0].cells[j], h, header=True, size=8.5)
         no_split(t.rows[0])
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))     # 跨页时续页重复表头
         for i, row in enumerate(rows):
             hl = bool(highlight) and row and str(row[0]).startswith(highlight)
             fill = HL if hl else (ROWALT if i % 2 else None)
@@ -337,9 +338,15 @@ class Doc:
                 self.cell(t.rows[i + 1].cells[j], v, center=j >= center_from and j not in left, size=size, bold=hl, color=BURG if hl else INK, fill=fill,
                           anchor=(anchors[i] if anchors and j == 0 and i < len(anchors) else ""))
             no_split(t.rows[i + 1])
-        for c in t.rows[0].cells:
-            for p in c.paragraphs:
-                p.paragraph_format.keep_with_next = True
+        for row in (t.rows[0], t.rows[-1]):             # 表头不与首行分离；末行与表注不分离
+            for c in row.cells:
+                for p in c.paragraphs:
+                    p.paragraph_format.keep_with_next = True
+        if len(t.rows) <= 8:                              # 短表整体不跨页（Gemini 复审：最后一行孤行掉到下一页）
+            for row in t.rows:
+                for c in row.cells:
+                    for p in c.paragraphs:
+                        p.paragraph_format.keep_with_next = True
         return t
 
     def image(self, path, cm=16.2):

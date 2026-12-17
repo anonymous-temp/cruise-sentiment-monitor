@@ -188,7 +188,7 @@ def topics(out, series):
     ax.set_yticks(y)
     ax.set_yticklabels([x["topic"] for x in s], fontsize=8.5)
     ax.set_xlim(0, max(left) * 1.9 + 1)
-    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.set_xticks(range(0, int(max(left)) + 1))           # 刻度只到最大条数（右侧留白给编号）
     ax.tick_params(axis="x", labelsize=7)
     ax.legend(fontsize=7, frameon=False, loc="lower right")
     ax.set_title("不满与待改进按话题（条数，按层级堆叠；条末为编号与船）", fontsize=9.5, color=NAVY, loc="left")

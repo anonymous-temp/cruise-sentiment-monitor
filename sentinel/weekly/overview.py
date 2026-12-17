@@ -308,7 +308,7 @@ def p_bright(A, staff, C, brands, comp_l2_rows, names, byid) -> str:
     parts = []
     st = [s for s in (staff or []) if s.get("ids")][:3]
     if st:
-        parts.append("、".join(f"{'、'.join(dict.fromkeys(ship_of(byid[i]) for i in s['ids'] if i in byid))}{s.get('岗位') or ''}{s['姓名']}被点名表扬{len(s['ids'])}次" for s in st))
+        parts.append("员工点名集中在" + "、".join(f"{'、'.join(dict.fromkeys(ship_of(byid[i]) for i in s['ids'] if i in byid))}{s.get('岗位') or ''}{s['姓名']}（{len(s['ids'])}次）" for s in st))
     names_ = [x["姓名"] for x in st] + [a_ for x in st for a_ in (x.get("别名") or [])]
     sid = {i for x in st for i in x["ids"]}
     tops = [r["title"] for r in (C.get("机会TOP3") or []) if not any(nm in r["title"] for nm in names_) and not (set(r.get("ids") or []) & sid)][:2]   # 已列出的员工不再重复
