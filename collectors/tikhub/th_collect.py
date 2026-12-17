@@ -248,7 +248,8 @@ class Runner:
         max_comments = max(0, int(cfg.get("max_comments_per_run", cs.get("max_posts_per_platform_run", 6))))
         min_c = int(cs.get("min_post_comments", 1))
 
-        batches = _pgy_search_batches(qs, words_per_call)
+        tw = (cfg.get("tier_keywords") or {}).get(str(tier))
+        batches = [[w] for w in tw] if tw else _pgy_search_batches(qs, words_per_call)[:max(1, int(cfg.get("max_keywords", 10)))]
         now = C.now()
         since = now - dt.timedelta(hours=since_h)
         rid = self.store.start_run(C.LEDGER["xhs"], since.isoformat(timespec="seconds"), now.isoformat(timespec="seconds"))

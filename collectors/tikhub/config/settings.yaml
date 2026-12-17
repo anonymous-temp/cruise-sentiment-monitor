@@ -88,8 +88,11 @@ plan:
 # 小红书 app_v2 搜索全失败时的蒲公英兜底（get_content_square + get_note_detail + get_note_comments）
 xhs_pgy_fallback:
   enabled: true
-  words_per_call: 5             # 每次 get_content_square 逗号拼接的词数上限
-  max_pages: 3                  # 每批词最多翻页数（每榜最多 100 条）
+  words_per_call: 1             # 2026-12-17 实测：多个词用逗号拼在一次查询里几乎不返回结果，单词查询返回 34 条，所以每次只查一个词
+  max_pages: 1                  # 每个词一页（34 条近 7 日热门）
+  max_keywords: 10              # 每档最多查几个词（每词 0.02 美元）
+  tier_keywords:                # 指定每档兜底用的词；不写则从该档查询里取品牌/船名/行业词（受 max_keywords 限制）
+    "1": [世纪游轮, 世纪邮轮, 三峡游轮]
   page_size: 34
   date_range: 7                 # 近 7 日热门笔记
   biz_type: 1
