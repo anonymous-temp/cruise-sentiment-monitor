@@ -67,7 +67,7 @@ def subscore_compare(subs):
     return out
 
 
-def abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w) -> dict:
+def abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w, V_intents=None, V_xhsidx=None) -> dict:
     """交给模型写摘要的事实（全部由程序算好；模型只做归纳与判断）。"""
     wk = sorted([r for r in brands if r["携程点评"] >= 5 and r["本周均分"] is not None], key=lambda r: -r["本周均分"])
     me = next((i for i, r in enumerate(wk, 1) if r["key"] == DA.SELF), None)
@@ -90,7 +90,9 @@ def abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp
                 年内均分排名=tw.get("avg_rank"), 年内低分占比排名=tw.get("low_rank"), 品牌数=tw.get("brands"),
                 竞品一级二级事件=[dict(品牌=c["brand"], 船=c["ship"], 问题=c["subtype"], 等级=c["risk_level"], 小节=c.get("sec", "")) for c in comp_l2_rows],
                 竞品本周低分点评={r["品牌"]: r["低分点评"] for r in brands if r["key"] != DA.SELF and r["低分点评"]}),
-        上周=dict(综合评分=prev_hist.get("total"), 事项=[i.get("title") for i in prev_hist.get("issues") or []], 议题=prev_hist.get("topics") or []))
+        上周=dict(综合评分=prev_hist.get("total"), 事项=[i.get("title") for i in prev_hist.get("issues") or []], 议题=prev_hist.get("topics") or []),
+        消费者搜索联想词={k: [w["词"] for w in v] for k, v in (V_intents or {}).items()},
+        小红书搜索热度=V_xhsidx or [])
 
 
 def coverage_note(D, V) -> str:
@@ -159,6 +161,10 @@ def build(asof: str, ai: bool = True, out_dir: str = OUT) -> dict:
     ships = DA.ship_table(D)
     subs, ship_subs, tours, replies = DA.subscore_table(D), DA.ship_subscores(D), DA.tour_types(D), DA.reply_rates(D)
     ship_y, offsplit, hotl, idxw = DA.ship_ytd(D), DA.official_split(D), DA.hotlist_week(D), DA.index_week(D)
+    comp_words = [names.get(b, b) for b in DA.COMP]
+    search_int = DA.search_intents(D)
+    xhsidx = DA.xhs_index_week(D, ["世纪游轮", "三峡游轮", "长江游轮"] + comp_words)
+    wbtop = DA.weibo_topics_week(D)
     for r in brands:
         r["回复率"] = replies.get(r["key"], {})
     cats_w, cats_p = DA.system_categories(D, W), DA.system_categories(D, P)
@@ -252,7 +258,7 @@ def build(asof: str, ai: bool = True, out_dir: str = OUT) -> dict:
                 "舆情焦点": fb["【舆情内容】"], "问题与风险": fb["【问题聚焦】"],
                 "亮点": fb["【亮点与对标】"].split("。对标：")[0] + "。", "竞品": ("对标：" + fb["【亮点与对标】"].split("。对标：")[1]) if "。对标：" in fb["【亮点与对标】"] else ""}
     secs = {e["sec"] for e in issues if e.get("sec")} | {c["sec"] for c in comp_l2_rows if c.get("sec")} | {"2.1", "2.2", "4.1", "4.2", "4.3"}
-    AB = NA.abstract(abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w), 
+    AB = NA.abstract(abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w, search_int, xhsidx), 
                      [x["text"] for x in dissat + positives] + [x["text"] for x in vm["voices"]], len(order)) if ai else {}
     abstract = [(k, OV.linkify(AB[k], order, secs) if AB.get(k) else fallback[k]) for k in NA.ABS_KEYS if AB.get(k) or fallback[k]]
 
@@ -270,7 +276,7 @@ def build(asof: str, ai: bool = True, out_dir: str = OUT) -> dict:
                    复核问题=[dict(大类=x.get("大类"), 问题=x.get("问题"), 平台=x["platform"], 船=x.get("ship"), 评分=x.get("rating")) for x in dissat],
                    内容意图={f"{a}|{b}": n for (a, b), n in intents.items()}, 核心发现={k: C[k] for k in ("风险TOP3", "机会TOP3", "判断")},
                    事项=[dict(标题=i["title"], 类型=i["kind"], 条数=len(i["items"])) for i in issues], 竞品对标=K["对标结论"], 品牌对标表=brand_rows_ai,
-                   分项评分=subs, 分项对比=sub_cmp, 世纪分船分项评分=ship_subs, 出游类型=tours, 评论区热门评论=hot, 商家回复=replies, 热榜=hotl, 抖音热度=idxw,
+                   分项评分=subs, 分项对比=sub_cmp, 世纪分船分项评分=ship_subs, 出游类型=tours, 评论区热门评论=hot, 商家回复=replies, 热榜=hotl, 抖音热度=idxw, 小红书搜索热度=xhsidx, 微博话题=wbtop,
                    员工点名=[dict(姓名=s["姓名"], 岗位=s["岗位"], 次数=len(s["ids"])) for s in staff],
                    世纪官方与高互动内容=official, 消费者提问=questions, 上周事项=prev_hist.get("issues", []))
     M = NA.summary(payload, texts) if ai else NA.empty_summary()
@@ -840,6 +846,13 @@ def render_voices(doc, V, tmp):
         for q in V2["提问"]:
             x = byv[q["id"]]
             doc.bullet(f"「{DA.clip(x['text'], 70)}」（{src(x)}）", lead=f"【{q['问题']}】")
+    its_ = V.get("search_int") or {}
+    if its_:
+        k += 1
+        doc.h2(f"1.{k}  消费者在搜什么")
+        for kw, ws in its_.items():
+            doc.bullet("、".join(w["词"].replace(kw, "…" if w["词"] != kw else kw) + ("（新）" if w["新出现"] else "") for w in ws), lead=f"小红书搜“{kw}”时的联想词：")
+        doc.para("联想词反映消费者在这个平台上的高频搜索组合（如路线、船名、价格、招聘），“（新）”为较上周新出现。", size=9.5, color="5C5854", first_line=0)
     if vm["official"]:
         k += 1
         doc.h2(f"1.{k}  官方内容与用户反应")
@@ -877,7 +890,17 @@ def render_voices(doc, V, tmp):
                   [[x["关键词"], x["指标"], f"{x['本周日均']:,.0f}", f"{x['本周峰值']:,.0f}", f"{x['上周日均']:,.0f}" if x["上周日均"] is not None else "—"] for x in V["idxw"]],
                   [3.4, 3.2, 3.2, 3.2, 3.2], highlight="", size=7.8)
         doc.tcap("抖音第三方热度（非抖音官方指数）")
-    if M["热度说明"] and (V["hotl"] or V["idxw"]):
+    if V.get("xhsidx"):
+        doc.table(["关键词", "小红书搜索指数·本周日均", "上周日均", "小红书新增笔记·本周日均", "上周日均"],
+                  [[r["关键词"], fmt(r["搜索本周日均"]), fmt(r["搜索上周日均"]), fmt(r["笔记本周日均"]), fmt(r["笔记上周日均"])] for r in V["xhsidx"][:12]],
+                  [3.2, 3.6, 2.4, 3.6, 2.4], highlight="世纪", size=7.6)
+        doc.tcap("小红书关键词搜索热度（蒲公英口径；世纪与行业词、竞品品牌词对照）")
+    if V.get("wbtop"):
+        doc.table(["微博话题", "累计阅读", "累计讨论", "本周新增阅读"],
+                  [[r["话题"], f"{r['阅读']:,}", f"{r['讨论']:,}", f"{r['本周新增阅读']:,}" if r["本周新增阅读"] is not None else "—"] for r in V["wbtop"]],
+                  [7.0, 3.2, 3.2, 3.6], highlight="", size=7.6)
+        doc.tcap("微博上与世纪游轮相关的话题（累计数，自话题创建起）")
+    if M["热度说明"] and (V["hotl"] or V["idxw"] or V.get("xhsidx")):
         doc.para(M["热度说明"], size=10.5)
 
 

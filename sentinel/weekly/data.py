@@ -705,3 +705,73 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
     n_seller = sum(1 for v in voices if v["who"] == "分销/营销账号")
     return dict(voices=voices, official=official, n_seller=n_seller, n_posts=int(len(soc[soc.source_type == "内容"])), n_comments=int(len(coms)),
                 n_ota=int(len(a[a.platform.isin(OTA)])), n_official=int(len(a[a.platform.isin(CONTENT) & off & (a.source_type == "内容")])))
+
+
+# ---------------------------------------------------------------- 信号指标（2026-12-17 起：run_tikhub.py signals 每日采集）
+def search_intents(D: WeekData, keywords=("世纪游轮", "三峡游轮")) -> dict:
+    """小红书搜索联想词（消费者在搜什么）：本周内最近一次快照；与上周最近一次快照比，标出新出现的词。"""
+    try:
+        s = _q(collect_db(), "select date, platform, keyword, rank, suggestion from search_suggest where platform='xhs' and date between ? and ?", (D.P.start, D.W.end))
+    except Exception:
+        return {}
+    out = {}
+    for kw in keywords:
+        g = s[s.keyword == kw] if len(s) else s
+        if not len(g):
+            continue
+        cur = g[g.date >= D.W.start]
+        if not len(cur):
+            continue
+        last = cur[cur.date == cur.date.max()].sort_values("rank")
+        prev = g[g.date <= D.P.end]
+        prevw = set(prev[prev.date == prev.date.max()].suggestion) if len(prev) else set()
+        out[kw] = [dict(词=r.suggestion, 新出现=bool(prevw) and r.suggestion not in prevw) for r in last.itertuples()][:12]
+    return out
+
+
+def xhs_index_week(D: WeekData, keywords=None) -> list[dict]:
+    """小红书关键词搜索指数与笔记数（蒲公英）：本周日均与上周日均。"""
+    try:
+        d = _q(collect_db(), "select date, keyword, metric, value from index_daily where provider='xhs_pgy' and value is not null and date between ? and ?", (D.P.start, D.W.end))
+    except Exception:
+        return []
+    out = []
+    if not len(d):
+        return out
+    d["value"] = pd.to_numeric(d.value, errors="coerce")
+    for kw, g in d[d.metric.isin(["小红书搜索指数", "小红书笔记数"])].groupby("keyword"):
+        if keywords and kw not in keywords:
+            continue
+        row = {"关键词": kw}
+        for m, k in (("小红书搜索指数", "搜索"), ("小红书笔记数", "笔记")):
+            x = g[g.metric == m]
+            a, b = x[x.date >= D.W.start], x[x.date <= D.P.end]
+            row[f"{k}本周日均"] = hu(a.value.mean(), 0) if len(a) else None
+            row[f"{k}上周日均"] = hu(b.value.mean(), 0) if len(b) else None
+            row[f"{k}天数"] = len(a)
+        if row["搜索本周日均"] is not None or row["笔记本周日均"] is not None:
+            out.append(row)
+    return sorted(out, key=lambda r: -(r["搜索本周日均"] or 0))
+
+
+def weibo_topics_week(D: WeekData, k=6) -> list[dict]:
+    """微博品牌相关话题的累计阅读量与讨论量（本周最近一次快照；有上周快照时给出增量）。"""
+    try:
+        t = _q(collect_db(), "select date, topic, read_count, discuss_count, keyword from topic_stats where platform='weibo' and date between ? and ?", (D.P.start, D.W.end))
+    except Exception:
+        return []
+    if not len(t):
+        return []
+    cur = t[t.date >= D.W.start]
+    if not len(cur):
+        return []
+    last = cur[cur.date == cur.date.max()]
+    prev = t[t.date <= D.P.end]
+    prev = prev[prev.date == prev.date.max()] if len(prev) else prev
+    pm = {r.topic: r for r in prev.itertuples()} if len(prev) else {}
+    out = []
+    for r in last.sort_values("read_count", ascending=False).itertuples():
+        p = pm.get(r.topic)
+        out.append(dict(话题=f"#{r.topic}#", 关键词=r.keyword, 阅读=int(r.read_count or 0), 讨论=int(r.discuss_count or 0),
+                        本周新增阅读=(int(r.read_count or 0) - int(p.read_count or 0)) if p is not None else None))
+    return out[:k]
