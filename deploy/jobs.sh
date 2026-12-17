@@ -63,6 +63,7 @@ case "$JOB" in
       step tikhub_t3 "$PY" "$TIKHUB" run --tier 3 --since-hours 168 --no-hotlist
       step accounts_fetch "$PY" "$TIKHUB" accounts fetch
       [ "$(date +%u)" = 1 ] && step index_extras "$PY" "$TIKHUB" index-extras --brands-probe
+      [ "$(date +%u)" = 1 ] && step signals "$PY" "$TIKHUB" signals      # 周一：小红书搜索指数（返回近3个月逐日）、搜索联想词、微博话题量，赶在 09:00 周报前；约 0.7 美元/周
     }
     for prov in ${CRUISE_INDEX_PROVIDERS//,/ }; do step "index_$prov" "$PY" collectors/index/run_index.py crawl --provider "$prov" --days 14; done
     pipeline
