@@ -689,6 +689,7 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
     for df in (posts, coms, ota):
         for _, x in df.iterrows():
             v = item_view(x, f"v{len(voices) + 1}", 220)
+            v["full"] = item_view(x, "", 2000)["text"]
             v["who"] = x.get("account_type") or ("消费者" if x.get("platform") in OTA else "用户")
             if x.get("platform") in CONTENT and x.get("source_type") == "内容" and is_seller(x):
                 v["who"] = "分销/营销账号"
@@ -698,6 +699,7 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
     official = []
     for i, (_, x) in enumerate(offp.iterrows()):
         v = item_view(x, f"o{i + 1}", 160)
+        v["full"] = item_view(x, "", 2000)["text"]
         v["comments"] = comments_under(D, [x["item_id"]], 3)
         official.append(v)
     n_seller = sum(1 for v in voices if v["who"] == "分销/营销账号")
