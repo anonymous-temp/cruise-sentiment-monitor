@@ -614,6 +614,16 @@ def weekly_report(asof, ai=True):
     return WB.build(asof, ai)
 
 
+def _engine_report(a, asof):
+    """分析引擎的使用情况：每一步都应由 dsh 完成；退回直连或失败时发运维群。"""
+    import brief_writer as BW
+    e = BW.ENGINE
+    print(f"[分析引擎] dsh 完成 {e['dsh']} 次，退回直连 {e['direct']} 次，失败 {e['failed']} 次" + (f"；最后错误：{e['last_error']}" if e["last_error"] else ""), file=sys.stderr)
+    if a.send and (e["direct"] or e["failed"]):
+        import push
+        push.send_text(f"【分析引擎】{a.kind} {asof}：dsh 完成 {e['dsh']} 次，退回直接调用 DeepSeek {e['direct']} 次，失败 {e['failed']} 次。{e['last_error']}", "ops")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["morning", "daily", "weekly"])
@@ -626,16 +636,22 @@ def main(argv=None):
     asof = a.asof or (today - dt.timedelta(days=(today.weekday() + 1) % 7 or 7)).isoformat() if a.kind == "weekly" and not a.asof else (a.asof or today.isoformat())
     if a.kind == "weekly":
         r = weekly_report(asof, a.ai)
+        _engine_report(a, asof)
         print(r["md"])
         print(r["docx"], file=sys.stderr)
+        if r.get("gaps"):
+            print("数据缺口（只发运维群）：" + r["gaps"], file=sys.stderr)
         if a.send:
             import push
             res = push.send_markdown(r["md"], a.group, "weekly") + push.send_file(r["docx"], a.group)
             print("push:", res, file=sys.stderr)
+            if r.get("gaps"):                      # 数据缺口只发运维群，不进业务周报（2026-12-17 业主：接口故障不要写进报告）
+                push.send_text(f"【数据缺口】周报 {asof[5:]}：" + r["gaps"], "ops")
             if any(x[0] == "failed" for x in res):
                 sys.exit(3)
         return
     out = build(a.kind, asof, a.ai)
+    _engine_report(a, asof)
     if a.format == "json":
         print(json.dumps(dict(md=out["md"], facts=out["facts"], ai=out["ai"]), ensure_ascii=False, default=str))
     else:

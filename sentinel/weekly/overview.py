@@ -243,7 +243,7 @@ def p_cause(A, B, at) -> str:
     if A["total"] is None:
         return "本周综合评分不出分，不做变动归因。"
     if B["total"] is None:
-        return "上周综合评分不出分，本周不做变动归因；本周各项得分见" + link("S1_1", "1.1") + "。"
+        return "上周综合评分不出分，本周不做变动归因；本周各项得分见" + link("S2_1", "2.1") + "。"
     ds = sorted([x for x in at["deltas"] if x[3] is not None], key=lambda x: -abs(x[3]))
     big = [at["short"][n] for n, k, w, d in ds if abs(d) >= 0.05 and n in at["short"]]
     flat = [n for n, k, w, d in ds if abs(d) < 0.05]
@@ -252,7 +252,7 @@ def p_cause(A, B, at) -> str:
     s = "；".join(big)
     if flat:
         s += "；" + "、".join(f"「{n}」" for n in flat) + "与上周持平"
-    return s + "（详见" + link("S1_1", "1.1") + "）。"
+    return s + "（详见" + link("S2_1", "2.1") + "）。"
 
 
 def p_focus(order, hist) -> str:
@@ -286,11 +286,11 @@ def p_focus(order, hist) -> str:
     if ota:
         low = [x for x in ota if x["tier"] == 1]
         s += f"；商家已回复{sum(1 for x in ota if x.get('reply'))}/{len(ota)}条" + (f"，低分差评已回复{sum(1 for x in low if x.get('reply'))}/{len(low)}条" if low else "")
-    return s + "（逐条见" + link("S1_2", "1.2") + "）。"
+    return s + "（逐条见" + link("S2_2", "2.2") + "）。"
 
 
 def p_voice(vm, V2) -> str:
-    """【舆情内容】：本周非官方内容的量与来源、主要议题（见第二章）。"""
+    """【舆情内容】：本周非官方内容的量与来源、主要议题（见第一章）。"""
     n = vm.get("n_posts", 0) + vm.get("n_comments", 0) + vm.get("n_ota", 0)
     if not n:
         return "本周没有采集到世纪相关的消费者内容。"
@@ -300,8 +300,8 @@ def p_voice(vm, V2) -> str:
     s += f"（另有官方账号发布{vm['n_official']}条）" if vm.get("n_official") else ""
     ts = V2.get("议题") or []
     if ts:
-        s += "。讨论集中在：" + "；".join(f"{link('S2_1_' + str(i), t['名称'])}（{len(t['ids'])}条" + (f"，{t['倾向']}" if t.get("倾向") else "") + "）" for i, t in enumerate(ts, 1))
-    return s + "（详见" + link("S2", "第二章") + "）。"
+        s += "。讨论集中在：" + "；".join(f"{link('S1_1_' + str(i), t['名称'])}（{len(t['ids'])}条" + (f"，{t['倾向']}" if t.get("倾向") else "") + "）" for i, t in enumerate(ts, 1))
+    return s + "（详见" + link("S1", "第一章") + "）。"
 
 
 def p_bright(A, staff, C, brands, comp_l2_rows, names, byid) -> str:
@@ -374,3 +374,10 @@ def topic_series(order) -> list[dict]:
         out.append(dict(topic=t, n=[sum(1 for x in its if x["tier"] == k) for k in (1, 2, 3)],
                         label=f"{'、'.join(x['rid'] for x in its[:6])}{'…' if len(its) > 6 else ''}｜" + "、".join(f"{k}{v}" for k, v in Counter(s_ for x in its for s_ in ship_of(x).split('、')).most_common(3))))
     return out
+
+
+def linkify(text: str, order: list, secs: set) -> str:
+    """把模型写的“R3”“（见3.1）”变成可点击的跳转（编号、小节号已校验存在）。"""
+    rids = {x["rid"] for x in order}
+    t = re.sub(r"R(\d+)", lambda m: link(m.group(0), m.group(0)) if m.group(0) in rids else m.group(0), str(text))
+    return re.sub(r"(见)(\d\.\d)", lambda m: m.group(1) + (sec_link(m.group(2)) if m.group(2) in secs else m.group(2)), t)

@@ -1,0 +1,37 @@
+# 舆情监测服务的分析引擎：晨报、每日动态、周报的复核、归纳、研判与摘要都交给这里（2026-12-17 业主：分析由 dsh + DeepSeek 来做）。
+# bin/analyze.sh：dsh --profile cruise-report --patch cruise.patch.yml --patch report.patch.yml（headless，任务从 stdin 读，答案写 stdout）。
+# 调用方 sentinel/brief_writer.py 负责：算好数字与事实、组织任务、逐项校验输出（数字、原话、编号、比较方向、不写建议）。
+- insert:
+    - id: preset-cruise-writer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cruise-writer
+        name: 世纪游轮舆情分析引擎
+        description: 周报/晨报/动态的复核、归纳、研判与写作（只读数据，输出 JSON）
+        order: 6
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: !!js "process.getBuiltinModule('node:fs').readFileSync(process.env.CRUISE_ASSISTANT + '/dsh/analyst.md', 'utf8')"
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+- id: agent-preset-registry
+  disabled: false
+  config:
+    default: cruise-writer

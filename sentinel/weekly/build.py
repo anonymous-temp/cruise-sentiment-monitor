@@ -67,6 +67,32 @@ def subscore_compare(subs):
     return out
 
 
+def abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w) -> dict:
+    """交给模型写摘要的事实（全部由程序算好；模型只做归纳与判断）。"""
+    wk = sorted([r for r in brands if r["携程点评"] >= 5 and r["本周均分"] is not None], key=lambda r: -r["本周均分"])
+    me = next((i for i, r in enumerate(wk, 1) if r["key"] == DA.SELF), None)
+    tw = A.get("tier_why") or {}
+    return dict(
+        综合评分=dict(本周=A["total_i"], 上周=B["total_i"], 本周不出分原因=A["reasons"] if A["total"] is None else [],
+                    变化原因=[plain(v) for v in at["short"].values()], 情景对照=plain(at["scenario"])),
+        携程=dict(本周点评=A["n_now"], 本周均分=A["m_now"], 上周均分=A["m_prev"], 年内均分=A["star"]),
+        不满条目=[dict(编号=x["rid"], 层级=x["层级"], 平台=x["platform"], 船=OV.ship_of(x), 评分=x.get("rating"), 话题=x["话题注"], 要点=OV.point(x),
+                     计分=x["deduct"], 商家已回复=bool(x.get("reply")), 小节=x["sec"]) for x in order],
+        事件=[dict(小节=e["sec"], 标题=e["title"], 类型=e["kind"], 编号=[x["rid"] for x in e["items"] if x.get("rid")], 计分=e["deduct"],
+                 近4周同类=(hist.get(e.get("theme")) or {}).get("近4周提及"), 近4周同类低分=(hist.get(e.get("theme")) or {}).get("近4周低分")) for e in issues],
+        系统一级二级事件=len(ev_w),
+        舆情议题=[dict(名称=t["名称"], 倾向=t.get("倾向"), 条数=len(t["ids"]), 概述=t["概述"], 研判=t.get("研判", "")) for t in V2.get("议题") or []],
+        舆情整体判断=V2.get("总评", ""), 消费者提问=[q["问题"] for q in V2.get("提问") or []],
+        内容量=dict(社交媒体帖子=vm.get("n_posts", 0), 其中分销推广约=vm.get("n_seller", 0), 评论区评论=vm.get("n_comments", 0), 交易平台点评=vm.get("n_ota", 0), 官方发布=vm.get("n_official", 0)),
+        员工点名=[dict(姓名=s_["姓名"], 岗位=s_.get("岗位"), 次数=len(s_["ids"])) for s_ in (staff or [])[:5]],
+        亮点=[r["title"] for r in (C.get("机会TOP3") or [])],
+        竞品=dict(对标结论=K.get("对标结论", ""), 世纪本周均分排名=(f"{me}/{len(wk)}" if me else "本周点评不足5条，不参与排名"),
+                年内均分排名=tw.get("avg_rank"), 年内低分占比排名=tw.get("low_rank"), 品牌数=tw.get("brands"),
+                竞品一级二级事件=[dict(品牌=c["brand"], 船=c["ship"], 问题=c["subtype"], 等级=c["risk_level"], 小节=c.get("sec", "")) for c in comp_l2_rows],
+                竞品本周低分点评={r["品牌"]: r["低分点评"] for r in brands if r["key"] != DA.SELF and r["低分点评"]}),
+        上周=dict(综合评分=prev_hist.get("total"), 事项=[i.get("title") for i in prev_hist.get("issues") or []], 议题=prev_hist.get("topics") or []))
+
+
 def coverage_note(D, V) -> str:
     """各渠道本周的采集事实：接口故障、未采到世纪相关内容、交易平台暂无新增点评（Gemini 复审：缺口要交代清楚）。"""
     r = D.runs
@@ -218,8 +244,17 @@ def build(asof: str, ai: bool = True, out_dir: str = OUT) -> dict:
             c["sec"] = f"{OV.EVT}.{k_sec}"
     at = OV.attribution(D, A, B, order, issues, evp)
     vm = DA.voice_material(D)
-    V2 = NA.voices(vm) if ai else {"议题": [], "内容结构": "", "评论区": "", "提问": [], "官方反响": ""}
-    abstract = OV.abstract(A, B, order, issues, ev_w, at, hist, staff, C, brands, comp_l2_rows, names, byid, vm, V2)
+    vm["prev_topics"] = prev_hist.get("topics") or []
+    V2 = NA.voices(vm) if ai else {"议题": [], "内容结构": "", "评论区": "", "提问": [], "官方反响": "", "总评": ""}
+    at["cause"] = re.sub(r"（详见.*?）。$", "。", plain(OV.p_cause(A, B, at)))
+    fb = dict(OV.abstract(A, B, order, issues, ev_w, at, hist, staff, C, brands, comp_l2_rows, names, byid, vm, V2))
+    fallback = {"总体判断": fb["【核心结论】"] + (fb["【变动归因】"] if A["total"] is not None and B["total"] is not None else ""),
+                "舆情焦点": fb["【舆情内容】"], "问题与风险": fb["【问题聚焦】"],
+                "亮点": fb["【亮点与对标】"].split("。对标：")[0] + "。", "竞品": ("对标：" + fb["【亮点与对标】"].split("。对标：")[1]) if "。对标：" in fb["【亮点与对标】"] else ""}
+    secs = {e["sec"] for e in issues if e.get("sec")} | {c["sec"] for c in comp_l2_rows if c.get("sec")} | {"2.1", "2.2", "4.1", "4.2", "4.3"}
+    AB = NA.abstract(abstract_facts(A, B, at, order, issues, hist, V2, vm, staff, C, brands, comp_l2_rows, K, prev_hist, ev_w), 
+                     [x["text"] for x in dissat + positives] + [x["text"] for x in vm["voices"]], len(order)) if ai else {}
+    abstract = [(k, OV.linkify(AB[k], order, secs) if AB.get(k) else fallback[k]) for k in NA.ABS_KEYS if AB.get(k) or fallback[k]]
 
     # ------------------------------------------------------------ 总结
     intents = Counter((x.get("意图") or "其他", x["type"]) for x in cand if x["platform"] in DA.CONTENT and x.get("意图"))
@@ -249,10 +284,24 @@ def build(asof: str, ai: bool = True, out_dir: str = OUT) -> dict:
         shutil.rmtree(tmp, ignore_errors=True)
     md = render_md(D, A, B, order, abstract, ev_w)
     os.makedirs(HIST, exist_ok=True)
-    json.dump(dict(week=[W.start, W.end], total=A["total_i"], L3=evw["L3"], issues=[dict(title=i["title"], kind=i["kind"], deduct=i["deduct"]) for i in issues],
-                   risks=[r["title"] for r in C["风险TOP3"]], review_cats=dict(rev_cats), ctrip_avg=A["m_now"]),
+    byv = {x["id"]: x for x in vm["voices"]}
+    srcf = lambda x: f"{x['platform']}·{'消费者' if x['platform'] in DA.OTA else (x.get('who') or '用户')}，{x['date'][5:]}"
+    json.dump(dict(week=[W.start, W.end], generated_at=dt.datetime.now().astimezone().isoformat(timespec="seconds"), docx=path,
+                   total=A["total_i"], L3=evw["L3"], ctrip_avg=A["m_now"], review_cats=dict(rev_cats), risks=[r["title"] for r in C["风险TOP3"]],
+                   issues=[dict(title=i["title"], kind=i["kind"], deduct=i["deduct"]) for i in issues],
+                   topics=[t["名称"] for t in V2.get("议题") or []],
+                   abstract=[dict(label=k, text=plain(v)) for k, v in abstract],
+                   score=dict(total=A["total_i"], prev=B["total_i"], rows=[[plain(c) for c in r] for r in at["rows"]], scenario=plain(at["scenario"])),
+                   complaints=[dict(rid=x["rid"], tier=x["层级"], date=x["date"], platform=x["platform"], ship=OV.ship_of(x), rating=x.get("rating"), topic=x["话题注"],
+                                    point=OV.point(x), text=x["text"], reply=x.get("reply", ""), section=x["sec"], deduct=x["deduct"]) for x in order],
+                   topics_detail=[dict(name=t["名称"], tendency=t.get("倾向"), count=len(t["ids"]), platforms=dict(Counter(byv[i]["platform"] for i in t["ids"] if i in byv)),
+                                       summary=t["概述"], judgement=t.get("研判", ""), quotes=[dict(text=q["text"], source=srcf(byv[q["id"]])) for q in t["原话"]])
+                                  for t in V2.get("议题") or []],
+                   questions=[dict(label=q["问题"], text=byv[q["id"]]["text"], source=srcf(byv[q["id"]])) for q in V2.get("提问") or []],
+                   events=[dict(section=e.get("sec", ""), title=e["title"], kind=e["kind"], rids=[x["rid"] for x in e["items"] if x.get("rid")], deduct=e["deduct"],
+                                summary=plain(e.get("summary", "")), judge=plain(e.get("judge", ""))) for e in issues]),
               open(os.path.join(HIST, f"{W.end}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return dict(docx=path, md=md, score=A, prev_score=B, issues=issues, ai=bool(rv or C["事项"] or M["一句话结论"]))
+    return dict(docx=path, md=md, score=A, prev_score=B, issues=issues, gaps=coverage_note(D, locals()), ai=bool(rv or C["事项"] or M["一句话结论"]))
 
 
 
@@ -438,38 +487,30 @@ def render(D, V, out_dir, tmp):
               ("监测平台", "、".join(plats_seen) or "—", "出报日期", CN(dt.date.today())),
               ("主对标口径", "携程点评", "呈送", "品牌、市场、产品、船上服务、岸上运营、客服、销售")])
 
-    # ======================= 摘要（2026-12-17：仿论文结构化摘要；每个判断后面带编号与小节，可点击跳转）
-    doc.h1("报告摘要")
-    for lab, txt in V["abstract"]:
-        doc.para(txt, bold_lead=lab, size=10.5)
+    # ======================= 报告摘要（2026-12-17 业主：摘要是完整内容的汇总，看完就知道大概情况；要分析和归因，不堆数字）
     order, at = V["order"], V["at"]
     social = V["comp_flag"]["社交媒体本周已采集"]
-    tiers = Counter(x["tier"] for x in order)
-    l12 = V["evw"]["L1"] + V["evw"]["L2"]
-    sw = sum(r["本周条目"] for r in plat)
-    nded = sum(1 for e in V["issues"] if e["deduct"])
-    lows = sum(1 for x in order if x["platform"] == "携程" and x["tier"] == 1)
-    cards_ = [[f"{A['total_i']} 分" if A["total"] is not None else "不出分", fmt(A["m_now"]) if A["m_now"] is not None else "—",
-               f"{A['n_now']} 条", f"{len(order)} 条", f"{off['非官方互动']:,}" if social else "未采集", f"{nded + l12} 项"],
-              [(f"上周{B['total_i']}分（{OV.sgn(A['total_i'] - B['total_i'], 0)}）" if B["total"] is not None else "上周不出分") if A["total"] is not None else "原因见摘要",
-               (f"上周{fmt(A['m_prev'])}；年内{fmt(A['star'])}" if A["m_prev"] is not None else f"年内{fmt(A['star'])}"),
-               f"上周{A['n_prev']}条", f"低{tiers.get(1, 0)}｜中{tiers.get(2, 0)}｜高{tiers.get(3, 0)}",
-               (f"官方另计{off['官方互动']:,}" + ("" if V["comp_flag"]["社交媒体本周完整"] else "；未完整采集")) if social else "早于社媒监测",
-               f"一级{V['evw']['L1']}｜二级{V['evw']['L2']}｜三级{nded}"]]
-    doc.table(["综合评分", "携程周均分", "携程点评", "不满与待改进", "社媒用户互动", "计分风险事项"], cards_, [2.85] * 6, highlight="", center_from=0, size=8.6)
+    doc.h1("报告摘要")
+    for lab, txt in V["abstract"]:
+        doc.para(txt, bold_lead=f"【{lab}】", size=10.5)
 
-    # ======================= 一、本周概览
-    doc.h1("一、本周概览")
-    doc.h2("1.1  综合评分变动归因", anchor="S1_1")
+    # ======================= 一、舆情内容分析（核心：消费者在说什么）
+    render_voices(doc, V, tmp)
+
+    # ======================= 二、口碑评分与问题全景
+    doc.h1("二、口碑评分与问题全景", anchor="S2")
+    doc.h2("2.1  综合评分与变化原因", anchor="S2_1")
+    if at.get("cause"):
+        doc.para(at["cause"], size=10.5)
     p = CH.waterfall(tmp, A, B, at["deltas"])
     if p:
         doc.image(p)
-        doc.fcap("综合评分变动（上周精确分→四个维度的增减→本周精确分）")
+        doc.fcap("综合评分变动（上周→四个维度的增减→本周）")
     doc.table(["维度", "权重", "本周得分", "上周得分", "对总分影响", "变动原因与涉及评论"], at["rows"], [1.6, 1.0, 1.9, 1.9, 1.7, 8.9], highlight="综合", size=7.6, left={5})
-    doc.tcap("综合评分变动归因（对总分影响＝权重×（本周得分−上周得分）；评论层只解释均分变化、按未舍入均分计算，分项四舍五入后相加可能差0.01，不折算总分）")
+    doc.tcap("综合评分变动归因（对总分影响＝权重×（本周得分−上周得分）；评论层只解释均分变化，不折算总分）")
     if at["scenario"]:
         doc.para(at["scenario"] + "。", size=9.5, color="5C5854", first_line=0, bold_lead="情景对照：")
-    doc.h2("1.2  本周不满与待改进全景", anchor="S1_2")
+    doc.h2("2.2  不满与待改进全景", anchor="S2_2")
     if order:
         p = CH.topics(tmp, OV.topic_series(order))
         if p:
@@ -480,48 +521,6 @@ def render(D, V, out_dir, tmp):
         doc.tcap(OV.overview_note(order))
     else:
         doc.para("本周复核未发现世纪负面或待改进反馈。")
-    excl = [x for x in V["cand"] if x.get("sentiment") == "负面" and x.get("判定") and x.get("判定") != "不满"]
-    if excl:
-        why = {"误判": "不是对世纪的不满", "咨询": "是咨询提问", "正面": "实为正面", "中性": "未写出具体不满"}
-        doc.para(f"系统初判为负面、复核后排除的{len(excl)}条：" + "；".join(f"{x['platform']}「{DA.clip(x['text'], 40)}」（{why.get(x['判定'], x['判定'])}）" for x in excl[:4])
-                 + ("等" if len(excl) > 4 else "") + "。", size=9.5, color="5C5854", first_line=0)
-    doc.h2("1.3  渠道声量与热度")
-    if plat:
-        rows = []
-        for r in plat:
-            o = off["按平台"].get(r["平台"], {})
-            it = f"{r['本周互动']:,}" + (f"（官方{o['官方互动']:,}）" if o.get("官方条数") else "")
-            rows.append([r["平台"], r["本周条目"], r["内容评论"], r["正面"], r["中性"], r["负面"], it, r["上周条目"], r["上周负面"], f"{r['上周互动']:,}",
-                         M["平台说明"].get(r["平台"], "") or (f"均分{fmt(r.get('均分'))}" if r["平台"] == "携程" and r.get("均分") else "—")])
-        tot = ["合计", sw, "—", sum(r["正面"] for r in plat), sum(r["中性"] for r in plat), sum(r["负面"] for r in plat),
-               f"{sum(r['本周互动'] for r in plat):,}", sum(r["上周条目"] for r in plat), sum(r["上周负面"] for r in plat), f"{sum(r['上周互动'] for r in plat):,}", "—"]
-        doc.table(["平台", "本周条目", "内容/评论", "正面", "中性", "负面", "本周互动", "上周条目", "上周负面", "上周互动", "说明"], rows + [tot],
-                  [1.3, 1.1, 1.2, 0.9, 0.9, 0.9, 2.0, 1.1, 1.1, 1.3, 5.2], highlight="合计", size=7.6)
-        doc.tcap(f"世纪分平台声量与情感（正面/中性/负面为系统初判，复核结论以1.2为准）。内容平台本周官方发布{off['官方条数']}条、互动{off['官方互动']:,}，非官方（用户、达人、媒体）{off['非官方条数']}条、互动{off['非官方互动']:,}"
-                    if social else "世纪分平台声量与情感（本周早于社交媒体监测，只含交易平台点评；正面/中性/负面为系统初判，复核结论以1.2为准）")
-    cn = coverage_note(D, V)
-    if cn:
-        doc.para(cn, size=9.5, color="5C5854", first_line=0, bold_lead="采集说明：")
-    if M["读数"]:
-        doc.para(M["读数"], bold_lead="读数：")
-    if V["since"] and V["since"] > W.end and not social:
-        doc.para(f"注：社交媒体自{CN(V['since'])}起监测，本周社交媒体未采集；本报告只含携程、同程点评（全量）。", size=9.5, color="5C5854", first_line=0)
-    elif V["since"] and V["since"] > P.start:
-        doc.para(f"注：社交媒体自{CN(V['since'])}起连续监测，此前各周只含检索回溯到的部分内容，社交媒体周度对比仅供参考；携程点评为全量。", size=9.5, color="5C5854", first_line=0)
-    if V["hotl"]:
-        doc.table(["平台", "最高排名", "词条", "关联", "日期"], [[h["平台"], h["最高排名"], h["词条"], h["关联"], h["日期"][5:]] for h in V["hotl"]],
-                  [2.6, 1.6, 8.0, 2.4, 2.4], highlight="", size=7.8)
-        doc.tcap("本周命中的平台热榜")
-    if V["idxw"]:
-        doc.table(["关键词", "指标", "本周日均", "本周峰值", "上周日均", "本周有数天数"],
-                  [[x["关键词"], x["指标"], f"{x['本周日均']:,.0f}", f"{x['本周峰值']:,.0f}", f"{x['上周日均']:,.0f}" if x["上周日均"] is not None else "—", x["本周天数"]] for x in V["idxw"]],
-                  [3.0, 2.6, 2.6, 2.6, 2.6, 3.6], highlight="", size=7.8)
-        doc.tcap("抖音第三方热度（非抖音官方指数）")
-    if M["热度说明"] and (V["hotl"] or V["idxw"]):
-        doc.para(M["热度说明"])
-
-    # ======================= 二、舆情内容分析（2026-12-17 业主：舆情监测的核心是看舆情表达了什么；数字和图表只作辅助）
-    render_voices(doc, V)
 
     # ======================= 三、重点舆情事件详情
     doc.h1("三、重点舆情事件详情")
@@ -773,17 +772,17 @@ def render(D, V, out_dir, tmp):
 
 
 
-def render_voices(doc, V):
-    """二、舆情内容分析：消费者、达人与媒体在各平台实际说了什么（议题＋原话），社交媒体内容与高互动帖子，评论区，消费者提问，官方内容的反响。"""
-    vm, V2 = V["vm"], V["V2"]
+def render_voices(doc, V, tmp):
+    """一、舆情内容分析：消费者、达人与媒体在各平台实际说了什么（议题＋研判＋原话），社交媒体内容与高互动帖子，评论区，消费者提问，官方内容的反响，最后是声量来源与热度。"""
+    D, vm, V2, M = V["D"], V["vm"], V["V2"], V["M"]
+    W, P = D.W, D.P
     social = V["comp_flag"]["社交媒体本周已采集"]
     byv = {x["id"]: x for x in vm["voices"]}
     rid_of = {x["item_id"]: x["rid"] for x in V["order"] if x.get("item_id")}
-    doc.h1("二、舆情内容分析", anchor="S2")
-    doc.para(OV.p_voice(vm, V2).replace("（详见" + link("S2", "第二章") + "）", ""), size=10.5)
-    if not social:
-        doc.para(f"注：本周早于社交媒体连续监测（自{CN(V['since'])}起），本章只含交易平台点评。" if V["since"] else "注：本周社交媒体未采集，本章只含交易平台点评。",
-                 size=9.5, color="5C5854", first_line=0)
+    doc.h1("一、舆情内容分析", anchor="S1")
+    doc.para(OV.p_voice(vm, V2).replace("（详见" + link("S1", "第一章") + "）", ""), size=10.5)
+    if V2.get("总评"):
+        doc.para(V2["总评"], size=10.5, bold_lead="整体判断：")
 
     def src(x):
         who = "消费者" if x["platform"] in DA.OTA else (x.get("who") or "用户")
@@ -797,58 +796,90 @@ def render_voices(doc, V):
         r = rid_of.get(x.get("item_id"))
         return s_ + (f"，{link(r, r)}" if r else "")
 
-    k = 0
-    k += 1
-    doc.h2(f"2.{k}  本周主要议题", anchor="S2_1")
+    k = 1
+    doc.h2(f"1.{k}  本周主要议题", anchor="S1_1")
     ts = V2.get("议题") or []
     if ts:
         rows = []
         for i, t in enumerate(ts, 1):
             its = [byv[j] for j in t["ids"] if j in byv]
-            rows.append([link(f"S2_1_{i}", t["名称"]), t.get("倾向") or "—", len(its), "、".join(f"{a}{b}" for a, b in Counter(x["platform"] for x in its).most_common()),
+            rows.append([link(f"S1_1_{i}", t["名称"]), t.get("倾向") or "—", len(its), "、".join(f"{a}{b}" for a, b in Counter(x["platform"] for x in its).most_common()),
                          f"「{t['原话'][0]['text']}」" if t["原话"] else "—"])
-        doc.table(["议题", "倾向", "条数", "平台", "代表原话"], rows, [3.0, 1.2, 1.0, 3.6, 8.2], highlight="", size=7.6, center_from=9, left={0, 3, 4})
-        doc.tcap("本周世纪相关消费者内容的主要议题（一条内容可涉及多个议题；不含官方账号发布）")
+        doc.table(["议题", "倾向", "条数", "平台", "代表原话"], rows, [3.0, 1.6, 1.0, 3.4, 8.0], highlight="", size=7.6, center_from=9, left={0, 3, 4})
+        doc.tcap("本周世纪相关内容的主要议题（一条内容可涉及多个议题；不含官方账号发布）")
         for i, t in enumerate(ts, 1):
             its = [byv[j] for j in t["ids"] if j in byv]
-            doc.h3(f"2.1.{i}  {t['名称']}（{len(its)}条）", anchor=f"S2_1_{i}")
+            doc.h3(f"1.1.{i}  {t['名称']}（{len(its)}条）", anchor=f"S1_1_{i}")
             if t["概述"]:
                 doc.para(t["概述"], size=10.5)
             for q in t["原话"]:
                 doc.bullet(f"「{q['text']}」（{src(byv[q['id']])}）")
+            if t.get("研判"):
+                doc.quote("研判：", t["研判"])
     else:
-        doc.para("本周可归纳的消费者内容较少，原文见第四章。" if vm["voices"] else "本周没有采集到世纪相关的消费者内容。", size=10.5)
+        doc.para("本周可归纳的消费者内容较少，原文见第四章。" if vm["voices"] else "本周没有世纪相关的消费者内容。", size=10.5)
 
     posts = [x for x in vm["voices"] if x["platform"] in DA.CONTENT and x.get("type") == "内容"]
     if posts or V2.get("内容结构"):
         k += 1
-        doc.h2(f"2.{k}  社交媒体内容与高互动帖子")
+        doc.h2(f"1.{k}  社交媒体内容与高互动帖子")
         if V2.get("内容结构"):
             doc.para(V2["内容结构"], size=10.5)
         top = sorted(posts, key=lambda x: -x["engagement"])[:10]
         if top:
             doc.table(["日期", "平台", "发布者", "内容", "互动"], [[x["date"][5:], x["platform"], x.get("who") or "用户", DA.clip(x["text"], 90), f"{x['engagement']:,}"] for x in top],
-                      [1.1, 1.5, 1.6, 11.0, 1.8], highlight="", size=7.4, center_from=9, left={3})
+                      [1.1, 1.5, 1.8, 10.8, 1.8], highlight="", size=7.4, center_from=9, left={3})
             doc.tcap("世纪相关的非官方社交媒体内容（按互动排序）")
     if V2.get("评论区"):
         k += 1
-        doc.h2(f"2.{k}  评论区在说什么")
+        doc.h2(f"1.{k}  评论区在说什么")
         doc.para(V2["评论区"] + "（高赞评论原文见" + link("S4_3", "4.3") + "）", size=10.5)
     if V2.get("提问"):
         k += 1
-        doc.h2(f"2.{k}  消费者在问什么")
+        doc.h2(f"1.{k}  消费者在问什么")
         for q in V2["提问"]:
             x = byv[q["id"]]
             doc.bullet(f"「{DA.clip(x['text'], 70)}」（{src(x)}）", lead=f"【{q['问题']}】")
     if vm["official"]:
         k += 1
-        doc.h2(f"2.{k}  官方内容与用户反应")
+        doc.h2(f"1.{k}  官方内容与用户反应")
         if V2.get("官方反响"):
             doc.para(V2["官方反响"], size=10.5)
         doc.table(["日期", "平台", "官方内容", "互动", "用户评论"],
                   [[x["date"][5:], x["platform"], DA.clip(x["text"], 60), f"{x['engagement']:,}", "；".join(f"「{DA.clip(c['text'], 40)}」" for c in x["comments"][:2]) or "—"] for x in vm["official"][:8]],
                   [1.1, 1.5, 7.0, 1.4, 6.0], highlight="", size=7.4, center_from=9, left={2, 4})
         doc.tcap(f"世纪官方账号本周发布（共{vm['n_official']}条，按互动列前{min(8, len(vm['official']))}条）")
+
+    # 声量来源与热度（辅助数据，放在内容分析之后）
+    plat, off = V["plat"], V["offsplit"]
+    k += 1
+    doc.h2(f"1.{k}  声量来源与热度")
+    if M["读数"]:
+        doc.para(M["读数"], size=10.5)
+    if plat:
+        rows = []
+        for r in plat:
+            o = off["按平台"].get(r["平台"], {})
+            it = f"{r['本周互动']:,}" + (f"（官方{o['官方互动']:,}）" if o.get("官方条数") else "")
+            rows.append([r["平台"], r["本周条目"], r["内容评论"], r["正面"], r["中性"], r["负面"], it, r["上周条目"], r["上周互动"] if isinstance(r["上周互动"], str) else f"{r['上周互动']:,}"])
+        sw = sum(r["本周条目"] for r in plat)
+        tot = ["合计", sw, "—", sum(r["正面"] for r in plat), sum(r["中性"] for r in plat), sum(r["负面"] for r in plat),
+               f"{sum(r['本周互动'] for r in plat):,}", sum(r["上周条目"] for r in plat), f"{sum(r['上周互动'] for r in plat):,}"]
+        doc.table(["平台", "本周条目", "内容/评论", "正面", "中性", "负面", "本周互动", "上周条目", "上周互动"], rows + [tot],
+                  [1.6, 1.3, 1.4, 1.1, 1.1, 1.1, 2.6, 1.3, 1.6], highlight="合计", size=7.6)
+        doc.tcap("世纪分平台声量（情感为按文字的自动判断，确认的不满以2.2为准；互动括号内为官方账号部分）")
+    if V["hotl"]:
+        doc.table(["平台", "最高排名", "词条", "关联", "日期"], [[h["平台"], h["最高排名"], h["词条"], h["关联"], h["日期"][5:]] for h in V["hotl"]],
+                  [2.6, 1.6, 8.0, 2.4, 2.4], highlight="", size=7.8)
+        doc.tcap("本周命中的平台热榜")
+    if V["idxw"]:
+        doc.table(["关键词", "指标", "本周日均", "本周峰值", "上周日均"],
+                  [[x["关键词"], x["指标"], f"{x['本周日均']:,.0f}", f"{x['本周峰值']:,.0f}", f"{x['上周日均']:,.0f}" if x["上周日均"] is not None else "—"] for x in V["idxw"]],
+                  [3.4, 3.2, 3.2, 3.2, 3.2], highlight="", size=7.8)
+        doc.tcap("抖音第三方热度（非抖音官方指数）")
+    if M["热度说明"] and (V["hotl"] or V["idxw"]):
+        doc.para(M["热度说明"], size=10.5)
+
 
 def appendix(doc, D, V):
     W = D.W
@@ -900,10 +931,10 @@ def appendix(doc, D, V):
     doc.h2("D. 数据来源与覆盖")
     doc.para("交易平台：携程44条长江游轮船舶页的公开点评（世纪8条船与10家竞品，含分项评分、出游类型、房型与商家回复）、同程公开点评；"
              "社交媒体：抖音、小红书、快手、微博、B站、知乎、视频号、微信公众号的关键词检索结果（品牌词、船名、行业词与风险词），以及相关帖子下的评论；平台热榜与抖音第三方热度。"
-             + "本周覆盖：携程全量；" + ("社交媒体未采集（早于监测起始日）" if not V["comp_flag"]["社交媒体本周已采集"] else
-                                         ("社交媒体为检索回溯到的部分内容" if not V["comp_flag"]["社交媒体本周完整"] else "社交媒体连续监测"))
+             + "本周覆盖：携程全量；" + ("社交媒体早于监测起始日" if not V["comp_flag"]["社交媒体本周已采集"] else
+                                         ("社交媒体为检索回溯到的内容" if not V["comp_flag"]["社交媒体本周完整"] else "社交媒体连续监测"))
              + (f"，社交媒体监测自{CN(V['since'])}起" if V["since"] else "")
-             + ("；未采到的渠道：" + "、".join(V["bad_ch"]) if V.get("bad_ch") else "") + "。表格中“0”表示确认无记录，“—”表示无样本或不适用，“未采集”表示该周没有这类数据。",
+             + "。表格中“0”表示确认无记录，“—”表示无样本或不适用，“未采集”表示该周没有这类数据。",
              size=10, first_line=0)
     # E 分类与分级
     R = yaml.safe_load(open(os.path.join(S, "config", "risk_rules.yaml"), encoding="utf-8"))
@@ -954,7 +985,7 @@ def render_md(D, A, B, order, abstract, ev_w):
         cap.append(f'<font color="warning">一级、二级事件 {len(ev_w)} 项</font>')
     L = [f"## 世纪游轮舆情与竞品监测周报｜{CN2(W.start)}—{CN2(W.end)}", "> " + "｜".join(cap)]
     for lab, txt in abstract:
-        L += ["", f"**{lab}**{plain(txt).replace('（逐条见1.2）', '（逐条见下）')}"]
+        L += ["", f"**【{lab}】**{plain(txt).replace('（逐条见2.2）', '（逐条见下）')}"]
     if order:
         L += ["", "**不满与待改进逐条**"]
         for t in dict.fromkeys(x["层级"] for x in order):
@@ -980,6 +1011,11 @@ def main(argv=None):
     t = dt.date.today()
     asof = a.asof or (t - dt.timedelta(days=(t.weekday() + 1) % 7 or 7)).isoformat()
     r = build(asof, not a.no_ai, a.out)
+    import brief_writer as BW
+    e = BW.ENGINE
+    print(f"[分析引擎] dsh 完成 {e['dsh']} 次，退回直连 {e['direct']} 次，失败 {e['failed']} 次 {e['last_error']}", file=sys.stderr)
+    if r.get("gaps"):
+        print("[数据缺口，只发运维群] " + r["gaps"], file=sys.stderr)
     print(r["docx"])
     if a.md:
         print(r["md"])

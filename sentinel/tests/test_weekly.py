@@ -85,6 +85,10 @@ def fake_chat(system, user, **kw):
         return {"items": out}
     if "items" in u:      # 员工点名
         return {"items": [{"id": x["id"], "员工": [{"姓名": "陈先婷", "岗位": "管家"}, {"姓名": "王编造", "岗位": "管家"}]} for x in u["items"] if "陈先婷" in x["text"]]}
+    if "舆情议题" in u:   # 报告摘要
+        return {"总体判断": "本周口碑总体稳定，主要扣分来自远航餐饮重复油腻的单条低分点评R1（见3.1）。",
+                "舆情焦点": "消费者讨论集中在餐饮和船上服务。", "问题与风险": "建议船上服务部尽快整改餐饮。",
+                "亮点": "管家陈先婷被点名表扬。", "竞品": "数据采集显示竞品无异常。"}
     if "不满条目" in u:
         food = next(x["id"] for x in u["不满条目"] if "千篇一律" in x["text"])
         noise = next(x["id"] for x in u["不满条目"] if "隔音" in x["text"])
@@ -122,7 +126,8 @@ def test_weekly_build_with_validation(env, monkeypatch):
     assert A["ev"]["L3"] == 1                            # 带建议的事项被丢弃（研判写了建议）
     assert A["risk"] == 92.0 and A["rel"] == 95.0 and A["total_i"] is not None
     md = r["md"]
-    assert "【核心结论】" in md and "【变动归因】" in md and "R1｜" in md and "⟦" not in md       # 摘要四段＋逐条（编号与 Word 一致）
+    assert "【总体判断】**本周口碑总体稳定" in md and "R1｜" in md and "⟦" not in md       # 摘要由模型写、程序校验；编号与 Word 一致
+    assert "建议船上服务部" not in md and "数据采集显示" not in md                         # 建议句、后台用语被丢弃，由程序文字顶上
     assert "编造原话的风险项" not in md and "带建议的事项" not in md
     import docx
     d = docx.Document(r["docx"])
@@ -132,13 +137,13 @@ def test_weekly_build_with_validation(env, monkeypatch):
     assert "可能原因" not in txt                          # 只有一条反馈：不写原因
     for bad in ("DeepSeek", "JSON", "字段", "责任部门", "行动建议", "GEO", "重点盯防", "应对建议"):
         assert bad not in txt, bad
-    assert "报告摘要" in txt and "综合评分变动归因" in txt and "本周不满与待改进全景" in txt and "⟦" not in txt
+    assert "报告摘要" in txt and "2.1  综合评分与变化原因" in txt and "2.2  不满与待改进全景" in txt and "⟦" not in txt
     import zipfile
     xml = zipfile.ZipFile(r["docx"]).read("word/document.xml").decode()
-    assert 'w:anchor="R1"' in xml and 'w:name="R1"' in xml and 'w:name="S1_2"' in xml     # 编号可点击跳到 3.1 原文
-    i_body, i_app = txt.find("一、本周概览"), txt.find("D. 数据来源与覆盖")
+    assert 'w:anchor="R1"' in xml and 'w:name="R1"' in xml and 'w:name="S2_2"' in xml     # 编号可点击跳到 4.1 原文
+    i_body, i_app = txt.find("一、舆情内容分析"), txt.find("D. 数据来源与覆盖")
     assert 0 <= i_body < i_app and "星级映射" not in txt and "E1  不满与待改进的分层" in txt[i_app:]   # 附录只放数据来源与分类分级（2026-12-17）
-    assert "二、舆情内容分析" in txt and "飞猪、美团、大众点评" not in txt
+    assert "一、舆情内容分析" in txt and "飞猪、美团、大众点评" not in txt and "接口故障" not in txt and "本周概览" not in txt
     h = json.load(open(env / "hist" / "2026-12-13.json", encoding="utf-8"))
     assert h["L3"] == 1 and h["issues"][0]["title"] == "远航餐饮重复油腻反馈"
 

@@ -45,8 +45,61 @@ def deepseek_key() -> str:
     return ""
 
 
+ENGINE = {"dsh": 0, "direct": 0, "failed": 0, "last_error": ""}     # 本进程里各引擎完成的调用次数（周报结束时把“退回直连”报给运维群）
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _json_in(text: str) -> Optional[dict]:
+    t = str(text or "").strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    i, j = t.find("{"), t.rfind("}")
+    if i < 0 or j <= i:
+        return None
+    try:
+        return json.loads(t[i:j + 1])
+    except ValueError:
+        return None
+
+
+def dsh_json(system: str, user: str, timeout: int = 600) -> Optional[dict]:
+    """分析引擎：交给服务器上的 dsh（DeepSeek Harness 0.3，assistant/bin/analyze.sh，cruise-writer 预设）做，答案为一个 JSON 对象。
+    CRUISE_LLM=direct 时不用 dsh；脚本不存在（开发机）时返回 None。"""
+    if os.environ.get("CRUISE_LLM", "dsh") != "dsh":
+        return None
+    script = os.environ.get("CRUISE_DSH_ANALYZE") or os.path.join(ROOT, "assistant", "bin", "analyze.sh")
+    if not os.path.exists(script):
+        return None
+    import subprocess
+    task = system + "\n\n只输出一个 JSON 对象，不要输出其他任何文字。\n\n数据（JSON）：\n" + user
+    try:
+        p = subprocess.run([script], input=task, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        ENGINE["last_error"] = f"dsh 超时（{timeout} 秒）"
+        return None
+    if p.returncode != 0:
+        ENGINE["last_error"] = "dsh 退出码 %s：%s" % (p.returncode, (p.stderr.strip().splitlines() or [""])[-1][:200])
+        return None
+    j = _json_in(p.stdout)
+    if j is None:
+        ENGINE["last_error"] = "dsh 输出不是 JSON：" + p.stdout.strip()[:120]
+    return j
+
+
 def chat_json(system: str, user: str, timeout: int = 90, max_tokens: int = 2000, model: str = "") -> Optional[dict]:
-    """调用 DeepSeek（JSON 输出）。没有密钥、网络失败或输出不是 JSON 时返回 None。"""
+    """分析调用：先走 dsh（服务的分析引擎），不可用时退回直接调用 DeepSeek（JSON 输出）。都失败返回 None。"""
+    j = dsh_json(system, user)
+    if j is not None:
+        ENGINE["dsh"] += 1
+        return j
+    if os.environ.get("CRUISE_LLM", "dsh") == "dsh" and os.path.exists(os.environ.get("CRUISE_DSH_ANALYZE") or os.path.join(ROOT, "assistant", "bin", "analyze.sh")):
+        print(f"[分析引擎] dsh 不可用，退回直接调用 DeepSeek：{ENGINE['last_error']}", file=__import__("sys").stderr)
+    j = _direct(system, user, timeout, max_tokens, model)
+    ENGINE["direct" if j is not None else "failed"] += 1
+    return j
+
+
+def _direct(system: str, user: str, timeout: int = 90, max_tokens: int = 2000, model: str = "") -> Optional[dict]:
+    """直接调用 DeepSeek（JSON 输出）。没有密钥、网络失败或输出不是 JSON 时返回 None。"""
     key = deepseek_key()
     if not key:
         return None

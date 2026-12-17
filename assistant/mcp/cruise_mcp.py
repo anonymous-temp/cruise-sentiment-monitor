@@ -46,6 +46,10 @@ def collect_db() -> str:
     return os.environ.get("CRUISE_COLLECT_DB") or os.path.join(cruise_root(), "sentinel", "data", "collect.db")
 
 
+def weekly_dir() -> str:
+    return os.path.join(cruise_root(), "sentinel", "data", "weekly")
+
+
 def ro(path: str):
     if not os.path.exists(path):
         return None
@@ -474,9 +478,228 @@ def _python():
     return sys.executable or "python3"
 
 
+_WEEKLY_FILE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
+
+
+def _list_weekly_files() -> list:
+    d = weekly_dir()
+    if not os.path.isdir(d):
+        return []
+    out = []
+    for name in os.listdir(d):
+        m = _WEEKLY_FILE_RE.match(name)
+        if m:
+            out.append((m.group(1), os.path.join(d, name)))
+    out.sort(key=lambda x: x[0], reverse=True)
+    return out
+
+
+def _week_bounds(day: dt.date):
+    sun = day + dt.timedelta(days=6 - day.weekday())
+    mon = sun - dt.timedelta(days=6)
+    return mon.isoformat(), sun.isoformat()
+
+
+def _load_weekly(asof=None):
+    files = _list_weekly_files()
+    avail = [s for s, _ in files[:8]]
+    target_path = None
+    target_sun = None
+    if asof not in (None, ""):
+        try:
+            day = parse_day(asof, today())
+        except ValueError:
+            raise ToolError(f"日期格式错误：{asof}（应为 YYYY-MM-DD）")
+        mon, sun = _week_bounds(day)
+        by_day = dict(files)
+        if day.isoformat() in by_day:
+            target_sun = day.isoformat()
+            target_path = by_day[target_sun]
+        elif sun in by_day:
+            target_sun = sun
+            target_path = by_day[sun]
+        else:
+            res = {
+                "missing": [f"sentinel/data/weekly/{sun}.json"],
+                "week": [mon, sun],
+                "note": f"该周周报尚未生成（未找到 {mon} 至 {sun} 的周报存档；周报每周一 09:00 生成）。",
+            }
+            if avail:
+                res["available_weeks"] = avail
+            return None, None, res
+    else:
+        if not files:
+            return None, None, {
+                "missing": ["sentinel/data/weekly"],
+                "note": "该周周报尚未生成（存档目录暂无任何周报存档）。",
+            }
+        target_sun, target_path = files[0]
+
+    try:
+        with open(target_path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except ValueError as e:
+        raise ToolError(f"周报存档 JSON 解析失败（{os.path.basename(target_path)}）：{e}")
+    except OSError as e:
+        raise ToolError(f"周报存档读取失败（{os.path.basename(target_path)}）：{e}")
+    if not isinstance(data, dict):
+        raise ToolError(f"周报存档格式异常（{os.path.basename(target_path)}）")
+
+    wk = data.get("week")
+    if isinstance(wk, list) and len(wk) == 2 and all(wk):
+        week_range = [str(wk[0]), str(wk[1])]
+    else:
+        mon, sun = _week_bounds(dt.date.fromisoformat(target_sun))
+        week_range = [mon, sun]
+    return data, week_range, None
+
+
+def _format_complaint_line(c: dict) -> str:
+    rid = str(c.get("rid") or "").strip()
+    date_s = str(c.get("date") or "").strip()
+    platform = str(c.get("platform") or "").strip()
+    ship = str(c.get("ship") or "").strip()
+    plat_ship = f"{platform}·{ship}" if (platform and ship) else (platform or ship)
+    r_val = clean(c.get("rating"))
+    if r_val is None:
+        rating_s = ""
+    else:
+        rs = str(r_val)
+        rating_s = rs if rs.endswith("分") else f"{rs}分"
+    mid = " ".join(p for p in (date_s, plat_ship, rating_s) if p)
+    topic = str(c.get("topic") or "").strip()
+    point = str(c.get("point") or "").strip() or snip(c.get("text"), n=60)
+    tail = f"{topic}：{point}" if (topic and point) else (topic or point)
+    return "｜".join(p for p in (rid, mid, tail) if p)
+
+
+def _render_weekly_md(data: dict, week_range: list) -> str:
+    lines = [f"# 世纪游轮舆情与竞品监测周报（{week_range[0]} 至 {week_range[1]}）"]
+    score = data.get("score") if isinstance(data.get("score"), dict) else {}
+    total = score.get("total") if score.get("total") is not None else data.get("total")
+    prev = score.get("prev")
+    l3 = data.get("L3")
+    ctrip_avg = data.get("ctrip_avg")
+    meta = []
+    if clean(total) is not None:
+        t_str = f"综合评分 {clean(total)}"
+        if clean(prev) is not None:
+            t_str += f"（上周 {clean(prev)}）"
+        meta.append(t_str)
+    if clean(l3) is not None:
+        meta.append(f"L3 风险 {clean(l3)}")
+    if clean(ctrip_avg) is not None:
+        meta.append(f"携程均分 {clean(ctrip_avg)}")
+    if meta:
+        lines.append("｜".join(meta))
+
+    abstract = [a for a in (data.get("abstract") or []) if isinstance(a, dict) and (a.get("text") or a.get("label"))]
+    if abstract:
+        lines.append("")
+        for sec in abstract:
+            label = str(sec.get("label") or "").strip()
+            text = str(sec.get("text") or "").strip()
+            if label and text:
+                lines.append(f"**{label}**：{text}")
+            elif text:
+                lines.append(text)
+            elif label:
+                lines.append(f"**{label}**")
+    else:
+        issues = data.get("issues") or []
+        if issues:
+            lines.append("")
+            lines.append("## 本周主要问题")
+            for it in issues:
+                if isinstance(it, dict):
+                    title = str(it.get("title") or "").strip()
+                    if not title:
+                        continue
+                    tags = [x for x in (it.get("kind"), "扣分" if it.get("deduct") else None) if x]
+                    suffix = f"（{'·'.join(str(x) for x in tags)}）" if tags else ""
+                    lines.append(f"- {title}{suffix}")
+                elif it:
+                    lines.append(f"- {it}")
+
+    complaints = [c for c in (data.get("complaints") or []) if isinstance(c, dict)]
+    if complaints:
+        lines.append("")
+        lines.append("## 不满清单")
+        for c in complaints:
+            line = _format_complaint_line(c)
+            if line:
+                lines.append(f"- {line}")
+
+    return "\n".join(lines)
+
+
+def _match_topics(topics: list, query: str) -> list:
+    q = str(query).strip().lower()
+    if not q:
+        return []
+    valid = [t for t in topics if isinstance(t, dict)]
+    exact = [t for t in valid if str(t.get("name") or "").strip().lower() == q]
+    if exact:
+        return exact
+    sub = [t for t in valid if (n := str(t.get("name") or "").strip().lower()) and (q in n or n in q)]
+    if sub:
+        return sub
+    tokens = [tok for tok in q.split() if tok]
+    if len(tokens) > 1:
+        tok_hit = [t for t in valid if (n := str(t.get("name") or "").lower()) and all(tok in n for tok in tokens)]
+        if tok_hit:
+            return tok_hit
+    body = [t for t in valid if q in (str(t.get("summary") or "") + " " + str(t.get("judgement") or "")).lower()]
+    if body:
+        return body
+    q_clean = re.sub(r"\s+", "", q)
+    if len(q_clean) >= 2:
+        q_grams = {q_clean[i:i + 2] for i in range(len(q_clean) - 1)}
+        scored = []
+        for t in valid:
+            name = re.sub(r"\s+", "", str(t.get("name") or "").lower())
+            if not name:
+                continue
+            hits = sum(1 for g in q_grams if g in name)
+            if hits / len(q_grams) >= 0.5:
+                scored.append((hits, t))
+        if scored:
+            scored.sort(key=lambda x: x[0], reverse=True)
+            return [t for _, t in scored]
+    return []
+
+
+def _match_event(events: list, section):
+    sec = str(section).strip()
+    if not sec:
+        return None
+    valid = [e for e in events if isinstance(e, dict)]
+    for e in valid:
+        if str(e.get("section") or "").strip() == sec:
+            return e
+    m = re.search(r"\d+(?:\.\d+)*", sec)
+    if m:
+        num = m.group(0)
+        for e in valid:
+            if str(e.get("section") or "").strip() == num:
+                return e
+    low = sec.lower()
+    for e in valid:
+        if low in str(e.get("title") or "").lower():
+            return e
+    return None
+
+
 def t_brief(kind="daily", asof=None):
     if kind not in ("morning", "daily", "weekly"):
         raise ToolError("kind 只能是 morning（晨报）/ daily（动态）/ weekly（周报）")
+    if kind == "weekly":
+        data, week_range, miss = _load_weekly(asof)
+        if miss is not None:
+            return miss
+        md = _render_weekly_md(data, week_range)
+        return dict(kind="weekly", week=week_range, md=md[:12000],
+                    docx=str(data.get("docx") or ""), generated_at=str(data.get("generated_at") or ""))
     script = os.path.join(cruise_root(), "sentinel", "briefs.py")
     if not os.path.exists(script):
         return missing("sentinel/briefs.py（简报脚本尚未部署）")
@@ -497,6 +720,111 @@ def t_brief(kind="daily", asof=None):
         raise ToolError("简报脚本输出不是 JSON")
     md = d.get("md") or ""
     return dict(kind=kind, asof=(d.get("facts") or {}).get("asof"), md=md[:12000], truncated=len(md) > 12000)
+
+
+def t_weekly_detail(week=None, rid=None, topic=None, section=None):
+    data, week_range, miss = _load_weekly(week)
+    if miss is not None:
+        return miss
+    complaints = [c for c in (data.get("complaints") or []) if isinstance(c, dict)]
+    topics = [t for t in (data.get("topics") or []) if isinstance(t, dict)]
+    events = [e for e in (data.get("events") or []) if isinstance(e, dict)]
+
+    has_rid = rid not in (None, "") and str(rid).strip() != ""
+    has_topic = topic not in (None, "") and str(topic).strip() != ""
+    has_section = section not in (None, "") and str(section).strip() != ""
+
+    if not (has_rid or has_topic or has_section):
+        score = data.get("score") if isinstance(data.get("score"), dict) else None
+        if score is None:
+            score = compact({"total": data.get("total"), "L3": data.get("L3"), "ctrip_avg": data.get("ctrip_avg")})
+        out = dict(
+            week=week_range,
+            generated_at=str(data.get("generated_at") or ""),
+            docx=str(data.get("docx") or ""),
+            score=score,
+            complaints=[compact(dict(
+                rid=c.get("rid"), tier=c.get("tier"), date=c.get("date"), platform=c.get("platform"),
+                ship=c.get("ship"), rating=c.get("rating"), topic=c.get("topic"), point=c.get("point"),
+                section=c.get("section"), deduct=c.get("deduct"),
+            )) for c in complaints],
+            topics=[compact(dict(name=t.get("name"), tendency=t.get("tendency"), count=t.get("count"))) for t in topics],
+            events=[compact(dict(
+                section=e.get("section"), title=e.get("title"), kind=e.get("kind"),
+                rids=e.get("rids"), deduct=e.get("deduct"),
+            )) for e in events],
+        )
+        if clean(data.get("L3")) is not None:
+            out["L3"] = clean(data.get("L3"))
+        if clean(data.get("ctrip_avg")) is not None:
+            out["ctrip_avg"] = clean(data.get("ctrip_avg"))
+        questions = [q for q in (data.get("questions") or []) if isinstance(q, dict)]
+        if questions:
+            out["questions"] = questions
+        if not events and data.get("issues"):
+            out["issues"] = data.get("issues")
+        return out
+
+    def _lookup_rid():
+        q = str(rid).strip().upper()
+        for c in complaints:
+            if str(c.get("rid") or "").strip().upper() == q:
+                res = dict(found=True, complaint=c)
+                sec_id = str(c.get("section") or "").strip()
+                if sec_id:
+                    ev = _match_event(events, sec_id)
+                    if ev:
+                        res["event"] = compact(dict(section=ev.get("section"), title=ev.get("title"), kind=ev.get("kind"), rids=ev.get("rids")))
+                return res
+        return dict(
+            found=False,
+            rid=str(rid).strip(),
+            available_rids=[c.get("rid") for c in complaints if c.get("rid")],
+            note=f"本周周报中没有编号为 {str(rid).strip()} 的不满记录。",
+        )
+
+    def _lookup_topic():
+        hits = _match_topics(topics, topic)
+        if hits:
+            return dict(found=True, query=str(topic).strip(), matched=len(hits), topics=hits)
+        return dict(
+            found=False,
+            query=str(topic).strip(),
+            available_topics=[t.get("name") for t in topics if t.get("name")],
+            note=f"本周周报中没有匹配“{str(topic).strip()}”的议题。",
+        )
+
+    def _lookup_section():
+        ev = _match_event(events, section)
+        if ev:
+            rids = {str(r).strip().upper() for r in (ev.get("rids") or []) if r}
+            ev_sec = str(ev.get("section") or "").strip()
+            rel = [c for c in complaints
+                   if (rids and str(c.get("rid") or "").strip().upper() in rids)
+                   or (ev_sec and str(c.get("section") or "").strip() == ev_sec)]
+            return dict(found=True, event=ev, related_complaints=rel)
+        return dict(
+            found=False,
+            section=str(section).strip(),
+            available_sections=[compact(dict(section=e.get("section"), title=e.get("title"))) for e in events],
+            note=f"本周周报中没有小节 {str(section).strip()} 对应的事件。",
+        )
+
+    if sum((has_rid, has_topic, has_section)) == 1:
+        if has_rid:
+            return dict(week=week_range, **_lookup_rid())
+        if has_topic:
+            return dict(week=week_range, **_lookup_topic())
+        return dict(week=week_range, **_lookup_section())
+
+    out = dict(week=week_range)
+    if has_rid:
+        out["complaint_result"] = _lookup_rid()
+    if has_topic:
+        out["topic_result"] = _lookup_topic()
+    if has_section:
+        out["event_result"] = _lookup_section()
+    return out
 
 
 # ------------------------------------------------------------------ 工具目录
@@ -536,9 +864,14 @@ TOOLS = {
                      _s("", platform=STR("平台名，默认全部"))),
     "report_files": (t_report_files, "列出已生成的报告文件（周报 Word、品牌力报告等，按修改时间倒序），返回文件名、大小、时间和本机路径；用户要“把周报文件发我”时用它找文件，再用 im_send_file 发送。",
                      _s("", limit=INT("条数，默认 10", 1, 50), keyword=STR("文件名关键词，如 周报、品牌力"))),
-    "brief": (t_brief, "生成确定性简报全文（与每日推送同一口径）：morning=晨报、daily=当日动态、weekly=周报。返回 markdown。用户要“今天的晨报/本周周报”时用它，不要自己重新拼。",
+    "brief": (t_brief, "获取简报全文（与每日/每周推送同口径）：morning=晨报、daily=当日动态、weekly=读取正式周报存档。返回 markdown。用户要“今天的晨报/本周周报”时用它，不要自己重拼。",
               {**_s("", kind={"type": "string", "enum": ["morning", "daily", "weekly"], "description": "简报类型"},
-                    asof=STR("日期 YYYY-MM-DD；周报默认最近一个周日")), "required": ["kind"]}),
+                    asof=STR("日期 YYYY-MM-DD；周报传该周周日（不填默认最新一期）")), "required": ["kind"]}),
+    "weekly_detail": (t_weekly_detail, "查询正式周报存档明细：按编号(rid)查不满全文、按议题(topic)查概述/研判/原话、按小节(section)查事件，全不填返目录。回答‘周报里 R3 是什么’‘这周大家在说欧洲河轮什么’‘3.1 那个事件详情’这类追问时用。",
+                      _s("", week=STR("周报对应日期 YYYY-MM-DD（周日或该周任一天）；不填默认最新一期"),
+                         rid=STR("不满编号，如 R1、R3"),
+                         topic=STR("议题名关键词（模糊匹配），如 欧洲河轮"),
+                         section=STR("事件小节号，如 3.1"))),
 }
 
 
