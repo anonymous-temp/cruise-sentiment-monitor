@@ -346,3 +346,57 @@ def summary(payload: dict, texts: list[str]) -> dict:
     for k, cap in (("平台说明", 26), ("子话题要点", 50), ("分船要点", 50)):
         out[k] = {str(a): t for a, b in (j.get(k) or {}).items() if (t := ok_text(b, cap + 6, pool, texts))}
     return out
+
+
+# ---------------------------------------------------------------- 5. 舆情内容分析（2026-12-17 业主：核心是看舆情表达了什么，图表只是辅助）
+VOICE_SYS = STYLE + """
+写“舆情内容分析”：本周与世纪游轮相关的消费者、达人与媒体内容到底表达了什么。材料 voices 是非官方内容（社交媒体帖子、评论区评论、携程/同程点评，who 为发布者类型），
+official 是世纪官方账号发布及其下的用户评论。输出：
+{"议题":[{"名称":"不超过12字，如“春节航次与价格”","倾向":"正面/负面/分化/中性","依据":["v1","v7"],
+          "概述":"不超过240字：谁在说（消费者、达人、媒体，哪些平台）、说了什么、正面与负面各是什么、有无分歧；用自己的话概括，可用「」逐字引用原文短句",
+          "原话":[{"id":"v1","摘录":"从该条原文逐字摘录，不超过60字"}]}],
+ "内容结构":"不超过180字：社交媒体上世纪相关内容主要是哪几类（攻略/选购、种草/体验分享、吐槽、咨询、营销转载），互动最高的几条内容讲什么；没有社交媒体内容写空字符串",
+ "评论区":"不超过160字：帖子评论区里消费者的主要观点和情绪；没有评论写空字符串",
+ "提问":[{"id":"v3","问题":"不超过30字，消费者具体在问什么"}],
+ "官方反响":"不超过160字：官方账号本周发布了哪些主题，用户在下面怎么回应；没有官方内容写空字符串"}
+要求：议题3—6个，按讨论量和影响排序，正面与负面议题都要写；同一条内容可以归入多个议题；依据列出与该议题相关的全部条目 id；
+原话2—4条，必须是依据里条目的原文逐字摘录，优先选具体、有信息量的句子（说清了什么好、什么不好、为什么）；不罗列数字，不写建议或措施。"""
+
+
+def voices(material: dict) -> dict:
+    """议题归纳，逐项校验：依据只能是给定条目；原话必须逐字出自所引条目；数字必须在材料里。"""
+    out = {"议题": [], "内容结构": "", "评论区": "", "提问": [], "官方反响": ""}
+    vs = material.get("voices") or []
+    if not vs:
+        return out
+    payload = {"voices": [{k: x.get(k) for k in ("id", "platform", "type", "who", "date", "ship", "rating", "engagement", "likes", "text")} for x in vs],
+               "official": [{k: x.get(k) for k in ("id", "platform", "date", "engagement", "text", "comments")} for x in material.get("official") or []]}
+    j = chat(VOICE_SYS, payload, max_tokens=5000)
+    if not isinstance(j, dict):
+        return out
+    by = {x["id"]: x for x in vs}
+    texts = [x["text"] for x in vs] + [x["text"] for x in material.get("official") or []] + [c["text"] for x in material.get("official") or [] for c in x.get("comments") or []]
+    pool = BW.num_pool(payload)
+    for t in (j.get("议题") or [])[:6]:
+        ids = [i for i in dict.fromkeys(str(i) for i in (t.get("依据") or [])) if i in by]
+        name = re.sub(r"\s+", "", str(t.get("名称") or ""))[:14]
+        if not ids or not name or TECH.search(name):
+            continue
+        quotes = []
+        for q in t.get("原话") or []:
+            qid, qt = str(q.get("id") or ""), re.sub(r"\s+", " ", str(q.get("摘录") or "")).strip().strip("「」“”\"")
+            if qid in by and qt and len(qt) <= 90 and norm(qt) and norm(qt) in norm(by[qid]["text"]) and qid not in {x["id"] for x in quotes}:
+                quotes.append(dict(id=qid, text=qt))
+        summ = ok_text(t.get("概述"), 270, pool, [by[i]["text"] for i in ids])
+        if not quotes and not summ:
+            continue
+        out["议题"].append(dict(名称=name, 倾向=str(t.get("倾向") or "")[:4], ids=ids, 概述=summ, 原话=quotes[:4]))
+    out["内容结构"] = ok_text(j.get("内容结构"), 200, pool, texts)
+    out["评论区"] = ok_text(j.get("评论区"), 180, pool, texts)
+    out["官方反响"] = ok_text(j.get("官方反响"), 180, pool, texts)
+    for q in (j.get("提问") or [])[:8]:
+        qid = str(q.get("id") or "")
+        qq = ok_text(q.get("问题"), 40, pool, texts)
+        if qid in by and qq:
+            out["提问"].append(dict(id=qid, 问题=qq))
+    return out

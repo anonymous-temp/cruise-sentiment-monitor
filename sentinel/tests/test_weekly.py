@@ -136,8 +136,9 @@ def test_weekly_build_with_validation(env, monkeypatch):
     import zipfile
     xml = zipfile.ZipFile(r["docx"]).read("word/document.xml").decode()
     assert 'w:anchor="R1"' in xml and 'w:name="R1"' in xml and 'w:name="S1_2"' in xml     # 编号可点击跳到 3.1 原文
-    i_body, i_app = txt.find("一、本周概览"), txt.find("D. 数据口径与评分方法")
-    assert 0 <= i_body < i_app and "星级映射" not in txt[:i_app] and "星级映射" in txt[i_app:]   # 评分公式只在附录
+    i_body, i_app = txt.find("一、本周概览"), txt.find("D. 数据来源与覆盖")
+    assert 0 <= i_body < i_app and "星级映射" not in txt and "E1  不满与待改进的分层" in txt[i_app:]   # 附录只放数据来源与分类分级（2026-12-17）
+    assert "二、舆情内容分析" in txt and "飞猪、美团、大众点评" not in txt
     h = json.load(open(env / "hist" / "2026-12-13.json", encoding="utf-8"))
     assert h["L3"] == 1 and h["issues"][0]["title"] == "远航餐饮重复油腻反馈"
 
@@ -181,7 +182,7 @@ def test_numbering_tiers_and_links():
     assert [x["id"] for x in order] == ["i4", "i3", "i5", "i2", "i1"]
     assert [x["层级"] for x in order] == ["低分差评", "低分差评", "社媒负面", "中分不满", "高分待改进"]
     assert dis[1]["话题"] == "餐饮" and dis[0]["话题"] == "网络/WiFi"          # 并入餐饮事件的岸上点评按事件话题计
-    assert ev["sec"] == "2.1" and dis[0]["sec"] == "2.3" and dis[0]["deduct"] is False
+    assert ev["sec"] == "3.1" and dis[0]["sec"] == "3.3" and dis[0]["deduct"] is False
     assert plain(OV.rlinks([dis[3], dis[2], dis[1]])) == "R1、R2、R4"
     assert plain(OV.rlinks([dis[3], dis[2], dis[4]])) == "R1–R3"
 

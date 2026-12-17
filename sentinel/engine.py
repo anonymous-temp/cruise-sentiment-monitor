@@ -48,13 +48,15 @@ def ota_brand(brand, ship=""):
     return b
 
 # 2026-12-14 增补：海上邮轮语境下的同名船（如「梦想号邮轮」日韩航线、MSC荣耀号）不推断为世纪；「医美」中的「美维」不计为美维品牌
-SEA_RX = re.compile(r"MSC|地中海邮轮|歌诗达|皇家加勒比|日韩|韩日|上海邮轮|邮轮港|吴淞|公主号|星梦邮轮|招商伊敦|爱达|鼓浪屿|海上农家乐|海洋邮轮|出海|公海", re.I)
+SEA_RX = re.compile(r"MSC|地中海邮轮|歌诗达|皇家加勒比|日韩|韩日|日元|韩元|济州|福冈|长崎|冲绳|釜山|成真邮轮|蓝梦|天海邮轮|上海邮轮|邮轮港|吴淞|公主号|星梦邮轮|招商伊敦|爱达|鼓浪屿|海上农家乐|海洋邮轮|出海|公海", re.I)
+# 2026-12-17：裸船名（梦想号、荣耀号…）必须同时有长江语境才推断为世纪——小红书“12.15梦想号取消…日元韩元换了”（海上邮轮）被算成世纪梦想号，写进了周报负面议题
+YANGTZE_RX = re.compile(r"三峡|长江|宜昌|重庆|丰都|奉节|巫山|巫峡|瞿塘|西陵|白帝城|神女|鬼城|三峡大坝|石宝寨|小三峡|神农溪|万州|荆州|渝沪")
 def detect_brands(text):
     t = re.sub(r"医美", "医_", text or ""); found = {b for b, rx in ALIAS_RX.items() if rx.search(t)}
     if CTX.search(t): found |= {b for s_, (b, rx) in SHIP_RX.items() if rx.search(t)}
     ships = sorted({s for s, (b, rx) in SHIP_RX.items() if rx.search(t) and (b in found)})
     implicit = False
-    if "世纪" not in found and CTX.search(t):
+    if "世纪" not in found and CTX.search(t) and YANGTZE_RX.search(t):
         m = [x for x in IMPL_RX.findall(t)]
         if m and not IMPL_EXCL.search(t) and not SEA_RX.search(t): found.add("世纪"); implicit = True
     return found, ships, implicit

@@ -33,7 +33,7 @@ def default_routes():
         ("GET", "/api/v1/douyin/web/fetch_video_comments"): lambda p, b: F.douyin_comments(p["aweme_id"]),
         ("GET", "/api/v1/xiaohongshu/app_v2/search_notes"): F.xhs_search(),
         ("GET", "/api/v1/xiaohongshu/app_v2/get_note_comments"): lambda p, b: F.xhs_comments(p["note_id"]),
-        ("GET", "/api/v1/kuaishou/app/search_video_v2"): F.kuaishou_search(),
+        ("GET", "/api/v1/kuaishou/app/search_comprehensive"): F.kuaishou_search(),
         ("GET", "/api/v1/kuaishou/app/fetch_video_comment"): lambda p, b: F.kuaishou_comments(p["photo_id"]),
         ("GET", "/api/v1/weibo/web_v2/fetch_advanced_search"): F.weibo_search(),
         ("GET", "/api/v1/weibo/web_v2/fetch_post_comments"): lambda p, b: F.weibo_comments(p["id"]),

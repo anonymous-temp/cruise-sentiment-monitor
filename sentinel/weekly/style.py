@@ -322,7 +322,7 @@ class Doc:
         va.set(qn("w:val"), "center")
         _tcpr(cell).append(va)
 
-    def table(self, headers, rows, cms, highlight="世纪", size=8.5, center_from=1, anchors=None):
+    def table(self, headers, rows, cms, highlight="世纪", size=8.5, center_from=1, anchors=None, left=()):
         """anchors：与 rows 等长的书签名列表（空串＝不加），加在该行第一格，供正文跳转到这一行。"""
         t = self.d.add_table(rows=1 + len(rows), cols=len(headers))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -334,7 +334,7 @@ class Doc:
             hl = bool(highlight) and row and str(row[0]).startswith(highlight)
             fill = HL if hl else (ROWALT if i % 2 else None)
             for j, v in enumerate(row):
-                self.cell(t.rows[i + 1].cells[j], v, center=j >= center_from, size=size, bold=hl, color=BURG if hl else INK, fill=fill,
+                self.cell(t.rows[i + 1].cells[j], v, center=j >= center_from and j not in left, size=size, bold=hl, color=BURG if hl else INK, fill=fill,
                           anchor=(anchors[i] if anchors and j == 0 and i < len(anchors) else ""))
             no_split(t.rows[i + 1])
         for c in t.rows[0].cells:

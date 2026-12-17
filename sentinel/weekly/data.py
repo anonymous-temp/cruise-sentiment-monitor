@@ -261,9 +261,10 @@ def coverage(D: WeekData) -> tuple[list[str], list[str]]:
     r = D.runs
     if not len(r):
         return [], []
+    ever = {re.sub(r"^TikHub·", "", x) for x in r[r.status.isin(["ok_new", "ok_no_new"])].platform}   # 从未成功过的渠道（未开通账号）不列为“未采到”（2026-12-17 业主：别写）
     r = r[(r.started_at.fillna("") >= D.W.start) & (r.started_at.fillna("") <= D.W.end + "T23:59:59")]
     ok = sorted({re.sub(r"^TikHub·", "", x) for x in r[r.status.isin(["ok_new", "ok_no_new"])].platform})
-    bad = sorted({re.sub(r"^TikHub·", "", x) for x in r.platform} - set(ok))
+    bad = sorted(({re.sub(r"^TikHub·", "", x) for x in r.platform} - set(ok)) & ever)
     drop = {"传播追踪", "官方号", "热榜"}
     return [x for x in ok if x not in drop], [x for x in bad if x not in drop]
 
@@ -642,3 +643,34 @@ def name_clip(t, name, n=90) -> str:
         return clip(t, n)
     start = max(t.rfind(ch, 0, i) for ch in "。！？；!?;，,") + 1
     return ("…" if start > 0 else "") + clip(t[start:], n)
+
+
+def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -> dict:
+    """“舆情内容分析”的材料（2026-12-17 业主：舆情监测的核心是看舆情表达了什么）：
+    本周世纪相关的非官方内容——各社交平台帖子（按互动）、评论区评论（按点赞）、交易平台点评（先低分、再按篇幅）；官方账号发布单列并附其下评论。"""
+    w = D.win(D.W)
+    a = w[w.brand == SELF]
+    off = a.account_type.fillna("").str.contains("官方")
+    soc = a[a.platform.isin(CONTENT) & ~off]
+    posts = soc[soc.source_type == "内容"].sort_values("engagement", ascending=False).head(k_posts)
+    coms = a[a.platform.isin(CONTENT) & (a.source_type == "评论区")].sort_values("likes", ascending=False).head(k_comments)
+    ota = a[a.platform.isin(OTA)].copy()
+    if len(ota):
+        ota["_r"] = pd.to_numeric(ota.get("rating_star", ota.rating), errors="coerce").fillna(5)
+        ota["_n"] = ota.t.str.len()
+        ota = ota[ota._n >= 12].sort_values(["_r", "_n"], ascending=[True, False]).head(k_ota)
+    voices = []
+    for df in (posts, coms, ota):
+        for _, x in df.iterrows():
+            v = item_view(x, f"v{len(voices) + 1}", 220)
+            v["who"] = x.get("account_type") or ("消费者" if x.get("platform") in OTA else "用户")
+            v["likes"] = int(x.get("likes") or 0)
+            voices.append(v)
+    offp = a[a.platform.isin(CONTENT) & off & (a.source_type == "内容")].sort_values("engagement", ascending=False).head(k_off)
+    official = []
+    for i, (_, x) in enumerate(offp.iterrows()):
+        v = item_view(x, f"o{i + 1}", 160)
+        v["comments"] = comments_under(D, [x["item_id"]], 3)
+        official.append(v)
+    return dict(voices=voices, official=official, n_posts=int(len(soc[soc.source_type == "内容"])), n_comments=int(len(coms)),
+                n_ota=int(len(a[a.platform.isin(OTA)])), n_official=int(len(a[a.platform.isin(CONTENT) & off & (a.source_type == "内容")])))

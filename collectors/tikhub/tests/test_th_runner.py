@@ -156,7 +156,7 @@ def test_failed_queries_retried_once_later(make_runner, env):
     assert len(xhs["failed_queries"]) == 4 and xhs["retry"]["status"] == "ok_new" and xhs["retry"]["failed_queries"] == []
     assert 600 in slept and "retry" not in res["platforms"]["weibo"]
     n_search = http.paths().count("/api/v1/xiaohongshu/app_v2/search_notes")
-    assert n_search == 3 * 2 + 4          # 首轮 3 个查询各重试 1 次后停平台；补跑 4 个
+    assert n_search == 3 * 2 + 4 * 2      # 首轮 3 个查询各重试 1 次后停平台；补跑 4 个（本品牌查询每个最多翻 2 页）
     # 不传 retry_failed_after 时不补跑
     state["down"] = True
     res2 = r.run_tier("1", ["xhs"], force=True, limit_queries=4)

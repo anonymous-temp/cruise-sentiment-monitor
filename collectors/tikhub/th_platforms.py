@@ -22,7 +22,8 @@ EP = {
     "xhs": dict(search="/api/v1/xiaohongshu/app_v2/search_notes", comments="/api/v1/xiaohongshu/app_v2/get_note_comments",
                 user_search="/api/v1/xiaohongshu/app_v2/search_users", user_posts="/api/v1/xiaohongshu/app_v2/get_user_posted_notes",
                 stats="/api/v1/xiaohongshu/app_v2/get_note_detail", stats_batch="/api/v1/xiaohongshu/app_v2/get_notes_detail_batch"),
-    "kuaishou": dict(search="/api/v1/kuaishou/app/search_video_v2", comments="/api/v1/kuaishou/app/fetch_video_comment",
+    # 快手搜索 2026-12-17 由 search_video_v2 改为 search_comprehensive：前者不能按时间排序，返回 229 条只有 1 条在时间窗内
+    "kuaishou": dict(search="/api/v1/kuaishou/app/search_comprehensive", comments="/api/v1/kuaishou/app/fetch_video_comment",
                      user_search="/api/v1/kuaishou/app/search_user_v2", user_posts="/api/v1/kuaishou/app/fetch_user_post_v2",
                      stats="/api/v1/kuaishou/app/fetch_videos_batch"),
     "weibo": dict(search="/api/v1/weibo/web_v2/fetch_advanced_search", comments="/api/v1/weibo/web_v2/fetch_post_comments",
@@ -107,6 +108,8 @@ def window_option(pk: str, since_hours: float) -> Any:
         return "day" if h <= 24 else ("week" if h <= 168 else "half_year")
     if pk == "zhihu":
         return "a_day" if h <= 24 else ("a_week" if h <= 168 else ("three_months" if h <= 2200 else "a_year"))
+    if pk == "kuaishou":
+        return "one_day" if h <= 24 else ("one_week" if h <= 168 else "one_month")
     return None
 
 
@@ -203,7 +206,8 @@ def ks_feed(f: dict) -> Optional[dict]:
 
 def ks_search(client, q: str, since_hours: float, state: Optional[dict]) -> tuple[list, Optional[dict]]:
     st = state or {}
-    j = client.get(EP["kuaishou"]["search"], {"keyword": q, "pcursor": st.get("pcursor", "")})
+    j = client.get(EP["kuaishou"]["search"], {"keyword": q, "pcursor": st.get("pcursor", ""), "sort_type": "newest",
+                                              "publish_time": window_option("kuaishou", since_hours)})
     d = j.get("data") or {}
     posts = [p for p in (ks_feed(x.get("feed")) for x in d.get("mixFeeds") or []) if p]
     pc = str(d.get("pcursor") or "")

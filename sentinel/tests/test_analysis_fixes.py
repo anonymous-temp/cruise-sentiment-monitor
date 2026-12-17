@@ -243,3 +243,14 @@ def test_hotlist_hit_alert_once(db, tmp_path, monkeypatch):
 ])
 def test_worth_it_question_not_negative(text, want):
     assert E.sentiment(text) == want
+
+
+def test_bare_ship_needs_yangtze_context():
+    """裸船名只在长江语境下推断为世纪（2026-12-17：海上邮轮“梦想号”停航被算成世纪梦想号）。"""
+    import engine as E
+    f, _, imp = E.detect_brands("12.15梦想号取消！！开开心心买了尾单，意外险买了，流量卡到了，日元韩元换了，邮轮取消")
+    assert "世纪" not in f
+    f, _, imp = E.detect_brands("1215梦想号停航（天气原因） 成真邮轮实惨，前有理想号反复改线，船上的乘客下不来")
+    assert "世纪" not in f
+    f, _, imp = E.detect_brands("坐梦想号游轮游三峡，阳台房太舒服了")
+    assert "世纪" in f and imp

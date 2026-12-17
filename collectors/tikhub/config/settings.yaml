@@ -18,8 +18,8 @@ tier1_runs_per_day: 2          # 只用于 plan 命令的费用估算；实际�
 # every_hours：同一（平台, 查询词）两次采集的最小间隔；未到期的组合本轮跳过（--force 忽略）。
 tiers:
   1:
-    since_hours: 48             # 时间窗：早于此的结果不入新、不再翻页
-    max_pages: 1
+    since_hours: 168            # 时间窗：早于此的结果不入新、不再翻页（2026-12-17 由 48 改 168：周报要整周内容）
+    max_pages: 2                # 本品牌查询一周内容可能超过一页
     every_hours: {fast: 2, slow: 6}             # 主查询（世纪游轮 + 本品牌风险词）：fast 平台每 2 小时，slow 平台每 6 小时
     secondary_every_hours: {fast: 6, slow: 12}  # 次查询（世纪邮轮/冠达世纪 + 行业风险词）
     ship_every_hours: 24                        # 本品牌船名

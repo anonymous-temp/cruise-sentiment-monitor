@@ -22,6 +22,7 @@ from style import link
 TIER_OTA = {1: "低分差评", 2: "中分不满", 3: "高分待改进"}
 TIER_SOC = {1: "社媒负面", 2: "社媒不满"}
 HIGH = 4.5
+EVT, CMT, COMP = "3", "4", "六"      # 章节号：三、重点舆情事件详情；四、重点评论；六、竞品（2026-12-17 起二为“舆情内容分析”）
 DIMS = [("口碑基础", "base", 0.40), ("本周风险", "risk", 0.25), ("周度变化", "s_chg", 0.15), ("相对位置", "rel", 0.20)]
 SHORT = lambda s: re.sub(r"^世纪|号$|观光船$", "", str(s or ""))
 
@@ -61,9 +62,9 @@ def number(dissat: list, issues: list, max_cards: int = 6) -> tuple[list, list, 
     cards = [i for i in issues if i["deduct"] or i.get("written")][:max_cards]
     rest = [i for i in issues if i not in cards]
     for n, e in enumerate(cards, 1):
-        e["sec"] = f"2.{n}"
+        e["sec"] = f"{EVT}.{n}"
     for e in rest:
-        e["sec"] = f"2.{len(cards) + 1}"
+        e["sec"] = f"{EVT}.{len(cards) + 1}"
     owner = {x["id"]: e for e in issues for x in e["items"]}
     order = sorted(dissat, key=lambda x: (tier_of(x), x["rating"] if x.get("rating") is not None else 9, x["date"]))
     for k, x in enumerate(order, 1):
@@ -137,8 +138,9 @@ def attribution(D, A, B, order, issues, evp) -> dict:
             else:
                 sp = w * 0.5 * (A["s_star"] - B["s_star"]) if B.get("s_star") is not None else None
                 lp = w * 0.5 * (A["s_low"] - B["s_low"]) if B.get("s_low") is not None else None
-                why = (f"年内均分{B['star']:.2f}→{A['star']:.2f}" + (f"（{sgn(sp, 2)}）" if sp is not None else "") if B.get("star") is not None else f"年内均分{A['star']:.2f}") \
-                    + "；" + (f"年内低分占比{B['low']:.1f}%→{A['low']:.1f}%" + (f"（{sgn(lp, 2)}）" if lp is not None else "") if B.get("low") is not None else f"年内低分占比{A['low']:.1f}%")
+                eff = lambda v: "无变化" if v is None or abs(v) < 0.005 else f"影响总分{sgn(v, 2)}"
+                why = (f"年内均分{B['star']:.2f}→{A['star']:.2f}（{eff(sp)}）" if B.get("star") is not None else f"年内均分{A['star']:.2f}") \
+                    + "；" + (f"年内低分占比{B['low']:.1f}%→{A['low']:.1f}%（{eff(lp)}）" if B.get("low") is not None else f"年内低分占比{A['low']:.1f}%")
                 k_low = len(low_items)
                 why += (f"；本周低分{k_low}条（{rlinks(low_items)}），占本周{A['n_now']}条的{k_low / A['n_now'] * 100:.1f}%" if k_low and A["n_now"] else "；本周无低分点评")
                 if d is not None and abs(d) >= 0.05:
@@ -160,20 +162,26 @@ def attribution(D, A, B, order, issues, evp) -> dict:
                 why = (f"携程周均分{A['m_prev']:.2f}→{A['m_now']:.2f}（{sgn(A['chg'], 2)}），本项得{A['s_chg']:.1f}"
                        + (f"（按公式为{raw:.1f}，超出上限按100计）" if raw > 100 else f"（按公式为{raw:.1f}，低于下限按0计）" if raw < 0 else "")
                        + (f"；上周本项{B['s_chg']:.1f}（上周均分较前一周{sgn(B['chg'], 2)}）" if B.get("s_chg") is not None else ""))
-                if wm:
-                    g = [f"{TIER_OTA[t]}{sgn(groups[t], 2)}" for t in (1, 2, 3) if any(x['tier'] == t and x['platform'] == '携程' for x in order)]
+                if wm and (A["chg"] < 0 or any(x["tier"] < 3 for x in order if x["platform"] == "携程")):
+                    g = []
+                    for t in (1, 2, 3):
+                        if any(x["tier"] == t and x["platform"] == "携程" for x in order):
+                            g.append(f"{TIER_OTA[t]}{sgn(groups[t], 2)}" + ("（" + "、".join(f"{link(x['rid'], x['rid'])} {sgn(per.get(x['rid'], 0), 2)}" for x in low_items if x["rid"] in per) + "）" if t == 1 and low_items else ""))
                     g.append(f"其余点评{sgn(groups[0], 2)}")
-                    why += "。相对上周均分，各组拉动：" + "，".join(g)
-                    if low_items:
-                        why += "（" + "、".join(f"{link(x['rid'], x['rid'])} {sgn(per.get(x['rid'], 0), 2)}" for x in low_items if x["rid"] in per) + "）"
+                    why += "。相对上周均分，各组对周均分的拉动：" + "，".join(g)
+                elif wm:
+                    why += f"。本周{A['n_now']}条点评评分{min(r['rating'] for r in wm['rows']):g}—{max(r['rating'] for r in wm['rows']):g}分，无低分与中分不满"
                 if d is not None and abs(d) >= 0.05:
                     s = f"「周度变化」{sgn(d)}分：携程周均分{A['m_prev']:.2f}→{A['m_now']:.2f}"
                     if A["chg"] < 0 and low_items:
-                        s += f"，低分差评{rlinks(low_items)}合计拉低{abs(groups[1]):.2f}"
+                        rest_ = [r["rating"] for r in wm["rows"] if r["item_id"] not in {x["item_id"] for x in low_items}]
+                        s += f"，低分差评{rlinks(low_items)}相对上周均分合计拉低周均分{abs(groups[1]):.2f}分" \
+                             + (f"（不计这{len(low_items)}条，其余{len(rest_)}条均分{DA.hu(sum(rest_) / len(rest_), 2):.2f}）" if rest_ else "")
                     elif A["chg"] > 0:
-                        s += f"，本周{A['n_now']}条中{sum(1 for r in wm.get('rows', []) if r['star'] > 0)}条高于上周均分"
-                    if B.get("s_chg") is not None and abs(B["s_chg"] - 90) >= 1:
-                        s += f"（上周本项{B['s_chg']:.1f}，非持平基准90）"
+                        allpos = all(r["rating"] >= 4.5 for r in wm.get("rows", []))
+                        s += (f"，本周{A['n_now']}条点评均在4.5分及以上、无低分" if allpos else f"，本周{A['n_now']}条中{sum(1 for r in wm.get('rows', []) if r['star'] > 0)}条高于上周均分")
+                        if 90 + A["chg"] / 0.10 * 8 > 100:
+                            s += "，本项按上限100分计"
                     short[name] = s
         else:
             tw = A.get("tier_why") or {}
@@ -182,7 +190,7 @@ def attribution(D, A, B, order, issues, evp) -> dict:
             if d is not None and abs(d) >= 0.05:
                 short[name] = f"「相对位置」{sgn(d)}分：由{B.get('tier')}变为{A['tier']}"
         rows.append([name, f"{int(w * 100)}%", f"{A[k]:.1f}" if A.get(k) is not None else "不出分", f"{B[k]:.1f}" if B.get(k) is not None else "不出分",
-                     sgn(d) if d is not None else "—", why])
+                     ("0.0" if d is not None and abs(d) < 0.05 else sgn(d)) if d is not None else "—", why])
     tot = A["total"] - B["total"] if A["total"] is not None and B["total"] is not None else None
     rows.append(["综合评分", "100%", f"{A['total']:.1f}（计{A['total_i']}分）" if A["total"] is not None else "不出分",
                  f"{B['total']:.1f}（计{B['total_i']}分）" if B["total"] is not None else "不出分",
@@ -233,7 +241,7 @@ def p_core(A, B, order, issues, ev_w) -> str:
 
 def p_cause(A, B, at) -> str:
     if A["total"] is None:
-        return "本周综合评分不出分，不做变动归因（原因见附录D）。"
+        return "本周综合评分不出分，不做变动归因。"
     if B["total"] is None:
         return "上周综合评分不出分，本周不做变动归因；本周各项得分见" + link("S1_1", "1.1") + "。"
     ds = sorted([x for x in at["deltas"] if x[3] is not None], key=lambda x: -abs(x[3]))
@@ -248,28 +256,50 @@ def p_cause(A, B, at) -> str:
 
 
 def p_focus(order, hist) -> str:
+    """话题分布＋全部编号＋复发＋分船＋回复；逐条要点在 1.2（Gemini 复审：摘要里塞原话会截断失真、与一览表重复）。"""
     if not order:
         return "本周没有需要聚焦的不满反馈。"
+    ota = [x for x in order if x["platform"] in DA.OTA]
+    if len(order) <= 2:
+        parts = []
+        for x in order:
+            reply = ("商家已回复" if x.get("reply") else "商家尚未回复") if x["platform"] in DA.OTA else ""
+            parts.append(f"{link(x['rid'], x['rid'])}（{x['date'][5:]} {x['platform']}·{ship_of(x)}" + (f" {x['rating']:.1f}分" if x.get("rating") is not None else "")
+                         + f"，{x['话题注']}，见{sec_link(x['sec'])}）：{brief(x, 30)}，" + ("计入扣分" if x["deduct"] else "不计扣分") + (f"，{reply}" if reply else ""))
+        return ("唯一的待改进反馈为" if len(order) == 1 else "两条反馈：") + "；".join(parts) + "。"
     tc = Counter(x["话题"] for x in order)
     topics = sorted(tc, key=lambda t: (-tc[t], min(int(x["rid"][1:]) for x in order if x["话题"] == t)))
+    multi = [t for t in topics if tc[t] >= 2]
+    single = [t for t in topics if tc[t] == 1]
     parts = []
-    for t in topics[:5]:
+    for t in multi:
         its = [x for x in order if x["话题"] == t]
-        pts = list(dict.fromkeys((f"{x['rid']}兼涉{x['子话题']}：" if x["话题注"] != x["话题"] else "") + brief(x) for x in its if brief(x)))[:3]
         h = hist.get(t) or {}
-        rec = f"；近4周携程点评提到{t}{h.get('近4周提及', 0)}条、其中低分{h.get('近4周低分', 0)}条" if h and len(its) >= 2 else ""
-        parts.append(f"{t}{len(its)}条（{rlinks(its)}" + (f"：{'；'.join(pts)}" if pts else "") + f"{rec}）")
-    s = f"{len(order)}条不满与待改进按话题：" + "，".join(parts)
-    if len(topics) > 5:
-        more = [x for x in order if x["话题"] in topics[5:]]
-        s += f"，其余{len(more)}条分散在{'、'.join(topics[5:])}"
+        side = [f"{x['rid']}兼涉{x['子话题']}" for x in its if x["话题注"] != x["话题"]]
+        parts.append(f"{t}{len(its)}条（{rlinks(its)}" + (f"，其中{'、'.join(side)}" if side else "")
+                     + (f"；近4周携程点评提到{t}{h.get('近4周提及', 0)}条、其中低分{h.get('近4周低分', 0)}条" if h else "") + "）")
+    s = f"{len(order)}条不满与待改进中，" + ("、".join(parts) + "相对集中" if parts else "没有两条及以上的同类问题")
+    if single:
+        s += f"；其余{len(single)}条为单条反馈：" + "、".join(f"{t}（{rlinks([x for x in order if x['话题'] == t])}）" for t in single)
     ships = Counter(s_ for x in order for s_ in ship_of(x).split("、"))
     s += "。分船：" + "、".join(f"{k}{v}条" for k, v in ships.most_common())
-    ota = [x for x in order if x["platform"] in DA.OTA]
     if ota:
         low = [x for x in ota if x["tier"] == 1]
-        s += f"；交易平台点评商家已回复{sum(1 for x in ota if x.get('reply'))}/{len(ota)}条" + (f"（低分差评已回复{sum(1 for x in low if x.get('reply'))}/{len(low)}条）" if low else "")
+        s += f"；商家已回复{sum(1 for x in ota if x.get('reply'))}/{len(ota)}条" + (f"，低分差评已回复{sum(1 for x in low if x.get('reply'))}/{len(low)}条" if low else "")
     return s + "（逐条见" + link("S1_2", "1.2") + "）。"
+
+
+def p_voice(vm, V2) -> str:
+    """【舆情内容】：本周非官方内容的量与来源、主要议题（见第二章）。"""
+    n = vm.get("n_posts", 0) + vm.get("n_comments", 0) + vm.get("n_ota", 0)
+    if not n:
+        return "本周没有采集到世纪相关的消费者内容。"
+    s = f"本周世纪相关的消费者、达人与媒体内容{n}条：社交媒体帖子{vm.get('n_posts', 0)}条、评论区评论{vm.get('n_comments', 0)}条、交易平台点评{vm.get('n_ota', 0)}条"
+    s += f"（另有官方账号发布{vm['n_official']}条）" if vm.get("n_official") else ""
+    ts = V2.get("议题") or []
+    if ts:
+        s += "。讨论集中在：" + "；".join(f"{link('S2_1_' + str(i), t['名称'])}（{len(t['ids'])}条" + (f"，{t['倾向']}" if t.get("倾向") else "") + "）" for i, t in enumerate(ts, 1))
+    return s + "（详见" + link("S2", "第二章") + "）。"
 
 
 def p_bright(A, staff, C, brands, comp_l2_rows, names, byid) -> str:
@@ -278,11 +308,12 @@ def p_bright(A, staff, C, brands, comp_l2_rows, names, byid) -> str:
     if st:
         parts.append("、".join(f"{'、'.join(dict.fromkeys(ship_of(byid[i]) for i in s['ids'] if i in byid))}{s.get('岗位') or ''}{s['姓名']}被点名表扬{len(s['ids'])}次" for s in st))
     names_ = [x["姓名"] for x in st] + [a_ for x in st for a_ in (x.get("别名") or [])]
-    tops = [r["title"] for r in (C.get("机会TOP3") or []) if not any(nm in r["title"] for nm in names_)][:2]   # 已列出的员工不再重复
+    sid = {i for x in st for i in x["ids"]}
+    tops = [r["title"] for r in (C.get("机会TOP3") or []) if not any(nm in r["title"] for nm in names_) and not (set(r.get("ids") or []) & sid)][:2]   # 已列出的员工不再重复
     if tops:
-        parts.append("亮点还有：" + "；".join(tops))
+        parts.append(("亮点还有：" if st else "亮点：") + "；".join(tops))
     s = "，".join(parts[:1]) + ("；" + parts[1] if len(parts) > 1 else "") if parts else "本周无突出亮点"
-    s += "（见" + link("S3_2", "3.2") + "）"
+    s += "（见" + link(f"S{CMT}_2", f"{CMT}.2") + "）"
     wk = sorted([r for r in brands if r["携程点评"] >= 5 and r["本周均分"] is not None], key=lambda r: -r["本周均分"])
     me = next((i for i, r in enumerate(wk, 1) if r["key"] == DA.SELF), None)
     comp = []
@@ -296,14 +327,15 @@ def p_bright(A, staff, C, brands, comp_l2_rows, names, byid) -> str:
         comp.append("竞品本周低分点评：" + "、".join(lows))
     if comp_l2_rows:
         who = lambda c: (c["ship"] if c["ship"] and str(c["ship"]).startswith(c["brand"][:2]) else (f"{c['brand']}·{c['ship']}" if c["ship"] else c["brand"]))
-        comp.append("竞品" + "、".join(f"{who(c)}{c['subtype']}（{ {1: '一级', 2: '二级'}.get(c['risk_level'], '') }）" for c in comp_l2_rows[:3]))
+        comp.append("竞品" + "、".join(f"{who(c)}出现{ {1: '一级', 2: '二级'}.get(c['risk_level'], '') }事件（{c['subtype']}" + (f"，见{sec_link(c['sec'])}" if c.get("sec") else "") + "）" for c in comp_l2_rows[:3]))
     if comp:
-        s += "。对标：" + "；".join(comp) + "（见" + link("S5", "第五章") + "）"
+        s += "。对标：" + "；".join(comp) + "（见" + link("S6", "第六章") + "）"
     return s + "。"
 
 
-def abstract(A, B, order, issues, ev_w, at, hist, staff, C, brands, comp_l2_rows, names, byid) -> list[tuple[str, str]]:
+def abstract(A, B, order, issues, ev_w, at, hist, staff, C, brands, comp_l2_rows, names, byid, vm=None, V2=None) -> list[tuple[str, str]]:
     return [("【核心结论】", p_core(A, B, order, issues, ev_w)),
+            ("【舆情内容】", p_voice(vm or {}, V2 or {})),
             ("【变动归因】", p_cause(A, B, at)),
             ("【问题聚焦】", p_focus(order, hist)),
             ("【亮点与对标】", p_bright(A, staff, C, brands, comp_l2_rows, names, byid))]
@@ -317,7 +349,7 @@ def overview_rows(order, cap=15):
         rows.append([link(x["rid"], x["rid"]), x["层级"], x["date"][5:], f"{x['platform']}·{ship_of(x)}", f"{x['rating']:.1f}" if x.get("rating") is not None else "—",
                      x["话题注"], point(x), ("计分" if x["deduct"] else "不计分") + "／" + reply, sec_link(x["sec"]) or "—"])
     if len(order) > cap:
-        rows.append(["…", f"另{len(order) - cap}条", "", "", "", "", "见" + link("S3_1", "3.1") + "与附录B", "", ""])
+        rows.append(["…", f"另{len(order) - cap}条", "", "", "", "", "见" + link(f"S{CMT}_1", f"{CMT}.1") + "与附录B", "", ""])
     return rows
 
 

@@ -44,7 +44,7 @@ TIKHUB="collectors/tikhub/run_tikhub.py"
 case "$JOB" in
   cycle)
     [ -f "$TIKHUB" ] && {
-      step tikhub_t1 "$PY" "$TIKHUB" run --tier 1 --since-hours 26 --retry-failed-after 600   # 含热榜快照；失败的查询 10 分钟后补一次
+      step tikhub_t1 "$PY" "$TIKHUB" run --tier 1 --since-hours 168 --retry-failed-after 600   # 含热榜快照；失败的查询 10 分钟后补一次。时间窗 7 天（2026-12-17：26 小时窗把本周较早发布的内容都丢了）
       step track "$PY" "$TIKHUB" track
     }
     pipeline ;;
@@ -59,8 +59,8 @@ case "$JOB" in
     step ota "$PY" collectors/ota/run_ota.py crawl --platforms "$CRUISE_OTA_PLATFORMS" --since-days "$days"
     step ctrip "$PY" collectors/ota/ctrip_api.py crawl --since-days "$days"          # 携程公开点评（不登录），周报的主对标口径
     [ -f "$TIKHUB" ] && {
-      step tikhub_t2 "$PY" "$TIKHUB" run --tier 2 --since-hours 30 --no-hotlist
-      step tikhub_t3 "$PY" "$TIKHUB" run --tier 3 --since-hours 30 --no-hotlist
+      step tikhub_t2 "$PY" "$TIKHUB" run --tier 2 --since-hours 168 --no-hotlist
+      step tikhub_t3 "$PY" "$TIKHUB" run --tier 3 --since-hours 168 --no-hotlist
       step accounts_fetch "$PY" "$TIKHUB" accounts fetch
       [ "$(date +%u)" = 1 ] && step index_extras "$PY" "$TIKHUB" index-extras --brands-probe
     }
