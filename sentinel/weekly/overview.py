@@ -295,6 +295,8 @@ def p_voice(vm, V2) -> str:
     if not n:
         return "本周没有采集到世纪相关的消费者内容。"
     s = f"本周世纪相关的消费者、达人与媒体内容{n}条：社交媒体帖子{vm.get('n_posts', 0)}条、评论区评论{vm.get('n_comments', 0)}条、交易平台点评{vm.get('n_ota', 0)}条"
+    if vm.get("n_seller"):
+        s += f"，其中帖子里约{vm['n_seller']}条为旅行社、分销账号的报价与推广"
     s += f"（另有官方账号发布{vm['n_official']}条）" if vm.get("n_official") else ""
     ts = V2.get("议题") or []
     if ts:

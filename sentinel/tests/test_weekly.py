@@ -198,3 +198,23 @@ def test_review_in_one_issue_only():
     iss = WB.assemble_issues(C, dis, byid, {})
     where = {x["id"]: i["title"] for i in iss for x in i["items"]}
     assert sum(len(i["items"]) for i in iss) == 3 and where == {"i1": "餐饮", "i2": "餐饮", "i3": "岸上"}
+
+
+def test_voices_validation(monkeypatch):
+    """舆情内容分析：依据只能是给定条目，原话必须逐字出自所引条目，建议类表述丢弃（2026-12-17）。"""
+    import brief_writer as BW
+    import narrative as NA
+    vm = {"voices": [dict(id="v1", item_id="a", platform="小红书", type="内容", who="用户", date="2026-12-15", ship="", rating=None, engagement=30, likes=0,
+                          text="世纪传奇号船票人均1万多，到底值不值？房间很大，服务也好"),
+                     dict(id="v2", item_id="b", platform="携程", type="商品评价", who="消费者", date="2026-12-16", ship="世纪远航号", rating=3.0, engagement=0, likes=0,
+                          text="餐厅人太多，吃饭要靠抢")], "official": []}
+    fake = {"议题": [{"名称": "价格与价值", "倾向": "分化", "依据": ["v1", "v9"], "概述": "用户讨论传奇号船票是否值，认为房间大、服务好。",
+                      "原话": [{"id": "v1", "摘录": "到底值不值"}, {"id": "v1", "摘录": "这句话原文里没有"}]},
+                     {"名称": "餐厅拥挤", "依据": ["v2"], "概述": "建议世纪加开餐厅。", "原话": [{"id": "v2", "摘录": "吃饭要靠抢"}]}],
+            "内容结构": "以体验分享为主。", "评论区": "", "提问": [{"id": "v1", "问题": "传奇号是否值这个价"}], "官方反响": ""}
+    monkeypatch.setattr(BW, "chat_json", lambda *a, **k: fake)
+    out = NA.voices(vm)
+    t1, t2 = out["议题"]
+    assert t1["ids"] == ["v1"] and [q["text"] for q in t1["原话"]] == ["到底值不值"]
+    assert t2["概述"] == "" and t2["原话"][0]["text"] == "吃饭要靠抢"       # 建议句丢弃，原话保留
+    assert out["提问"][0]["问题"] == "传奇号是否值这个价"

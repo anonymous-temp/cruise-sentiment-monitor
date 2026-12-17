@@ -645,6 +645,10 @@ def name_clip(t, name, n=90) -> str:
     return ("…" if start > 0 else "") + clip(t[start:], n)
 
 
+# 分销/营销内容的识别（2026-12-17：旅行社、分销账号发的“参考价格”“春节航次价格”被当成了消费者声音）
+SELLER_RX = re.compile(r"参考价|价格表|报价|元/人|/人起|人起|立减|特价|尾单|秒杀|抢购|下单|报名|预订|预定|订购|咨询(?:热线|电话|请)|私信|私聊|加[vV微]|[vV][xX]|微信号|客服电话|电话[:：]|热线|联系我|欢迎咨询|名额|余位|团期|班期|出团|代办|旅行社|旅游顾问")
+
+
 def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -> dict:
     """“舆情内容分析”的材料（2026-12-17 业主：舆情监测的核心是看舆情表达了什么）：
     本周世纪相关的非官方内容——各社交平台帖子（按互动）、评论区评论（按点赞）、交易平台点评（先低分、再按篇幅）；官方账号发布单列并附其下评论。"""
@@ -664,6 +668,8 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
         for _, x in df.iterrows():
             v = item_view(x, f"v{len(voices) + 1}", 220)
             v["who"] = x.get("account_type") or ("消费者" if x.get("platform") in OTA else "用户")
+            if x.get("platform") in CONTENT and x.get("source_type") == "内容" and SELLER_RX.search(str(x.get("t") or "")):
+                v["who"] = "分销/营销账号"
             v["likes"] = int(x.get("likes") or 0)
             voices.append(v)
     offp = a[a.platform.isin(CONTENT) & off & (a.source_type == "内容")].sort_values("engagement", ascending=False).head(k_off)
@@ -672,5 +678,6 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
         v = item_view(x, f"o{i + 1}", 160)
         v["comments"] = comments_under(D, [x["item_id"]], 3)
         official.append(v)
-    return dict(voices=voices, official=official, n_posts=int(len(soc[soc.source_type == "内容"])), n_comments=int(len(coms)),
+    n_seller = sum(1 for v in voices if v["who"] == "分销/营销账号")
+    return dict(voices=voices, official=official, n_seller=n_seller, n_posts=int(len(soc[soc.source_type == "内容"])), n_comments=int(len(coms)),
                 n_ota=int(len(a[a.platform.isin(OTA)])), n_official=int(len(a[a.platform.isin(CONTENT) & off & (a.source_type == "内容")])))
