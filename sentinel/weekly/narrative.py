@@ -105,7 +105,7 @@ REVIEW_SYS = STYLE + """
 大类只在判定为不满时填，只能是：行程履约、产品体验、服务投诉、交易纠纷、重大风险。
 子话题只在不满时填，只能从给定列表选一个，都不合适写“其他”。
 意图只对 type 为“内容”或“评论区”的条目填，只能是：攻略/选购、种草/体验分享、咨询提问、吐槽/不满、官方发布、其他。
-概括：不满写具体问题（不超过 20 字，如“冻品不新鲜”“送站信息漏列宜昌北站”），咨询写问的是什么，其余可为空。"""
+概括：不满写具体问题，写清对象和问题（不超过 30 字，如“肉类海鲜不新鲜，似冷冻很久”“携程送站信息漏列宜昌北站”），只写原文里有的内容，咨询写问的是什么，其余可为空。"""
 
 
 def review(items: list[dict], batch=40) -> dict:
@@ -125,7 +125,7 @@ def review(items: list[dict], batch=40) -> dict:
             out[rid] = dict(判定=v, 大类=cat if cat in CATS else ("产品体验" if v == "不满" else ""),
                             子话题=sub if sub in THEMES or sub == "其他" else ("其他" if v == "不满" else ""),
                             意图=str(r.get("意图") or "") if str(r.get("意图") or "") in INTENTS else "",
-                            概括=re.sub(r"\s+", "", str(r.get("概括") or ""))[:24])
+                            概括=re.sub(r"\s+", "", str(r.get("概括") or ""))[:34])
     return out
 
 

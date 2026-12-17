@@ -122,7 +122,8 @@ def test_weekly_build_with_validation(env, monkeypatch):
     assert A["ev"]["L3"] == 1                            # 带建议的事项被丢弃（研判写了建议）
     assert A["risk"] == 92.0 and A["rel"] == 95.0 and A["total_i"] is not None
     md = r["md"]
-    assert "待改进反馈：远航餐饮重复油腻反馈" in md and "编造原话的风险项" not in md and "带建议的事项" not in md
+    assert "【核心结论】" in md and "【变动归因】" in md and "R1｜" in md and "⟦" not in md       # 摘要四段＋逐条（编号与 Word 一致）
+    assert "编造原话的风险项" not in md and "带建议的事项" not in md
     import docx
     d = docx.Document(r["docx"])
     txt = "\n".join(p.text for p in d.paragraphs) + "\n".join(c.text for t in d.tables for row in t.rows for c in row.cells)
@@ -131,6 +132,10 @@ def test_weekly_build_with_validation(env, monkeypatch):
     assert "可能原因" not in txt                          # 只有一条反馈：不写原因
     for bad in ("DeepSeek", "JSON", "字段", "责任部门", "行动建议", "GEO", "重点盯防", "应对建议"):
         assert bad not in txt, bad
+    assert "报告摘要" in txt and "综合评分变动归因" in txt and "本周不满与待改进全景" in txt and "⟦" not in txt
+    import zipfile
+    xml = zipfile.ZipFile(r["docx"]).read("word/document.xml").decode()
+    assert 'w:anchor="R1"' in xml and 'w:name="R1"' in xml and 'w:name="S1_2"' in xml     # 编号可点击跳到 3.1 原文
     i_body, i_app = txt.find("一、本周概览"), txt.find("D. 数据口径与评分方法")
     assert 0 <= i_body < i_app and "星级映射" not in txt[:i_app] and "星级映射" in txt[i_app:]   # 评分公式只在附录
     h = json.load(open(env / "hist" / "2026-12-13.json", encoding="utf-8"))
@@ -159,3 +164,36 @@ def test_issue_assembly_and_scoring_rule():
     first = dis[0]
     assert WB.node_label(first, first, dis) == "首发" and WB.node_label(dis[1], first, dis) == "后续新增"
     assert WB.node_label(dict(dis[1], date=first["date"]), first, dis) == "同日新增"
+
+
+def test_numbering_tiers_and_links():
+    """不满与待改进三层编号：低分差评在前，层内评分从低到高；事件成员话题统一为事件话题；编号区间可点击（2026-12-17）。"""
+    import overview as OV
+    from style import plain
+    mk = lambda i, d, r, sub, plat="携程", sent="中性": dict(id=f"i{i}", item_id=f"x{i}", date=d, rating=r, platform=plat, ship="世纪远航号", text=f"文本{i}，有不满",
+                                                           子话题=sub, sentiment=sent, type="商品评价")
+    dis = [mk(1, "2026-12-08", 4.8, "网络/WiFi"), mk(2, "2026-12-09", 4.2, "岸上游览"), mk(3, "2026-12-10", 3.0, "餐饮"), mk(4, "2026-12-11", 2.5, "餐饮"),
+           mk(5, "2026-12-12", None, "其他", plat="小红书", sent="负面")]
+    ev = dict(title="远航餐饮", items=[dis[2], dis[3], dis[1]], kind="事件", deduct=True, written=True, theme="餐饮")
+    single = dict(title="WiFi", items=[dis[0]], kind="待改进反馈", deduct=False, written=False)
+    social = dict(title="社媒", items=[dis[4]], kind="待改进反馈", deduct=True, written=False)
+    order, cards, rest = OV.number(dis, [ev, social, single])
+    assert [x["id"] for x in order] == ["i4", "i3", "i5", "i2", "i1"]
+    assert [x["层级"] for x in order] == ["低分差评", "低分差评", "社媒负面", "中分不满", "高分待改进"]
+    assert dis[1]["话题"] == "餐饮" and dis[0]["话题"] == "网络/WiFi"          # 并入餐饮事件的岸上点评按事件话题计
+    assert ev["sec"] == "2.1" and dis[0]["sec"] == "2.3" and dis[0]["deduct"] is False
+    assert plain(OV.rlinks([dis[3], dis[2], dis[1]])) == "R1、R2、R4"
+    assert plain(OV.rlinks([dis[3], dis[2], dis[4]])) == "R1–R3"
+
+
+def test_review_in_one_issue_only():
+    """一条评论只归一个事项，按复核子话题归位（2026-12-17 实跑：3.3分点评同时进了餐饮事件和岸上反馈，被扣两次分）。"""
+    import build as WB
+    mk = lambda i, r, sub: dict(id=f"i{i}", date=f"2026-12-0{i}", rating=r, platform="携程", ship="世纪远航号", text=f"文本{i}", 子话题=sub, sentiment="中性", type="商品评价")
+    dis = [mk(1, 2.5, "餐饮"), mk(2, 4.2, "餐饮"), mk(3, 3.3, "岸上游览")]
+    byid = {x["id"]: x for x in dis}
+    C = {"事项": [{"title": "餐饮", "timeline": [{"id": "i1"}, {"id": "i2"}, {"id": "i3"}], "summary": "s", "judge": "j"},
+                  {"title": "岸上", "timeline": [{"id": "i3"}], "summary": "s", "judge": "j"}]}
+    iss = WB.assemble_issues(C, dis, byid, {})
+    where = {x["id"]: i["title"] for i in iss for x in i["items"]}
+    assert sum(len(i["items"]) for i in iss) == 3 and where == {"i1": "餐饮", "i2": "餐饮", "i3": "岸上"}

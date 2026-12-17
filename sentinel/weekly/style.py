@@ -2,6 +2,8 @@
 由早期周报生成脚本的样式函数改写为不带全局状态的类，供 sentinel/weekly/build.py 使用。"""
 from __future__ import annotations
 
+import re
+
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -34,6 +36,51 @@ def text(p, s, **kw):
     r = p.add_run(s)
     font(r, **kw)
     return r
+
+
+LINK = re.compile(r"⟦([A-Za-z][A-Za-z0-9_]{0,39})\|([^⟧]+)⟧")
+
+
+def link(anchor: str, label: str) -> str:
+    """正文里的内部跳转标记：⟦书签|显示文字⟧，写入 Word 时变成可点击的内部链接。"""
+    return f"⟦{anchor}|{label}⟧"
+
+
+def plain(s: str) -> str:
+    """去掉跳转标记，只留显示文字（企业微信、纯文本用）。"""
+    return LINK.sub(lambda m: m.group(2), str(s))
+
+
+def rich(p, s, **kw):
+    """写入一段可能带跳转标记的文字：普通文字照常，⟦书签|文字⟧ 写成指向书签的内部超链接（蓝色下划线）。"""
+    s, pos = str(s), 0
+    for m in LINK.finditer(s):
+        if m.start() > pos:
+            text(p, s[pos:m.start()], **kw)
+        h = OxmlElement("w:hyperlink")
+        h.set(qn("w:anchor"), m.group(1))
+        h.set(qn("w:history"), "1")
+        r = p.add_run(m.group(2))
+        font(r, **dict(kw, color="1F5FA8"))
+        r.font.underline = True
+        h.append(r._r)
+        p._p.append(h)
+        pos = m.end()
+    if pos < len(s) or not s:
+        text(p, s[pos:], **kw)
+
+
+_BM = [0]
+
+
+def bookmark(p, name: str):
+    """在段落开头加书签（Word 内部链接的目标）。"""
+    _BM[0] += 1
+    a, b = OxmlElement("w:bookmarkStart"), OxmlElement("w:bookmarkEnd")
+    a.set(qn("w:id"), str(_BM[0])); a.set(qn("w:name"), name)
+    b.set(qn("w:id"), str(_BM[0]))
+    p._p.insert(1 if p._p.pPr is not None else 0, a)
+    p._p.append(b)
 
 
 def _tcpr(cell):
@@ -169,27 +216,33 @@ class Doc:
             no_split(t.rows[i])
         self.spacer(6)
 
-    def h1(self, s):
+    def h1(self, s, anchor=""):
         p = self.d.add_paragraph()
         text(p, s, east=SANS, ascii_font=SANS, size=16, bold=True, color=NAVY)
+        if anchor:
+            bookmark(p, anchor)
         p.paragraph_format.space_before, p.paragraph_format.space_after, p.paragraph_format.keep_with_next = Pt(8), Pt(6), True
         bottom_rule(p, GOLD, "14")
 
-    def h2(self, s):
+    def h2(self, s, anchor=""):
         p = self.d.add_paragraph()
         text(p, s, east=SANS, ascii_font=SANS, size=12.5, bold=True, color=BURG)
+        if anchor:
+            bookmark(p, anchor)
         p.paragraph_format.space_before, p.paragraph_format.space_after, p.paragraph_format.keep_with_next = Pt(8), Pt(4), True
 
-    def h3(self, s):
+    def h3(self, s, anchor=""):
         p = self.d.add_paragraph()
         text(p, s, east=SANS, ascii_font=SANS, size=10.5, bold=True, color=NAVY)
+        if anchor:
+            bookmark(p, anchor)
         p.paragraph_format.space_before, p.paragraph_format.space_after, p.paragraph_format.keep_with_next = Pt(4), Pt(2), True
 
     def para(self, s, size=11, first_line=0.74, color=INK, bold_lead=""):
         p = self.d.add_paragraph()
         if bold_lead:
             text(p, bold_lead, east=SANS, ascii_font=SANS, size=size - 0.5, bold=True, color=NAVY)
-        text(p, s, size=size, color=color)
+        rich(p, s, size=size, color=color)
         p.paragraph_format.space_after, p.paragraph_format.line_spacing = Pt(8), 1.25
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         if first_line and not bold_lead:
@@ -216,7 +269,7 @@ class Doc:
         text(p, "•  ", east=SANS, ascii_font=SANS, size=11, color=BURG, bold=True)
         if lead:
             text(p, lead, east=SANS, ascii_font=SANS, size=10.5, bold=True, color=NAVY)
-        text(p, s, size=11)
+        rich(p, s, size=11)
         pf = p.paragraph_format
         pf.left_indent, pf.first_line_indent, pf.space_after, pf.line_spacing = Cm(0.4), Cm(-0.3), Pt(4), 1.22
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -224,7 +277,7 @@ class Doc:
     def quote(self, label, s):
         p = self.d.add_paragraph()
         text(p, label, east=SANS, ascii_font=SANS, size=10, bold=True, color=BURG)
-        text(p, s, size=10)
+        rich(p, s, size=10)
         pf = p.paragraph_format
         pf.left_indent, pf.space_after, pf.line_spacing = Cm(0.4), Pt(3), 1.22
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -238,7 +291,7 @@ class Doc:
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.line_spacing = 1.25
         text(p, label, east=SANS, ascii_font=SANS, size=10, bold=True, color=color)
-        text(p, s, size=10)
+        rich(p, s, size=10)
         shade(c, fill)
         border(c, color, "8")
         margins(c, 80, 80, 120, 120)
@@ -250,13 +303,15 @@ class Doc:
         s.paragraph_format.space_after, s.paragraph_format.space_before = Pt(pt), Pt(0)
 
     # ------------------------------------------------------------ 表格与图
-    def cell(self, cell, v, *, header=False, bold=False, center=False, size=9, color=INK, fill=None):
+    def cell(self, cell, v, *, header=False, bold=False, center=False, size=9, color=INK, fill=None, anchor=""):
         cell.text = ""
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER if (center or header) else WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(1)
         p.paragraph_format.line_spacing = 1.1
-        text(p, "" if v is None else str(v), east=SANS, ascii_font=SANS, size=size, bold=header or bold, color=WHITE if header else color)
+        rich(p, "" if v is None else str(v), east=SANS, ascii_font=SANS, size=size, bold=header or bold, color=WHITE if header else color)
+        if anchor:
+            bookmark(p, anchor)
         if header:
             shade(cell, NAVY)
         elif fill:
@@ -267,7 +322,8 @@ class Doc:
         va.set(qn("w:val"), "center")
         _tcpr(cell).append(va)
 
-    def table(self, headers, rows, cms, highlight="世纪", size=8.5, center_from=1):
+    def table(self, headers, rows, cms, highlight="世纪", size=8.5, center_from=1, anchors=None):
+        """anchors：与 rows 等长的书签名列表（空串＝不加），加在该行第一格，供正文跳转到这一行。"""
         t = self.d.add_table(rows=1 + len(rows), cols=len(headers))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         widths(t, cms)
@@ -278,7 +334,8 @@ class Doc:
             hl = bool(highlight) and row and str(row[0]).startswith(highlight)
             fill = HL if hl else (ROWALT if i % 2 else None)
             for j, v in enumerate(row):
-                self.cell(t.rows[i + 1].cells[j], v, center=j >= center_from, size=size, bold=hl, color=BURG if hl else INK, fill=fill)
+                self.cell(t.rows[i + 1].cells[j], v, center=j >= center_from, size=size, bold=hl, color=BURG if hl else INK, fill=fill,
+                          anchor=(anchors[i] if anchors and j == 0 and i < len(anchors) else ""))
             no_split(t.rows[i + 1])
         for c in t.rows[0].cells:
             for p in c.paragraphs:

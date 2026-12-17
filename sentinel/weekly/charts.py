@@ -139,3 +139,57 @@ def ships(out, rows):
     ax.tick_params(axis="y", labelsize=7)
     ax.set_title("世纪各船携程平均评分：本周 vs 上周（柱上为本周均分与点评条数）", fontsize=9.5, color=NAVY, loc="left")
     return _save(fig, out, "c5_ships.png")
+
+
+def waterfall(out, a, b, deltas):
+    """综合评分变动瀑布图：上周精确分 → 四个维度各自的增减 → 本周精确分（2026-12-17 Gemini 讨论稿）。"""
+    if a["total"] is None or b["total"] is None:
+        return None
+    steps = [(n, d) for n, k, w, d in deltas if d is not None]
+    labels = [f"上周\n{b['total_i']}分"] + [n for n, _ in steps] + [f"本周\n{a['total_i']}分"]
+    fig, ax = plt.subplots(figsize=(8.6, 2.9))
+    lo = min(b["total"], a["total"], *(b["total"] + sum(d for _, d in steps[:i + 1]) for i in range(len(steps)))) - 3
+    ax.bar(0, b["total"] - lo, bottom=lo, color=LIGHT, width=.55)
+    ax.text(0, b["total"] + .3, f"{b['total']:.1f}", ha="center", va="bottom", fontsize=8, color=NAVY)
+    run = b["total"]
+    for i, (n, d) in enumerate(steps, 1):
+        col = "#3D7A4E" if d > 0.04 else BURG if d < -0.04 else "#C9C4BA"
+        h = d if abs(d) >= 0.04 else 0.06
+        ax.bar(i, h, bottom=run if d >= 0 else run + d, color=col, width=.55)
+        ax.text(i, max(run, run + d) + .3, ("持平" if abs(d) < 0.05 else f"{d:+.1f}".replace("-", "−")), ha="center", va="bottom", fontsize=8,
+                color=col if abs(d) >= 0.05 else GREY, fontweight="bold")
+        ax.plot([i - .7, i + .3], [run, run], color="#B0AA9F", lw=.6, ls=":")
+        run += d
+    k = len(steps) + 1
+    ax.bar(k, a["total"] - lo, bottom=lo, color=NAVY, width=.55)
+    ax.text(k, a["total"] + .3, f"{a['total']:.1f}", ha="center", va="bottom", fontsize=8, color=NAVY, fontweight="bold")
+    ax.set_xticks(range(k + 1))
+    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_ylim(lo, max(b["total"], a["total"], run) + 3)
+    ax.tick_params(axis="y", labelsize=7)
+    ax.set_title("综合评分变动（各维度影响＝权重×该项得分之差，四项相加等于精确分之差）", fontsize=9.5, color=NAVY, loc="left")
+    return _save(fig, out, "c1_waterfall.png")
+
+
+def topics(out, series):
+    """不满与待改进按话题 × 层级堆叠的横向条形图，条末标编号与船；三条及以上才画。"""
+    if sum(sum(s["n"]) for s in series) < 3:
+        return None
+    s = list(reversed(series[:8]))
+    y = np.arange(len(s))
+    fig, ax = plt.subplots(figsize=(8.6, 0.45 * len(s) + 1.0))
+    left = np.zeros(len(s))
+    for k, (lab, col) in enumerate((("低分差评/社媒负面", BURG), ("中分不满", "#D08A3C"), ("高分待改进", "#C9C4BA"))):
+        v = np.array([x["n"][k] for x in s], dtype=float)
+        ax.barh(y, v, left=left, color=col, height=.55, label=lab)
+        left += v
+    for i, x in enumerate(s):
+        ax.text(left[i] + .08, i, x["label"], va="center", fontsize=7.4, color=GREY)
+    ax.set_yticks(y)
+    ax.set_yticklabels([x["topic"] for x in s], fontsize=8.5)
+    ax.set_xlim(0, max(left) * 1.9 + 1)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.tick_params(axis="x", labelsize=7)
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.set_title("不满与待改进按话题（条数，按层级堆叠；条末为编号与船）", fontsize=9.5, color=NAVY, loc="left")
+    return _save(fig, out, "c2_topics.png")

@@ -527,7 +527,7 @@ def theme_table_reviewed(D: WeekData, dissat: list) -> list[dict]:
     a, b = keep(w[w.brand == SELF]), keep(p[p.brand == SELF])
     ind = keep(w[w.platform.isin(CONTENT)])
     # 复核不满：按复核给出的子话题计（2026-12-16 评审：一条只抱怨岸上行程的点评顺带夸了餐饮，被关键词算成了餐饮不满）；没有复核子话题时才按关键词
-    by_topic = Counter(x.get("子话题") for x in dissat if isinstance(x, dict) and x.get("子话题"))
+    by_topic = Counter(x.get("话题") or x.get("子话题") for x in dissat if isinstance(x, dict) and (x.get("话题") or x.get("子话题")))   # 与 1.2 一览表同一话题（事件成员按事件话题）
     ds = pd.Series([str(x.get("text") if isinstance(x, dict) else x) for x in dissat if not (isinstance(x, dict) and x.get("子话题"))], dtype=str)
     rows = []
     for k, pat in THEMES.items():
