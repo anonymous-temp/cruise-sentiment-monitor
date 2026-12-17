@@ -14,6 +14,8 @@
 | 传播追踪 | 抖音（批量）、快手（批量）、微博、B站、公众号、小红书（仅一级） | fetch_multi_video_statistics、fetch_videos_batch、weibo/app/fetch_status_detail、fetch_one_video、fetch_article_stats、get_note_detail |
 | 官方账号 | 抖音、微博、小红书、快手、B站、公众号、视频号 | 用户搜索 + 资料页（发现）；账号作品列表（抓取） |
 | 抖音指数扩展 | 抖音 | 关联词（周）、人群画像、品牌库探测（`collectors/index/douyin_index_extras.py`） |
+| 小红书蒲公英兜底 | 小红书 | `xiaohongshu/pgy/get_content_square`、`get_note_detail`、`get_note_comments`（app_v2 全失败时自动切换） |
+| 每日信号指标 | 小红书 / 抖音 / 微博 | `pgy/get_keyword_stat` + `get_keyword_daily`、`web_v3/fetch_search_suggest`、`douyin/index/fetch_item_sug`、`weibo/web_v2/fetch_topic_search` |
 
 - **只拉值得的评论**：帖子命中监测品牌/船名，或“风险词 + 游轮语境”才拉；每平台每次 ≤6 帖（视频号/公众号各 ≤2），同帖 24 小时内不重拉（评论数涨 30% 以上除外）。
 - **增量**：每个查询按时间窗（tier1 48 小时，tier2/3 8 天）过滤，结果翻出时间窗即停；同一（平台,查询词）未到期不重复采；与查询词、品牌、游轮语境都不沾边的结果丢弃（微博搜索结果少时会混入无关热门微博）。
@@ -30,6 +32,7 @@ python3 collectors/tikhub/run_tikhub.py run --tier 3              # 行业词
 python3 collectors/tikhub/run_tikhub.py run --tier 1 --dry-run    # 演练：不发请求，按计划估算花费
 python3 collectors/tikhub/run_tikhub.py track                     # 预警事件原帖互动数刷新（默认 sentinel.db 近7天 L1/L2）
 python3 collectors/tikhub/run_tikhub.py accounts discover|fetch   # 官方账号发现 / 抓取
+python3 collectors/tikhub/run_tikhub.py signals [--keywords ...] [--dry-run]  # 每日信号：小红书关键词指数、小红书/抖音联想词、微博话题
 python3 collectors/tikhub/run_tikhub.py index-extras --brands-probe
 python3 collectors/tikhub/run_tikhub.py prices refresh            # 刷新 config/prices.json（公开价目，免令牌）
 python3 collectors/tikhub/run_tikhub.py export | usage | hits     # 重建 CSV / 账户今日用量 / 热榜命中
@@ -56,6 +59,27 @@ python3 -m pytest -q collectors/tikhub/tests                     # 离线测试
 `plan` 命令按计划估算约 **3.5 美元/天**（tier1 1.5、tier2 1.3、tier3 0.16、评论约 0.15、热榜 0.07、公众号阅读数 0.12、追踪约 0.15），偏高；
 按 2026-12-16 实测折算约 2.5 美元/天。原来 tier1 每 2 小时一次时实测约 5 美元/天。
 上限：单次 tier1 1 美元、每日合计 4 美元（`config/settings.yaml`），到顶即停、台账记 partial。
+
+## 小红书蒲公英兜底与每日信号（`signals`）
+
+### 1. 小红书蒲公英兜底（`xhs_pgy_fallback`）
+- 当 `run --tier ...` 执行期间，小红书 `app_v2/search_notes` 本轮所有查询均因 HTTP 400 / `RequestFailed` 失败时，自动切换至蒲公英接口（受 `config/settings.yaml` 的 `xhs_pgy_fallback.enabled` 与预算上限控制）：
+  - 用该档的品牌/船名/行业词按逗号拼接 `search_word`（默认每批 ≤5 词，`words_per_call` 可调），调用 `pgy/get_content_square` 抓取近 7 日热门笔记（每批最多翻 3 页，`max_pages` 可调）；
+  - 对首次入库的新笔记调用 `pgy/get_note_detail` 补全正文与发布时间（单次上限 `max_detail_per_run`）；
+  - 对命中本品牌或风险词的笔记调用 `pgy/get_note_comments` 拉取精选评论（单次上限 `max_comments_per_run`）；
+  - 产出与现有小红书帖子/评论完全同构（`platform="xhs"`、`make_post`/`make_comment`），继续写入 `social_items` 并导出 `tikhub_xhs.csv`，下游 `merge_ext` → `sentinel/engine.py` 无需修改；运行结果与台账记 `fallback="pgy"` 与条数。
+
+### 2. 每日信号采集（`run_tikhub.py signals`）
+```bash
+python3 collectors/tikhub/run_tikhub.py signals                          # 按 settings.yaml 默认词表（3 个核心/行业词 + 10 家竞品品牌词）
+python3 collectors/tikhub/run_tikhub.py signals --keywords 世纪游轮,三峡游轮
+python3 collectors/tikhub/run_tikhub.py signals --budget-usd 0.8 --dry-run
+```
+- **入库表**（均在 `collect.db`，`CREATE TABLE IF NOT EXISTS`，同日重跑幂等）：
+  - `index_daily`（复用 `collectors/index` 表结构，`provider="xhs_pgy"`，`platform="小红书"`，中文指标名：`小红书搜索指数`、`小红书笔记数`、`小红书创作人数`、`小红书曝光量`、`小红书阅读量`、`小红书互动量`、各 30 日环比及 `小红书分享数`/`小红书关注数`）；
+  - `search_suggest`（`date, platform, keyword, rank, suggestion, collected_at`）：小红书与抖音搜索联想词；
+  - `topic_stats`（`date, platform, topic, read_count, discuss_count, keyword, url, collected_at`）：微博话题阅读量与讨论量。
+- **费用估算**：默认 13 个关键词每天运行 1 次，共 65 次调用（`get_keyword_stat` 13×0.02 + `get_keyword_daily` 13×0.02 + 小红书联想词 13×0.01 + 抖音联想词 13×0.001 + 微博话题 13×0.001），合计约 **0.68 美元/天**（`signals.daily_budget_usd: 0.8` 兜底）。
 
 ## 官方账号核验
 

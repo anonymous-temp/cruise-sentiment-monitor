@@ -11,6 +11,7 @@ budget:
     accounts_discover: 1.0
     accounts_fetch: 0.6
     index_extras: 0.1
+    signals: 0.8
 
 # 分层：tier1 本品牌 + 风险词（2026-12-16 起每天 07:00、17:00 两次，由 deploy/crontab.txt 决定），tier2 竞品品牌/船（每日），tier3 行业词（每日）。
 # 热榜与已有事件追踪另由 jobs.sh watch 每 2 小时跑。
@@ -83,3 +84,26 @@ plan:
   industry_terms: [三峡游轮, 长江游轮, 长江三峡游轮]
   self_alias_queries: [世纪游轮, 世纪邮轮, 冠达世纪]   # 本品牌别名中直接作查询词的（其余别名太泛或是英文）
   brand_queries_per_brand: 2
+
+# 小红书 app_v2 搜索全失败时的蒲公英兜底（get_content_square + get_note_detail + get_note_comments）
+xhs_pgy_fallback:
+  enabled: true
+  words_per_call: 5             # 每次 get_content_square 逗号拼接的词数上限
+  max_pages: 3                  # 每批词最多翻页数（每榜最多 100 条）
+  page_size: 34
+  date_range: 7                 # 近 7 日热门笔记
+  biz_type: 1
+  max_detail_per_run: 20        # 单次兜底最多对多少条新笔记补查详情（0.02 美元/条）
+  max_comments_per_run: 6       # 单次兜底最多对多少条命中本品牌/风险词的笔记拉评论（0.01 美元/条）
+
+# 每日信号指标（run_tikhub.py signals）：小红书关键词指数 + 小红书/抖音搜索联想词 + 微博话题
+signals:
+  enabled: true
+  keywords: [世纪游轮, 三峡游轮, 长江游轮]    # 基础词；include_competitors=true 时自动从 entities.yaml 品牌别名并入 10 家竞品品牌词
+  include_competitors: true
+  xhs_keyword_index: true       # get_keyword_stat + get_keyword_daily → index_daily (provider=xhs_pgy)
+  xhs_search_suggest: true      # web_v3/fetch_search_suggest → search_suggest
+  douyin_search_suggest: true   # douyin/index/fetch_item_sug → search_suggest
+  weibo_topic_search: true      # weibo/web_v2/fetch_topic_search → topic_stats
+  weibo_topic_pages: 1
+  daily_budget_usd: 0.8         # 单次/每日信号采集预算上限（13 词全量约 65 次调用、0.676 美元）

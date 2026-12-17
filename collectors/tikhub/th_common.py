@@ -36,7 +36,8 @@ PLATFORMS = ["douyin", "xhs", "kuaishou", "weibo", "bilibili", "zhihu", "wechat_
 NAME = {"douyin": "抖音", "xhs": "小红书", "kuaishou": "快手", "weibo": "微博", "bilibili": "B站", "zhihu": "知乎",
         "wechat_channels": "视频号", "wechat_mp": "微信公众号"}
 LEDGER = {k: f"TikHub·{v}" for k, v in NAME.items()}
-LEDGER.update(hotlist="TikHub·热榜", track="TikHub·传播追踪", accounts_discover="TikHub·官方号发现", accounts_fetch="TikHub·官方号")
+LEDGER.update(hotlist="TikHub·热榜", track="TikHub·传播追踪", accounts_discover="TikHub·官方号发现", accounts_fetch="TikHub·官方号",
+              signals="TikHub·信号指标")
 
 
 def ext_dir() -> str:

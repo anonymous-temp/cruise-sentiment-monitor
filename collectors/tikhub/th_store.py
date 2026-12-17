@@ -5,7 +5,9 @@
 - social_engagement  互动数历史（每次观测到变化或传播追踪时追加一行），供“持续发酵”判断真实增速；
 - hotlist_snapshots  热榜快照（ts, platform, board, rank, word, hot_value, url, matched_brand, matched_term）；
 - tikhub_calls       每次计费调用（日累计上限按此表计算，可与 TikHub get_user_daily_usage 对账）；
-- query_state        每个（平台, 查询词）最近一次采集时间，用于分层频率（未到期不重复花钱）。
+- query_state        每个（平台, 查询词）最近一次采集时间，用于分层频率（未到期不重复花钱）；
+- search_suggest     搜索联想词（date, platform, keyword, rank, suggestion），同日重跑幂等；
+- topic_stats        微博等平台话题阅读量与讨论量（date, platform, topic, read_count, discuss_count），同日重跑幂等。
 台账（runs / run_objects）复用 collectors/ota/store.py 的 Store。
 """
 from __future__ import annotations
@@ -41,6 +43,14 @@ create table if not exists tikhub_calls(
 create index if not exists ix_tikhub_calls_day on tikhub_calls(day);
 create table if not exists query_state(
   platform text, query text, last_run_at text, last_ok_at text, last_new int, newest_publish text, primary key(platform, query));
+create table if not exists search_suggest(
+  date text not null, platform text not null, keyword text not null, rank int not null, suggestion text not null, collected_at text,
+  primary key(date, platform, keyword, rank));
+create index if not exists ix_search_suggest_kw on search_suggest(keyword, platform, date);
+create table if not exists topic_stats(
+  date text not null, platform text not null, topic text not null, read_count int, discuss_count int, keyword text, url text, collected_at text,
+  primary key(date, platform, topic));
+create index if not exists ix_topic_stats_kw on topic_stats(keyword, platform, date);
 """
 
 ITEM_COLS = ["platform", "item_id", "kind", "native_id", "parent_native_id", "parent_item_id", "title", "text", "parent_text", "author_hash",
@@ -204,7 +214,7 @@ class SocialStore:
     def finish_run(self, run_id: str, status: str, expected: int, error: str = "", detail: Optional[dict] = None) -> dict:
         return self.ledger.finish_run(run_id, status, expected, error, detail)
 
-    # ------------------------------------------------------------ 热榜
+    # ------------------------------------------------------------ 热榜 / 信号指标
     def save_hotlist(self, rows: list[dict]) -> int:
         with self.c:
             for r in rows:
@@ -212,6 +222,35 @@ class SocialStore:
                                (r["ts"], r["platform"], r["board"], int(r["rank"]), r["word"], r.get("hot_value"), r.get("url", ""),
                                 r.get("matched_brand", ""), r.get("matched_term", "")))
         return len(rows)
+
+    def save_search_suggest(self, date: str, platform: str, keyword: str, suggestions: list[str]) -> int:
+        """同日同平台同关键词幂等覆盖（先清后写，避免联想词数量缩小时留脏行）。"""
+        if not suggestions:
+            return 0
+        ts = C.now_iso()
+        with self.c:
+            self.c.execute("delete from search_suggest where date=? and platform=? and keyword=?", (date, platform, keyword))
+            for i, s in enumerate(suggestions, 1):
+                self.c.execute("insert or replace into search_suggest(date, platform, keyword, rank, suggestion, collected_at) values(?,?,?,?,?,?)",
+                               (date, platform, keyword, i, str(s), ts))
+        return len(suggestions)
+
+    def save_topic_stats(self, date: str, platform: str, keyword: str, topics: list[dict]) -> int:
+        """话题阅读量与讨论量入库，按 (date, platform, topic) 幂等更新。"""
+        if not topics:
+            return 0
+        ts = C.now_iso()
+        with self.c:
+            for t in topics:
+                name = str(t.get("topic") or "").strip()
+                if not name:
+                    continue
+                self.c.execute(
+                    "insert or replace into topic_stats(date, platform, topic, read_count, discuss_count, keyword, url, collected_at)"
+                    " values(?,?,?,?,?,?,?,?)",
+                    (date, platform, name, int(t.get("read_count") or 0), int(t.get("discuss_count") or 0), keyword, str(t.get("url") or ""), ts),
+                )
+        return len(topics)
 
     # ------------------------------------------------------------ 导出给 engine
     def export_ext(self, platform: str, out_dir: Optional[str] = None) -> tuple[str, int]:

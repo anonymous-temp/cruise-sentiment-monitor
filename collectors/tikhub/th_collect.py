@@ -118,7 +118,37 @@ class Runner:
                 result["platforms"][pf]["retry"] = r2
                 if r2.get("budget_stopped"):
                     result["budget_stopped"] = True
+                    stop = True
                     break
+        pgy_cfg = self.st.get("xhs_pgy_fallback") or {}
+        xhs_res = result["platforms"].get("xhs")
+        if (pgy_cfg.get("enabled", True) and "xhs" in platforms and isinstance(xhs_res, dict)
+                and not stop and not result.get("budget_stopped")):
+            retried = isinstance(xhs_res.get("retry"), dict)
+            last_xhs = xhs_res["retry"] if retried else xhs_res
+            last_qs = failed.get("xhs") if retried else (sel.get("xhs") or [])
+            if (last_qs and not last_xhs.get("budget_stopped") and last_xhs.get("status") != "auth_expired"
+                    and last_xhs.get("posts", 0) == 0 and last_xhs.get("request_failed", 0) > 0
+                    and len(last_xhs.get("failed_queries") or []) >= len(last_qs)):
+                fb = self._xhs_pgy_fallback(sel.get("xhs") or last_qs, since_h, tier, export, out_dir)
+                if fb.get("budget_stopped"):
+                    result["budget_stopped"] = True
+                xhs_res.update(
+                    status=fb["status"],
+                    fallback="pgy",
+                    fallback_posts=fb["posts"],
+                    fallback_comments=fb["comments"],
+                    posts=fb["posts"],
+                    new=fb["new"],
+                    updated=fb["updated"],
+                    comments=fb["comments"],
+                    comment_posts=fb["comment_posts"],
+                    detail_fetched=fb["detail_fetched"],
+                    spend_usd=round(float(xhs_res.get("spend_usd") or 0) + float(fb.get("spend_usd") or 0), 4),
+                    budget_stopped=fb["budget_stopped"],
+                )
+                if "csv" in fb:
+                    xhs_res.update(csv=fb["csv"], csv_rows=fb["csv_rows"])
         result["spend"] = self.client.summary()
         return result
 
@@ -130,7 +160,7 @@ class Runner:
         spent0, calls0 = self.client.spent, self.client.calls
         run_posts: dict[str, dict] = {}
         self.irrelevant = 0
-        err, fails, budget_stopped, auth = "", 0, False, False
+        err, fails, req_fails, budget_stopped, auth = "", 0, 0, False, False
         failed_q: list[str] = []
         stats = dict(new=0, updated=0, posts=0, comments=0, comment_posts=0, older_dropped=0)
         for q in qs:
@@ -144,6 +174,8 @@ class Runner:
                 break
             except Exception as e:      # 单个查询失败不影响其他查询
                 fails += 1
+                if isinstance(e, RequestFailed):
+                    req_fails += 1
                 failed_q.append(q["q"])
                 err = f"{q['q']}: {type(e).__name__}: {str(e)[:200]}"
                 self.store.object_result(rid, C.LEDGER[pf], f"q:{q['q']}", q.get("brand", ""), "error", 0, 0, 0, note=err)
@@ -195,11 +227,185 @@ class Runner:
         else:
             st_ = "ok"          # finish_run 自动判 ok_new / ok_no_new / partial（有查询失败时 done<expected → partial）
         led = self.store.finish_run(rid, st_, len(qs), err, detail)
-        out = dict(status=led["status"], spend_usd=spend, **stats, budget_stopped=budget_stopped, error=err[:200], failed_queries=failed_q)
+        out = dict(status=led["status"], spend_usd=spend, **stats, budget_stopped=budget_stopped, error=err[:200], failed_queries=failed_q,
+                   request_failed=req_fails)
         if export:
             path, n = self.store.export_ext(pf, out_dir)
             out.update(csv=path, csv_rows=n)
         self.log(f"[{C.NAME[pf]}] {led['status']} 查询{len(qs)} 帖{stats['posts']} 新{stats['new']} 评论{stats['comments']} 花费${spend}")
+        return out
+
+    def _xhs_pgy_fallback(self, qs: list[dict], since_h: float, tier: str, export: bool, out_dir: Optional[str]) -> dict:
+        """小红书 app_v2 搜索全失败时的蒲公英兜底：内容广场热门笔记 + 新笔记详情补全 + 本品牌/风险帖评论。"""
+        cfg = self.st.get("xhs_pgy_fallback") or {}
+        words_per_call = max(1, int(cfg.get("words_per_call", 5)))
+        max_pages = max(1, int(cfg.get("max_pages", 3)))
+        page_size = max(1, int(cfg.get("page_size", 34)))
+        date_range = max(1, int(cfg.get("date_range", 7)))
+        biz_type = int(cfg.get("biz_type", 1))
+        max_detail = max(0, int(cfg.get("max_detail_per_run", 20)))
+        cs = self.st.get("comments") or {}
+        max_comments = max(0, int(cfg.get("max_comments_per_run", cs.get("max_posts_per_platform_run", 6))))
+        min_c = int(cs.get("min_post_comments", 1))
+
+        batches = _pgy_search_batches(qs, words_per_call)
+        now = C.now()
+        since = now - dt.timedelta(hours=since_h)
+        rid = self.store.start_run(C.LEDGER["xhs"], since.isoformat(timespec="seconds"), now.isoformat(timespec="seconds"))
+        self.client.run_id = rid
+        spent0, calls0 = self.client.spent, self.client.calls
+        collected: dict[str, dict] = {}
+        err, fails, budget_stopped, auth = "", 0, False, False
+        stats = dict(new=0, updated=0, posts=0, comments=0, comment_posts=0, older_dropped=0, irrelevant_dropped=0, detail_fetched=0)
+
+        self.log(f"[小红书] 常规搜索全部失败，切换蒲公英兜底（{len(batches)} 批，最多 {max_pages} 页/批）")
+        batch_items: list[tuple[str, list[str]]] = []
+        for batch in batches:
+            sw = ",".join(batch)
+            b_iids: list[str] = []
+            try:
+                for page_num in range(1, max_pages + 1):
+                    posts, has_more = PL.pgy_content_square(
+                        self.client, sw, page_num=page_num, page_size=page_size, date_range=date_range, biz_type=biz_type
+                    )
+                    for p in posts:
+                        if _within(p, since) is False:
+                            stats["older_dropped"] += 1
+                            continue
+                        txt_l = f"{p.get('title', '')} {p.get('text', '')}".lower()
+                        rel = self.m.relevance(txt_l)
+                        if not any(w.lower() in txt_l for w in batch) and not (rel["brands"] or rel["cruise"]):
+                            stats["irrelevant_dropped"] += 1
+                            continue
+                        p["queries"] = sw
+                        p["themes"] = f"pgy:tier{tier}"
+                        p["tiers"] = f"tier{tier}"
+                        p.setdefault("extra", {}).update(channel="tikhub_pgy", fallback="pgy")
+                        acc = self.official.get(("xhs", str((p.get("extra") or {}).get("author_id", ""))))
+                        if acc:
+                            mark_official(p, acc)
+                        p["matched"] = "|".join(rel["brands"] + (["风险"] if rel["risk"] else []))
+                        p["_rel"] = rel
+                        if p["item_id"] not in collected:
+                            collected[p["item_id"]] = p
+                            b_iids.append(p["item_id"])
+                    if not has_more or not posts:
+                        break
+                batch_items.append((sw, b_iids))
+            except BudgetExhausted as e:
+                err, budget_stopped = str(e), True
+                break
+            except AuthError as e:
+                err, auth = str(e), True
+                break
+            except Exception as e:
+                fails += 1
+                err = f"pgy:{sw}: {type(e).__name__}: {str(e)[:200]}"
+                self.store.object_result(rid, C.LEDGER["xhs"], f"pgy:{sw}", "", "error", 0, 0, 0, note=err)
+                self.log(f"  [xhs/pgy] 内容广场失败 {err}")
+                continue
+
+        # 新出现的笔记补查详情（正文 + 发布时间 + 互动数）
+        if not (budget_stopped or auth) and max_detail > 0:
+            for iid, p in list(collected.items()):
+                if stats["detail_fetched"] >= max_detail:
+                    break
+                if self.store.get("xhs", iid) is not None:
+                    continue
+                try:
+                    d = PL.pgy_note_detail(self.client, p["native_id"])
+                except BudgetExhausted as e:
+                    err, budget_stopped = str(e), True
+                    break
+                except AuthError as e:
+                    err, auth = str(e), True
+                    break
+                except Exception as e:
+                    self.log(f"  [xhs/pgy] 详情失败 {p['native_id']}: {str(e)[:120]}")
+                    continue
+                stats["detail_fetched"] += 1
+                if d:
+                    title = d.get("title") or p.get("title") or ""
+                    text = d.get("text") or p.get("text") or ""
+                    p["title"] = title if title != text else ""
+                    p["text"] = text or title
+                    if d.get("publish_time"):
+                        p["publish_time"] = d["publish_time"]
+                    for k in ("likes", "comments", "shares", "collects", "views"):
+                        p[k] = max(int(p.get(k) or 0), int(d.get(k) or 0))
+                    if not p.get("author_hash") and d.get("author_hash"):
+                        p["author_hash"] = d["author_hash"]
+                    if not p.get("author_followers") and d.get("author_followers"):
+                        p["author_followers"] = d["author_followers"]
+                    rel = self.m.relevance(f"{p.get('title', '')} {p.get('text', '')}")
+                    p["matched"] = "|".join(rel["brands"] + (["风险"] if rel["risk"] else []))
+                    p["_rel"] = rel
+
+        for sw, b_iids in batch_items:
+            b_posts = [collected[i] for i in b_iids if i in collected]
+            res = self.store.upsert_items([{k: v for k, v in p.items() if k != "_rel"} for p in b_posts], source="pgy") if b_posts else dict(new=0, updated=0, same=0)
+            stats["new"] += res["new"]
+            stats["updated"] += res["updated"]
+            stats["posts"] += len(b_posts)
+            pubs = sorted(p["publish_time"] for p in b_posts if p.get("publish_time"))
+            self.store.object_result(rid, C.LEDGER["xhs"], f"pgy:{sw}", "", "ok", len(b_posts), res["new"], res["updated"],
+                                     pubs[0] if pubs else "", pubs[-1] if pubs else "", "pgy_content_square")
+        posts_list = list(collected.values())
+
+        # 命中本品牌或风险词的笔记拉取蒲公英精选评论
+        if not (budget_stopped or auth) and max_comments > 0 and posts_list:
+            cands = []
+            for p in posts_list:
+                rel = p.get("_rel") or self.m.relevance(f"{p.get('title', '')} {p.get('text', '')}")
+                if not (rel["self"] or rel["risk"]):
+                    continue
+                if int(p.get("comments") or 0) < min_c:
+                    continue
+                if not self._comment_due(p):
+                    continue
+                cands.append((not rel["self"], not rel["risk"], -int(p.get("comments") or 0), p))
+            cands.sort(key=lambda x: x[:3])
+            for *_, p in cands[:max_comments]:
+                try:
+                    cm = PL.pgy_note_comments(self.client, p)
+                except BudgetExhausted as e:
+                    err, budget_stopped = str(e), True
+                    break
+                except AuthError as e:
+                    err, auth = str(e), True
+                    break
+                except Exception as e:
+                    self.log(f"  [xhs/pgy] 评论失败 {p['native_id']}: {str(e)[:120]}")
+                    continue
+                for c in cm:
+                    c["queries"], c["themes"], c["tiers"] = p.get("queries", ""), p.get("themes", ""), p.get("tiers", "")
+                    acc = self.official.get(("xhs", str((c.get("extra") or {}).get("author_id", ""))))
+                    if acc:
+                        mark_official(c, acc)
+                cres = self.store.upsert_items(cm, source="pgy_comments")
+                self.store.mark_comments_fetched("xhs", p["item_id"], int(p.get("comments") or len(cm)))
+                stats["comment_posts"] += 1
+                stats["comments"] += len(cm)
+                stats["new"] += cres["new"]
+
+        spend = round(self.client.spent - spent0, 4)
+        detail = dict(tier=tier, fallback="pgy", fallback_posts=stats["posts"], spend_usd=spend, calls=self.client.calls - calls0,
+                      batches=len(batches), since_hours=since_h, **stats)
+        if auth:
+            st_ = "auth_expired"
+        elif budget_stopped:
+            st_ = "partial"
+        elif fails and fails >= len(batches) and stats["posts"] == 0:
+            st_ = "error"
+        else:
+            st_ = "ok"
+        led = self.store.finish_run(rid, st_, len(batches), err, detail)
+        out = dict(status=led["status"], fallback="pgy", fallback_posts=stats["posts"], spend_usd=spend, **stats,
+                   budget_stopped=budget_stopped, error=err[:200])
+        if export:
+            path, n = self.store.export_ext("xhs", out_dir)
+            out.update(csv=path, csv_rows=n)
+        self.log(f"[小红书·蒲公英兜底] {led['status']} 批{len(batches)} 帖{stats['posts']} 详情{stats['detail_fetched']} 新{stats['new']} 评论{stats['comments']} 花费${spend}")
         return out
 
     def on_topic(self, q: str, p: dict) -> bool:
@@ -495,6 +701,151 @@ class Runner:
         self.log(f"[官方号] {led['status']} 账号{len(accts)} 新帖{n_new} 花费${spend}")
         return dict(status=led["status"], accounts=len(accts), new=n_new, spend_usd=spend)
 
+    # ================================================================ 每日信号：小红书指数 / 联想词 / 微博话题
+    def signals(self, keywords: Optional[list[str]] = None, ent: Optional[dict] = None, date: Optional[str] = None) -> dict:
+        """每日信号采集：小红书关键词指数（index_daily, provider=xhs_pgy）、小红书/抖音搜索联想词（search_suggest）、微博话题（topic_stats）。"""
+        from index_store import IndexStore
+        import idx_common
+
+        sig = self.st.get("signals") or {}
+        day = date or C.today()
+        kw_pairs = signals_keywords(self.st, ent, keywords)
+        rid = self.store.start_run(C.LEDGER["signals"], day, day)
+        self.client.run_id = rid
+        spent0, calls0 = self.client.spent, self.client.calls
+
+        do_xhs_idx = bool(sig.get("xhs_keyword_index", True))
+        do_xhs_sug = bool(sig.get("xhs_search_suggest", True))
+        do_dy_sug = bool(sig.get("douyin_search_suggest", True))
+        do_wb_topic = bool(sig.get("weibo_topic_search", True))
+        wb_pages = max(1, int(sig.get("weibo_topic_pages", 1)))
+        method_ver = "tikhub/xhs-pgy@2026-12-17"
+
+        expected = len(kw_pairs) * (int(do_xhs_idx) + int(do_xhs_sug) + int(do_dy_sug) + int(do_wb_topic))
+        counts = dict(index_rows=0, index_new=0, index_updated=0, suggest_rows=0, topic_rows=0)
+        errors: list[str] = []
+        budget_stopped, auth = False, False
+
+        istore = IndexStore(self.store.path)
+        try:
+            for kw, brand in kw_pairs:
+                if do_xhs_idx:
+                    raw_rows = []
+                    idx_err = ""
+                    for fn_name, fn in (("stat", lambda k=kw, b=brand: PL.pgy_keyword_stat(self.client, k, b, date=day)),
+                                        ("daily", lambda k=kw, b=brand: PL.pgy_keyword_daily(self.client, k, b))):
+                        try:
+                            raw_rows += fn()
+                        except BudgetExhausted as e:
+                            errors.append(f"budget: {e}")
+                            budget_stopped = True
+                            break
+                        except AuthError as e:
+                            errors.append(f"auth: {e}")
+                            auth = True
+                            break
+                        except Exception as e:
+                            idx_err = f"xhs_index:{kw}:{fn_name}: {type(e).__name__}: {str(e)[:120]}"
+                            errors.append(idx_err)
+                            self.log(f"  [signals] {idx_err}")
+                    if raw_rows:
+                        idx_objs = [
+                            idx_common.IndexRow(
+                                date=r["date"], provider="xhs_pgy", platform="小红书", metric=r["metric"],
+                                keyword=r["keyword"], brand=r.get("brand") or brand, region="全国", device="all",
+                                value=r["value"], status="ok", method_version=method_ver,
+                            )
+                            for r in raw_rows
+                        ]
+                        st_idx = istore.upsert(idx_objs)
+                        counts["index_rows"] += len(idx_objs)
+                        counts["index_new"] += st_idx["new"]
+                        counts["index_updated"] += st_idx["updated"]
+                        self.store.object_result(rid, C.LEDGER["signals"], f"xhs_index:{kw}", brand, "ok", len(idx_objs),
+                                                 st_idx["new"], st_idx["updated"], note=idx_err)
+                    elif idx_err:
+                        self.store.object_result(rid, C.LEDGER["signals"], f"xhs_index:{kw}", brand, "error", 0, 0, 0, note=idx_err)
+                    else:
+                        self.store.object_result(rid, C.LEDGER["signals"], f"xhs_index:{kw}", brand, "ok", 0, 0, 0, note="无数据")
+                    if budget_stopped or auth:
+                        break
+
+                if do_xhs_sug:
+                    try:
+                        sugs = PL.xhs_search_suggest(self.client, kw)
+                        n = self.store.save_search_suggest(day, "xhs", kw, sugs)
+                        counts["suggest_rows"] += n
+                        self.store.object_result(rid, C.LEDGER["signals"], f"xhs_suggest:{kw}", brand, "ok", n, n, 0)
+                    except BudgetExhausted as e:
+                        errors.append(f"budget: {e}")
+                        budget_stopped = True
+                        break
+                    except AuthError as e:
+                        errors.append(f"auth: {e}")
+                        auth = True
+                        break
+                    except Exception as e:
+                        m = f"xhs_suggest:{kw}: {type(e).__name__}: {str(e)[:120]}"
+                        errors.append(m)
+                        self.store.object_result(rid, C.LEDGER["signals"], f"xhs_suggest:{kw}", brand, "error", 0, 0, 0, note=m)
+                        self.log(f"  [signals] {m}")
+
+                if do_dy_sug:
+                    try:
+                        sugs = PL.douyin_item_sug(self.client, kw)
+                        n = self.store.save_search_suggest(day, "douyin", kw, sugs)
+                        counts["suggest_rows"] += n
+                        self.store.object_result(rid, C.LEDGER["signals"], f"douyin_suggest:{kw}", brand, "ok", n, n, 0)
+                    except BudgetExhausted as e:
+                        errors.append(f"budget: {e}")
+                        budget_stopped = True
+                        break
+                    except AuthError as e:
+                        errors.append(f"auth: {e}")
+                        auth = True
+                        break
+                    except Exception as e:
+                        m = f"douyin_suggest:{kw}: {type(e).__name__}: {str(e)[:120]}"
+                        errors.append(m)
+                        self.store.object_result(rid, C.LEDGER["signals"], f"douyin_suggest:{kw}", brand, "error", 0, 0, 0, note=m)
+                        self.log(f"  [signals] {m}")
+
+                if do_wb_topic:
+                    try:
+                        topics: list[dict] = []
+                        for pg in range(1, wb_pages + 1):
+                            got = PL.weibo_topic_search(self.client, kw, page=pg)
+                            topics += got
+                            if not got:
+                                break
+                        n = self.store.save_topic_stats(day, "weibo", kw, topics)
+                        counts["topic_rows"] += n
+                        self.store.object_result(rid, C.LEDGER["signals"], f"weibo_topic:{kw}", brand, "ok", n, n, 0)
+                    except BudgetExhausted as e:
+                        errors.append(f"budget: {e}")
+                        budget_stopped = True
+                        break
+                    except AuthError as e:
+                        errors.append(f"auth: {e}")
+                        auth = True
+                        break
+                    except Exception as e:
+                        m = f"weibo_topic:{kw}: {type(e).__name__}: {str(e)[:120]}"
+                        errors.append(m)
+                        self.store.object_result(rid, C.LEDGER["signals"], f"weibo_topic:{kw}", brand, "error", 0, 0, 0, note=m)
+                        self.log(f"  [signals] {m}")
+        finally:
+            istore.close()
+
+        spend = round(self.client.spent - spent0, 4)
+        st_ = "auth_expired" if auth else ("partial" if budget_stopped else "ok")
+        detail = dict(date=day, keywords=[k for k, _ in kw_pairs], spend_usd=spend, calls=self.client.calls - calls0,
+                      **counts, errors=errors[:20])
+        led = self.store.finish_run(rid, st_, expected, "; ".join(errors)[:500], detail)
+        self.log(f"[信号指标] {led['status']} 词{len(kw_pairs)} 指数{counts['index_rows']} 联想词{counts['suggest_rows']} 话题{counts['topic_rows']} 花费${spend}")
+        return dict(status=led["status"], date=day, keywords=[k for k, _ in kw_pairs], **counts,
+                    spend_usd=spend, budget_stopped=budget_stopped, errors=errors)
+
 
 # ================================================================ 传播追踪目标
 def resolve_track_targets(store: SocialStore, targets: Optional[list[str]], sentinel_db: str, tc: dict) -> list[dict]:
@@ -634,6 +985,74 @@ def write_accounts(accts: list[dict], path: Optional[str] = None) -> str:
         yaml.safe_dump(dict(updated_at=C.now_iso(), accounts=accts), f, allow_unicode=True, sort_keys=False, width=200)
     os.replace(tmp, p)
     return p
+
+
+def _pgy_search_batches(qs: list[dict], words_per_call: int = 5) -> list[list[str]]:
+    """从该档查询中提取品牌/船名/行业词组成逗号批次（每批 ≤ words_per_call）。"""
+    words, seen = [], set()
+    for q in qs:
+        if q.get("kind") in ("brand", "ship", "industry"):
+            w = str(q.get("q") or "").strip()
+            if w and " " not in w and w not in seen:
+                seen.add(w)
+                words.append(w)
+    if not words:
+        for q in qs:
+            w = str(q.get("q") or "").strip().split()[0] if str(q.get("q") or "").strip() else ""
+            if w and w not in seen:
+                seen.add(w)
+                words.append(w)
+    n = max(1, int(words_per_call))
+    return [words[i:i + n] for i in range(0, len(words), n)]
+
+
+def signals_keywords(st: Optional[dict] = None, ent: Optional[dict] = None, keywords: Optional[list[str]] = None) -> list[tuple[str, str]]:
+    """信号指标采集关键词清单：返回 [(keyword, brand)]。
+    默认合并 settings.yaml 的 signals.keywords 与 entities.yaml 的品牌主词（含 10 家竞品）。"""
+    st = st if st is not None else C.settings()
+    ent = ent if ent is not None else C.entities()
+    sig = st.get("signals") or {}
+    brands = ent.get("brands") or {}
+    kw_brand: dict[str, str] = {}
+    comp_kws: list[tuple[str, str]] = []
+    for b, bd in brands.items():
+        bk = brand_keyword(b, bd, ent, st)
+        kw_brand.setdefault(bk, b)
+        for al in bd.get("aliases") or []:
+            if al:
+                kw_brand.setdefault(str(al).strip(), b)
+        comp_kws.append((bk, b))
+
+    def _resolve_brand(w: str) -> str:
+        if w in kw_brand:
+            return kw_brand[w]
+        for b, bd in brands.items():
+            if b in w or any(str(a) in w for a in (bd.get("aliases") or []) if a):
+                return b
+        return "行业"
+
+    if keywords:
+        out, seen = [], set()
+        for raw in keywords:
+            w = str(raw or "").strip()
+            if w and w not in seen:
+                seen.add(w)
+                out.append((w, _resolve_brand(w)))
+        return out
+
+    base = list(sig.get("keywords") or ["世纪游轮", "三峡游轮", "长江游轮"])
+    out, seen = [], set()
+    for raw in base:
+        w = str(raw or "").strip()
+        if w and w not in seen:
+            seen.add(w)
+            out.append((w, _resolve_brand(w)))
+    if sig.get("include_competitors", True):
+        for w, b in comp_kws:
+            if w and w not in seen:
+                seen.add(w)
+                out.append((w, b))
+    return out
 
 
 # ================================================================ 费用估算

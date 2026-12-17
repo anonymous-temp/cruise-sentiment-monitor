@@ -8,6 +8,7 @@
   python3 collectors/tikhub/run_tikhub.py track [--items id1,id2 | douyin:7719...]   预警事件原帖互动数刷新（默认取 sentinel.db 近7天 L1/L2）
   python3 collectors/tikhub/run_tikhub.py accounts discover [--brands 美维,黄金] [--platforms douyin,weibo]
   python3 collectors/tikhub/run_tikhub.py accounts fetch [--brands ...]
+  python3 collectors/tikhub/run_tikhub.py signals [--keywords 世纪游轮,三峡游轮] [--budget-usd 0.8] [--dry-run] [--force]
   python3 collectors/tikhub/run_tikhub.py index-extras [--keywords 世纪游轮,三峡游轮] [--brands-probe]
   python3 collectors/tikhub/run_tikhub.py prices refresh                       刷新 config/prices.json（公开价目，免令牌）
   python3 collectors/tikhub/run_tikhub.py export                               从 collect.db 重建 sentinel/data/ext/tikhub_<平台>.csv
@@ -43,7 +44,12 @@ def _platforms(s: str) -> list[str]:
 def _client(store: SocialStore, cap_key: str, budget: float | None, dry: bool = False) -> Client:
     st = C.settings()
     b = st.get("budget") or {}
-    cap = budget if budget is not None else float((b.get("run_caps_usd") or {}).get(cap_key, 1.0))
+    default_cap = (b.get("run_caps_usd") or {}).get(cap_key, 1.0)
+    if cap_key == "signals":
+        sig_cap = (st.get("signals") or {}).get("daily_budget_usd")
+        if sig_cap is not None:
+            default_cap = sig_cap
+    cap = budget if budget is not None else float(default_cap)
     tok = C.token()
     if not tok and not dry:
         raise SystemExit("没有 TikHub 令牌：设置 TIKHUB_API_TOKEN 或 monitor/api_docs/api_config.local.json 的 tikhub.token（未发起任何请求）")
@@ -135,6 +141,31 @@ def cmd_accounts(a) -> None:
     store.close()
 
 
+def cmd_signals(a) -> None:
+    st = C.settings()
+    if not (st.get("signals") or {}).get("enabled", True) and not a.force:
+        print(json.dumps({"status": "skipped", "note": "signals.enabled 为 false（传 --force 可强制执行）"}, ensure_ascii=False))
+        return
+    if a.dry_run:
+        import tempfile
+        tmpd = tempfile.mkdtemp(prefix="tikhub_sig_dry_")
+        store = SocialStore(os.path.join(tmpd, "collect.db"))
+    else:
+        store = SocialStore()
+    client = _client(store, "signals", a.budget_usd, a.dry_run)
+    run = Runner(client, store)
+    kws = [x.strip() for x in (a.keywords or "").split(",") if x.strip()] or None
+    res = run.signals(keywords=kws)
+    res["spend"] = client.summary()
+    if a.dry_run:
+        print("dry-run（未发请求）：本次信号指标调用估算")
+    print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+    store.close()
+    if a.dry_run:
+        import shutil
+        shutil.rmtree(os.path.dirname(store.path), ignore_errors=True)
+
+
 def cmd_index_extras(a) -> None:
     import douyin_index_extras as X           # collectors/index
     from index_store import IndexStore
@@ -213,6 +244,8 @@ def main(argv=None) -> None:
     p.set_defaults(f=cmd_track)
     p = sp.add_parser("accounts"); p.add_argument("action", choices=["discover", "fetch"]); p.add_argument("--brands", default="")
     p.add_argument("--platforms", default=""); p.add_argument("--budget-usd", type=float); p.set_defaults(f=cmd_accounts)
+    p = sp.add_parser("signals"); p.add_argument("--keywords", default=""); p.add_argument("--budget-usd", type=float)
+    p.add_argument("--dry-run", action="store_true"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_signals)
     p = sp.add_parser("index-extras"); p.add_argument("--keywords", default=""); p.add_argument("--brands-probe", action="store_true")
     p.add_argument("--budget-usd", type=float); p.set_defaults(f=cmd_index_extras)
     p = sp.add_parser("prices"); p.add_argument("action", choices=["refresh"]); p.set_defaults(f=cmd_prices)

@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import urllib.parse
 from typing import Any, Callable, Iterator, Optional
 
 import th_common as C
@@ -18,17 +19,23 @@ from th_common import clean_text, dig, first, parse_time, to_int, ts_to_iso
 EP = {
     "douyin": dict(search="/api/v1/douyin/search/fetch_video_search_v2", comments="/api/v1/douyin/web/fetch_video_comments",
                    user_search="/api/v1/douyin/search/fetch_user_search_v2", profile="/api/v1/douyin/web/handler_user_profile",
-                   user_posts="/api/v1/douyin/web/fetch_user_post_videos", stats="/api/v1/douyin/app/v3/fetch_multi_video_statistics"),
+                   user_posts="/api/v1/douyin/web/fetch_user_post_videos", stats="/api/v1/douyin/app/v3/fetch_multi_video_statistics",
+                   suggest="/api/v1/douyin/index/fetch_item_sug"),
     "xhs": dict(search="/api/v1/xiaohongshu/app_v2/search_notes", comments="/api/v1/xiaohongshu/app_v2/get_note_comments",
                 user_search="/api/v1/xiaohongshu/app_v2/search_users", user_posts="/api/v1/xiaohongshu/app_v2/get_user_posted_notes",
-                stats="/api/v1/xiaohongshu/app_v2/get_note_detail", stats_batch="/api/v1/xiaohongshu/app_v2/get_notes_detail_batch"),
+                stats="/api/v1/xiaohongshu/app_v2/get_note_detail", stats_batch="/api/v1/xiaohongshu/app_v2/get_notes_detail_batch",
+                suggest="/api/v1/xiaohongshu/web_v3/fetch_search_suggest"),
+    "xhs_pgy": dict(square="/api/v1/xiaohongshu/pgy/get_content_square", detail="/api/v1/xiaohongshu/pgy/get_note_detail",
+                    comments="/api/v1/xiaohongshu/pgy/get_note_comments", kw_stat="/api/v1/xiaohongshu/pgy/get_keyword_stat",
+                    kw_daily="/api/v1/xiaohongshu/pgy/get_keyword_daily"),
     # 快手搜索 2026-12-17 由 search_video_v2 改为 search_comprehensive：前者不能按时间排序，返回 229 条只有 1 条在时间窗内
     "kuaishou": dict(search="/api/v1/kuaishou/app/search_comprehensive", comments="/api/v1/kuaishou/app/fetch_video_comment",
                      user_search="/api/v1/kuaishou/app/search_user_v2", user_posts="/api/v1/kuaishou/app/fetch_user_post_v2",
                      stats="/api/v1/kuaishou/app/fetch_videos_batch"),
     "weibo": dict(search="/api/v1/weibo/web_v2/fetch_advanced_search", comments="/api/v1/weibo/web_v2/fetch_post_comments",
                   user_search="/api/v1/weibo/web_v2/fetch_user_search", profile="/api/v1/weibo/web_v2/fetch_user_info",
-                  user_posts="/api/v1/weibo/web_v2/fetch_user_posts", stats="/api/v1/weibo/app/fetch_status_detail"),
+                  user_posts="/api/v1/weibo/web_v2/fetch_user_posts", stats="/api/v1/weibo/app/fetch_status_detail",
+                  topic="/api/v1/weibo/web_v2/fetch_topic_search"),
     "bilibili": dict(search="/api/v1/bilibili/web/fetch_general_search", comments="/api/v1/bilibili/web/fetch_video_comments",
                      user_search="/api/v1/bilibili/app/fetch_search_by_type", user_posts="/api/v1/bilibili/web/fetch_user_post_videos",
                      stats="/api/v1/bilibili/web/fetch_one_video"),
@@ -699,3 +706,333 @@ def native_from_url(pk: str, url: str) -> str:
         return u if "mp.weixin.qq.com" in u else ""
     m = re.search(pats.get(pk, r"$^"), u)
     return m.group(1) if m else ""
+
+
+# ================================================================ 小红书蒲公英兜底
+def _xsec_from_url(url: Any) -> str:
+    try:
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(str(url or "")).query)
+        return str((qs.get("xsec_token") or [""])[0])
+    except Exception:
+        return ""
+
+
+def pgy_note_from_square(item: Any) -> Optional[dict]:
+    """蒲公英 get_content_square 单条 → 规范化小红书帖子（platform='xhs'）。"""
+    if not isinstance(item, dict):
+        return None
+    ni = item.get("noteInfo") if isinstance(item.get("noteInfo"), dict) else item
+    ui = item.get("userInfo") if isinstance(item.get("userInfo"), dict) else {}
+    link = str(ni.get("noteLink") or "")
+    nid = str(first(ni, "noteId", "note_id", "id", default="") or native_from_url("xhs", link)).strip()
+    if not nid:
+        return None
+    ex = dict(xsec_token=_xsec_from_url(link), channel="tikhub_pgy", fallback="pgy")
+    if ni.get("isAdNote") is not None:
+        ex["is_ad"] = int(bool(ni.get("isAdNote")))
+    return make_post(
+        "xhs", nid,
+        title=ni.get("title") or "",
+        text=first(ni, "content", "desc", default="") or "",
+        author=first(ui, "nickName", "nickname", "name", default=""),
+        author_id=first(ui, "userId", "user_id", "id", default=""),
+        followers=first(ui, "fansNum", "fans_num", "fans", default=0),
+        publish=parse_time(first(ni, "notePublishTime", "createTime", "create_time")),
+        url=f"https://www.xiaohongshu.com/explore/{nid}",
+        likes=first(ni, "likeNum", "like_num", "likes", default=0),
+        comments=first(ni, "cmtNum", "cmt_num", "comments_count", default=0),
+        shares=first(ni, "shareNum", "share_num", default=0),
+        collects=first(ni, "favNum", "fav_num", "collected_count", default=0),
+        views=first(ni, "readNum", "read_num", "impNum", default=0),
+        extra=ex,
+    )
+
+
+def pgy_content_square(client, search_word: str, *, page_num: int = 1, page_size: int = 34, date_range: int = 7,
+                       biz_type: int = 1) -> tuple[list[dict], bool]:
+    """蒲公英内容广场近 N 日热门笔记。返回 (posts, has_more)。"""
+    body = {"search_word": search_word, "biz_type": int(biz_type), "date_range": int(date_range),
+            "page_num": int(page_num), "page_size": int(page_size)}
+    j = client.post(EP["xhs_pgy"]["square"], body) or {}
+    d = dig(j, "data", "data")
+    if not isinstance(d, dict):
+        d = j.get("data") if isinstance(j.get("data"), dict) else {}
+    raw = d.get("noteList")
+    if not isinstance(raw, list):
+        raw = []
+    posts = [p for p in (pgy_note_from_square(x) for x in raw) if p]
+    pg = d.get("pageInfoDto") if isinstance(d.get("pageInfoDto"), dict) else {}
+    total = to_int(first(d, "total", default=0) or first(pg, "total", default=0))
+    if not raw:
+        has_more = False
+    elif total > 0:
+        has_more = page_num * page_size < min(total, 100)
+    else:
+        has_more = len(raw) >= page_size and page_num * page_size < 100
+    return posts, has_more
+
+
+def parse_pgy_note_detail(j: Any, note_id: str = "") -> Optional[dict]:
+    """蒲公英 get_note_detail 响应 → 规范化小红书帖子（含正文、发布时间、互动数）。"""
+    if not isinstance(j, dict):
+        return None
+    d = dig(j, "data", "data")
+    if not isinstance(d, dict):
+        d = j.get("data") if isinstance(j.get("data"), dict) else {}
+    if not isinstance(d, dict) or not d:
+        return None
+    link = str(d.get("noteLink") or "")
+    nid = str(first(d, "noteId", "note_id", "id", default="") or native_from_url("xhs", link) or note_id).strip()
+    if not nid:
+        return None
+    ui = d.get("userInfo") if isinstance(d.get("userInfo"), dict) else {}
+    t_obj = d.get("time") if isinstance(d.get("time"), dict) else {}
+    publish = ts_to_iso(t_obj.get("createTime")) or parse_time(first(d, "createTime", "notePublishTime", "create_time"))
+    ex = dict(xsec_token=_xsec_from_url(link), channel="tikhub_pgy", fallback="pgy")
+    return make_post(
+        "xhs", nid,
+        title=d.get("title") or "",
+        text=first(d, "content", "desc", default="") or "",
+        author=first(d, "name", default="") or first(ui, "nickName", "nickname", "name", default=""),
+        author_id=first(d, "userId", default="") or first(ui, "userId", "user_id", "id", default=""),
+        followers=first(ui, "fansNum", "fans_num", "fans", default=0),
+        publish=publish,
+        url=f"https://www.xiaohongshu.com/explore/{nid}",
+        likes=first(d, "likeNum", "like_num", "likes", default=0),
+        comments=first(d, "cmtNum", "cmt_num", "comments_count", default=0),
+        shares=first(d, "shareNum", "share_num", "shared_count", default=0),
+        collects=first(d, "favNum", "fav_num", "collected_count", default=0),
+        views=first(d, "readNum", "read_num", "impNum", default=0),
+        extra=ex,
+    )
+
+
+def pgy_note_detail(client, note_id: str) -> Optional[dict]:
+    j = client.post(EP["xhs_pgy"]["detail"], {"note_id": str(note_id)})
+    return parse_pgy_note_detail(j, str(note_id))
+
+
+def parse_pgy_note_comments(j: Any, post: dict) -> list[dict]:
+    """蒲公英 get_note_comments 响应 → 规范化小红书一级评论列表。"""
+    if not isinstance(j, dict):
+        return []
+    items = dig(j, "data", "data")
+    if not isinstance(items, list):
+        items = j.get("data") if isinstance(j.get("data"), list) else []
+    out = []
+    for entry in items:
+        if not isinstance(entry, dict):
+            continue
+        c = entry.get("comment") if isinstance(entry.get("comment"), dict) else None
+        if not c:
+            continue
+        umap = entry.get("userMap") if isinstance(entry.get("userMap"), dict) else {}
+        uid_key = str(first(c, "userIdStr", "userId", default=""))
+        uinfo = umap.get(uid_key) if isinstance(umap.get(uid_key), dict) else {}
+        author = first(uinfo, "userNickName", "nickName", "nickname", "name", default="")
+        author_id = str(first(uinfo, "userId", "user_id", default="") or "")
+        publish = ts_to_iso(entry.get("createTime")) or parse_time(c.get("createTime"))
+        ex = dict(channel="tikhub_pgy", fallback="pgy")
+        if author_id:
+            ex["author_id"] = author_id
+        cm = make_comment(
+            post, first(c, "idStr", "id"),
+            text=c.get("content") or "",
+            author=author,
+            publish=publish,
+            likes=first(c, "likeCount", "like_count", default=0),
+            replies=first(c, "subCommentCount", "sub_comment_count", default=0),
+            extra=ex,
+        )
+        if cm:
+            out.append(cm)
+    return out
+
+
+def pgy_note_comments(client, post: dict) -> list[dict]:
+    j = client.post(EP["xhs_pgy"]["comments"], {"note_id": post["native_id"]})
+    return parse_pgy_note_comments(j, post)
+
+
+# ================================================================ 信号指标：小红书指数 / 联想词 / 微博话题
+_PGY_INDEX_FIELDS = (
+    ("searchScore", "小红书搜索指数"),
+    ("noteNum", "小红书笔记数"),
+    ("userNum", "小红书创作人数"),
+    ("impNum", "小红书曝光量"),
+    ("readNum", "小红书阅读量"),
+    ("engageNum", "小红书互动量"),
+)
+_PGY_STAT_RATIO_FIELDS = (
+    ("searchScore30bm", "小红书搜索指数30日环比"),
+    ("noteNum30bm", "小红书笔记数30日环比"),
+    ("userNum30bm", "小红书创作人数30日环比"),
+    ("impNum30bm", "小红书曝光量30日环比"),
+    ("readNum30bm", "小红书阅读量30日环比"),
+    ("engageNum30bm", "小红书互动量30日环比"),
+    ("shareNum", "小红书分享数"),
+    ("followCnt", "小红书关注数"),
+)
+
+
+def _fnum(v: Any) -> Optional[float]:
+    if v is None or v == "" or isinstance(v, bool):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_pgy_keyword_stat(j: Any, keyword: str, brand: str = "", date: Optional[str] = None) -> list[dict]:
+    """蒲公英 get_keyword_stat 响应 → index_daily 指标行（30日环比 + 分享/关注；核心指标非零或带 dateKey 时也写入）。"""
+    if not isinstance(j, dict):
+        return []
+    sw = dig(j, "data", "data", "searchWordData")
+    if not isinstance(sw, dict):
+        sw = dig(j, "data", "searchWordData")
+    if not isinstance(sw, dict) or not sw:
+        return []
+    raw_date = str(sw.get("dateKey") or "").strip()[:10]
+    d = raw_date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date) else (date or C.today())
+    has_date = bool(raw_date)
+    out = []
+    for fk, metric in _PGY_INDEX_FIELDS:
+        v = _fnum(sw.get(fk))
+        if v is not None and (has_date or v != 0.0):
+            out.append(dict(date=d, metric=metric, keyword=keyword, brand=brand, value=v))
+    for fk, metric in _PGY_STAT_RATIO_FIELDS:
+        v = _fnum(sw.get(fk))
+        if v is not None:
+            out.append(dict(date=d, metric=metric, keyword=keyword, brand=brand, value=v))
+    return out
+
+
+def parse_pgy_keyword_daily(j: Any, keyword: str, brand: str = "") -> list[dict]:
+    """蒲公英 get_keyword_daily 响应 → 逐日 index_daily 指标行。"""
+    if not isinstance(j, dict):
+        return []
+    rows = dig(j, "data", "data", "dailyData")
+    if not isinstance(rows, list):
+        rows = dig(j, "data", "dailyData")
+    if not isinstance(rows, list):
+        return []
+    out = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        d = str(r.get("dateKey") or "").strip()[:10]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            continue
+        for fk, metric in _PGY_INDEX_FIELDS:
+            v = _fnum(r.get(fk))
+            if v is not None:
+                out.append(dict(date=d, metric=metric, keyword=keyword, brand=brand, value=v))
+    return out
+
+
+def pgy_keyword_stat(client, keyword: str, brand: str = "", date: Optional[str] = None) -> list[dict]:
+    j = client.post(EP["xhs_pgy"]["kw_stat"], {"search_word": keyword})
+    return parse_pgy_keyword_stat(j, keyword, brand, date)
+
+
+def pgy_keyword_daily(client, keyword: str, brand: str = "") -> list[dict]:
+    j = client.post(EP["xhs_pgy"]["kw_daily"], {"search_word": keyword})
+    return parse_pgy_keyword_daily(j, keyword, brand)
+
+
+def parse_xhs_search_suggest(j: Any) -> list[str]:
+    """小红书 web_v3/fetch_search_suggest → 去重联想词列表。"""
+    if not isinstance(j, dict):
+        return []
+    items = dig(j, "data", "data", "sug_items")
+    if not isinstance(items, list):
+        items = dig(j, "data", "sug_items")
+    if not isinstance(items, list):
+        return []
+    out, seen = [], set()
+    for it in items:
+        if isinstance(it, str):
+            w = clean_text(it, 120)
+        elif isinstance(it, dict):
+            w = clean_text(first(it, "text", "word", "keyword", "query", "content", default=""), 120)
+        else:
+            continue
+        if w and w not in seen:
+            seen.add(w)
+            out.append(w)
+    return out
+
+
+def xhs_search_suggest(client, keyword: str) -> list[str]:
+    j = client.get(EP["xhs"]["suggest"], {"keyword": keyword})
+    return parse_xhs_search_suggest(j)
+
+
+def parse_douyin_item_sug(j: Any) -> list[str]:
+    """抖音 douyin/index/fetch_item_sug → 去重联想词列表（容错多种常见响应结构）。"""
+    if not isinstance(j, dict):
+        return []
+    candidates = [
+        dig(j, "data", "data", "sug_list"), dig(j, "data", "data", "word_list"),
+        dig(j, "data", "data", "item_list"), dig(j, "data", "data", "sug_items"),
+        dig(j, "data", "data", "list"), dig(j, "data", "data"),
+        dig(j, "data", "sug_list"), dig(j, "data", "word_list"),
+        dig(j, "data", "item_list"), dig(j, "data", "sug_items"),
+        dig(j, "data", "list"), j.get("data"),
+    ]
+    items = next((c for c in candidates if isinstance(c, list)), [])
+    out, seen = [], set()
+    for it in items:
+        if isinstance(it, str):
+            w = clean_text(it, 120)
+        elif isinstance(it, dict):
+            w = clean_text(
+                first(it, "word", "content", "text", "name", "keyword", "query", "sug", "title", default="")
+                or dig(it, "word_info", "word", default=""),
+                120,
+            )
+        else:
+            continue
+        if w and w not in seen:
+            seen.add(w)
+            out.append(w)
+    return out
+
+
+def douyin_item_sug(client, keyword: str) -> list[str]:
+    j = client.call("POST", EP["douyin"]["suggest"], params={"query": keyword}, body={})
+    return parse_douyin_item_sug(j)
+
+
+def parse_weibo_topic_search(j: Any) -> list[dict]:
+    """微博 web_v2/fetch_topic_search → [{topic, read_count, discuss_count, url}]。"""
+    if not isinstance(j, dict):
+        return []
+    items = dig(j, "data", "parsed_data", "items")
+    if not isinstance(items, list):
+        items = dig(j, "data", "items")
+    if not isinstance(items, list):
+        return []
+    out, seen = [], set()
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        tp = it.get("topic") if isinstance(it.get("topic"), dict) else {}
+        name = clean_text(first(tp, "name_plain", "name") or first(it, "topic_name", "name", "title", default=""), 200)
+        name = name.strip("#").strip()
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        out.append(dict(
+            topic=name,
+            read_count=to_int(first(it, "read_count", "readCount", "reads", default=0)),
+            discuss_count=to_int(first(it, "discuss_count", "discussCount", "discusses", default=0)),
+            url=_https(str(first(tp, "url") or it.get("url") or "")),
+        ))
+    return out
+
+
+def weibo_topic_search(client, query: str, page: int = 1) -> list[dict]:
+    j = client.get(EP["weibo"]["topic"], {"query": query, "page": int(page)})
+    return parse_weibo_topic_search(j)
