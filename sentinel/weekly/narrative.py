@@ -83,7 +83,7 @@ def direction_ok(s: str) -> bool:
             left = re.findall(r"\d+\.\d+", clause[max(0, m.start() - 30):m.start()])
             if not left:
                 continue
-            seg = clause[m.end():m.end() + 60]
+            seg = re.split(r"[，,]", clause[m.end():m.end() + 60])[0]      # 只看到下一个逗号（“餐饮4.64高于4.20，住宿4.67…”是两组比较）
             n2 = DIR.search(seg)
             seg = seg[:n2.start()] if n2 else seg
             right = [float(x) for x in re.findall(r"\d+\.\d+", seg)]

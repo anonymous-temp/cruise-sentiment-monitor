@@ -227,3 +227,6 @@ def test_direction_check():
     assert not NA.direction_ok("世纪住宿4.67高于美维5.00")
     assert NA.direction_ok("世纪邮轮玩乐4.56，低于美维（4.75）、总统（4.67），高于长航（4.40）")
     assert NA.direction_ok("年内低分占比1.7%，排第2")
+    assert NA.direction_ok("世纪服务4.77高于长江行4.67，餐饮4.64高于4.20，住宿4.67高于4.07")
+    import brief_writer as BW
+    assert not BW.advice("用户并建议选阳台房") and BW.advice("建议加强餐饮管理")

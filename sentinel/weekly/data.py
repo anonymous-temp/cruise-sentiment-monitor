@@ -670,8 +670,8 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
     本周世纪相关的非官方内容——各社交平台帖子（按互动）、评论区评论（按点赞）、交易平台点评（先低分、再按篇幅）；官方账号发布单列并附其下评论。"""
     w = D.win(D.W)
     a = w[w.brand == SELF]
-    off = a.account_type.fillna("").str.contains("官方")
     a = a[~a.t.str.contains(NOISE_RX)]
+    off = a.account_type.fillna("").str.contains("官方")
     soc = a[a.platform.isin(CONTENT) & ~off]
     posts = soc[soc.source_type == "内容"].sort_values("engagement", ascending=False).head(k_posts)
     coms = a[a.platform.isin(CONTENT) & (a.source_type == "评论区")].sort_values("likes", ascending=False).head(k_comments)
