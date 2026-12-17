@@ -1,0 +1,11 @@
+{
+  "_说明": "复制为 index.local.json（已被 .gitignore 排除）后填写。不需要的段整段删除。",
+  "baidu_api": {
+    "userName": "百度营销账户名（被操作账户）",
+    "accessToken": "百度指数 API 访问令牌：百度指数官网 → API 接口页获取；有效期 24 小时，采集时自动续期（refreshAccessToken）"
+  },
+  "tikhub": {
+    "token": "可选；也可放 monitor/api_docs/api_config.local.json 的 tikhub.token 或环境变量 TIKHUB_API_TOKEN"
+  },
+  "douyin_method": "auto | web | tikhub（auto=有 TikHub 令牌走 TikHub，否则走抖音指数网页）"
+}

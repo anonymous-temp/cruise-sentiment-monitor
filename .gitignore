@@ -1,0 +1,134 @@
+# ===== 密钥 / 本机配置（绝不入库）=====
+**/api_config.local.json
+**/*.local.json
+!**/*.local.example.json
+.env
+.env.*
+*.pem
+*.key
+*cookie*
+*cookies*
+*storage_state*.json
+*session*.json
+**/browser_profile*/
+**/chrome_profile*/
+**/*user-data*/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ===== 数据与产出（本仓库只放代码）=====
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.pdf
+*.zip
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.html
+!sentinel/web/dashboard_template.html
+*.txt
+*.bak
+*.bak_*
+*.orig
+
+# 原始采集结果 / 快照 / 交付 / 备份 / 日志
+raw/
+social/
+llm/
+delivery_*/
+_*backup*/
+backups_*/
+交付汇总_*/
+listings_snapshots/
+sales_snapshots/
+logs_*/
+qa/
+monitor/snapshots/
+monitor/_bak_pre_norm/
+monitor/api_docs/tikhub/
+sentinel/data/
+sentinel/logs/
+sentinel/outbox/
+sentinel/reports/
+sentinel/web/世纪*.html
+collectors/ext/data/
+collectors/ext/probe_out/
+collectors/eval_20261205/parallel_raw/
+collectors/eval_20261205/scrapling_out/
+collectors/eval_20261205/sample_data/
+verify/raw/
+fliggy_weekly/*/data/
+fliggy_weekly/*/pages/
+report/assets*/
+report/weekly_sentiment_*/
+report/_backup*/
+report/pilot/_root/
+weekly/assets_*/
+unify/official_site/*.json
+analysis*/stats.json
+analysis*/sales.json
+_friday_*/
+
+# 运行期生成的状态文件
+monitor/supported_platforms.json
+monitor/summary.json
+
+# 编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 其他数据/中间产物
+*.pkl
+*.json
+!*.example.json
+*.xml
+*.rels
+*.emf
+*.bin
+*.keep
+biz_reply/x/
+# 运行记录、交接说明、业务往来材料（非代码）
+*.md
+!sentinel/docs/README.md
+!sentinel/docs/需求对照清单.md
+
+# 其他进程误生成的带引号文件名（awk 输出重定向残留）
+'*
+!README.md
+report/annotation_work_20261211/
+
+# 2026-12-15：TikHub 采集目录含原始响应、探测结果与调用日志，不入库
+collectors/ext/tikhub_*/
+# 报告构建目录中的数据与中间产物不入库
+report/builders_*/**/*.json
+report/builders_*/**/*.csv
+report/builders_*/**/*.pkl
+
+# 2026-12-15：OTA 登录采集与指数采集 —— 原始响应、运维发件箱、本机会话不入库；测试用合成样例入库
+collectors/ota/data/
+collectors/ota/outbox/
+collectors/index/data/
+collectors/index/outbox/
+!collectors/ota/tests/fixtures/*.json
+!collectors/index/tests/fixtures/*.json
+!deploy/requirements.txt
+!deploy/crontab.txt
+!collectors/tikhub/config/prices.json
+!collectors/tikhub/tests/fixtures/*.json
+!assistant/dsh/persona.md
+!assistant/wecom-im/package.json

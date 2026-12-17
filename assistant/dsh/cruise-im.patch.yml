@@ -1,0 +1,40 @@
+# 世纪游轮舆情助手：IM 配置层（只在 Web profile `cruise` 上叠加；那里已装 IM 组合包与 dsh-wecom）。
+# 依赖 bin/run.sh 导出的 CM_ROOT、CRUISE_ASSISTANT；企业微信 BotID/Secret 来自环境 WECOM_BOT_ID/WECOM_BOT_SECRET 或机器人页面。
+
+- insert:
+    # 企业微信智能机器人平台（自研插件 assistant/wecom-im）。注册后机器人页面可“用已有凭据”添加 wecom 机器人；
+    # 环境里有 WECOM_BOT_ID / WECOM_BOT_SECRET 时 autoBot 会自动建好并绑定上面的预设。
+    - id: im-connector-wecom
+      name: '@cruise/dsh-im-connector-wecom'
+      config:
+        accessFile: !!js "process.env.CRUISE_ACCESS_FILE ?? ((process.env.CM_ROOT ?? '/srv/cruise-monitor') + '/assistant-access.json')"
+        url: !!js "process.env.WECOM_WS_URL ?? 'wss://openws.work.weixin.qq.com'"
+        thinkingText: ⏳ 正在查询舆情数据，请稍候…
+        autoBot:
+          enabled: true
+          label: 世纪游轮舆情助手
+          botIdEnv: WECOM_BOT_ID
+          secretEnv: WECOM_BOT_SECRET
+          botName: !!js "process.env.WECOM_BOT_NAME ?? ''"
+          agentPreset: cruise-analyst
+          provider: deepseek-official
+          model: !!js "process.env.CRUISE_ASSISTANT_MODEL ?? 'deepseek-flash'"
+          cwd: !!js "(process.env.DSH_HOME ?? '/srv/cruise-monitor/dsh-home') + '/workdir'"
+          allowTools:
+            - im_read
+            - im_history
+            - im_reply
+            - im_send
+            - im_send_file
+            - mcp__cruise__brand_overview
+            - mcp__cruise__search_items
+            - mcp__cruise__item_detail
+            - mcp__cruise__list_events
+            - mcp__cruise__competitor_compare
+            - mcp__cruise__collection_status
+            - mcp__cruise__list_cases
+            - mcp__cruise__hotlist_hits
+            - mcp__cruise__index_trend
+            - mcp__cruise__ota_snapshot
+            - mcp__cruise__report_files
+            - mcp__cruise__brief

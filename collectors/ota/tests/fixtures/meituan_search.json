@@ -1,0 +1,30 @@
+{
+ "data": {
+  "totalCount": 2,
+  "searchResult": [
+   {
+    "id": 66601,
+    "title": "世纪游轮（合成门店）",
+    "backCateName": "游船",
+    "avgscore": 4.6,
+    "comments": 12,
+    "address": "示例路1号",
+    "deals": [
+     {
+      "id": 77701,
+      "title": "世纪传奇号 重庆-宜昌 4天3晚（合成）",
+      "price": 1999
+     }
+    ]
+   },
+   {
+    "id": 66602,
+    "title": "朝天门码头（合成）",
+    "backCateName": "港口/码头",
+    "avgscore": 4.0,
+    "comments": 5,
+    "deals": []
+   }
+  ]
+ }
+}

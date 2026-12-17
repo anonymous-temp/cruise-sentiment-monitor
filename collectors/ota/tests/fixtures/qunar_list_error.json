@@ -1,0 +1,7 @@
+{
+ "ver": 1,
+ "ret": false,
+ "errcode": 500,
+ "errmsg": "测试错误",
+ "data": null
+}

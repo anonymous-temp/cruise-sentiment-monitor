@@ -1,0 +1,314 @@
+{
+ "_note": "字段名/层级取自 2026-12-15 飞猪实测响应；所有取值均为合成数据（非真实商品/用户/评价）。",
+ "__SSR_ENABLED__": true,
+ "initialData": {
+  "env": {
+   "isIOS": true,
+   "osName": "IOS"
+  },
+  "_CACHE_PARAMS": {}
+ },
+ "pageInitialProps": {
+  "pageData": {
+   "headers": {},
+   "success": true,
+   "class": "com.taobao.mtop.common.Result",
+   "httpStatusCode": 200,
+   "model": {
+    "docsFound": 37,
+    "hasMore": true,
+    "normalItemSize": 4,
+    "subScene": "feeds",
+    "class": "com.alitrip.search.tripsearch.biz.srp.domain.SrpSearchResult",
+    "srps": [
+     {
+      "auxiliary": {
+       "businessName": "trip_auctions",
+       "title": "商品混排"
+      },
+      "auctions": [
+       {
+        "src": "",
+        "businessType": "vacation_dx",
+        "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.Auction",
+        "fields": {
+         "extendData": {
+          "itemPk": "vacation_900000000001",
+          "itemId": "900000000001",
+          "type": "vacation"
+         },
+         "originTitle": "长江三峡游轮 重庆-宜昌 世纪梦想号4天3晚 测试商品",
+         "nav": "SHIP",
+         "cateId": 124720017,
+         "titleStruct": {
+          "titleTagInfos": [
+           {
+            "icon": "",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ],
+          "shortTitleTag": false
+         },
+         "shopStruct": {
+          "shopInfo": [
+           {
+            "borderColor": "#00000000",
+            "text": "测试世纪游轮旗舰店",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ],
+          "shopHonorInfo": []
+         },
+         "auctionHot": {
+          "tagInfos": [
+           {
+            "borderColor": "#00000000",
+            "text": "已售5000+",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ]
+         },
+         "bottomSalesInfo": {
+          "icon": "",
+          "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+         },
+         "auctionFeature": {
+          "tagInfoType": "A",
+          "tagInfos": [
+           {
+            "text": "三峡航线",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           },
+           {
+            "text": "含岸上观光费",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ]
+         },
+         "priceInfo": {
+          "priceStruct": {
+           "price": "2999",
+           "priceSuffix": "起",
+           "pricePrefix": "¥",
+           "discountPriceText": ""
+          },
+          "pricePromotionTagInfosV2": []
+         },
+         "recommendDescription": {
+          "rateCount": "",
+          "rateNumberWithoutUnit": "",
+          "comment": "",
+          "scoreDesc": "4.9分"
+         },
+         "jumpInfo": {
+          "h5Url": "https://outfliggys.m.taobao.com/app/trip/rx-travel-detail/pages/index?id=900000000001&_fli_online=true"
+         },
+         "trackArgs": {
+          "trackInfo": "bizArgs=%7B%22item_id%22%3A%20%22900000000001%22%2C%20%22card_type%22%3A%20%22vacation%22%2C%20%22advertTrace%22%3A%20%22%7B%5C%22firstTrack%5C%22%3A%20%7B%5C%22adTag%5C%22%3A%20%5C%22advert%5C%22%2C%20%5C%22sellerId%5C%22%3A%20%5C%221000001%5C%22%2C%20%5C%22targetId%5C%22%3A%20%5C%22900000000001%5C%22%2C%20%5C%22targetType%5C%22%3A%20%5C%22ITEM%5C%22%7D%7D%22%7D"
+         }
+        }
+       },
+       {
+        "src": "",
+        "businessType": "vacation_dx",
+        "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.Auction",
+        "fields": {
+         "extendData": {
+          "itemPk": "vacation_900000000002",
+          "itemId": "900000000002",
+          "type": "vacation"
+         },
+         "originTitle": "美维凯珍号 宜昌-重庆 5天4晚 测试商品",
+         "nav": "SHIP",
+         "cateId": 124720017,
+         "titleStruct": {
+          "titleTagInfos": [
+           {
+            "icon": "",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ],
+          "shortTitleTag": false
+         },
+         "shopStruct": {
+          "shopInfo": [
+           {
+            "borderColor": "#00000000",
+            "text": "测试国旅专营店",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ],
+          "shopHonorInfo": []
+         },
+         "auctionHot": {
+          "tagInfos": [
+           {
+            "borderColor": "#00000000",
+            "text": "已售1.2万+",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ]
+         },
+         "bottomSalesInfo": {
+          "icon": "",
+          "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+         },
+         "auctionFeature": {
+          "tagInfoType": "A",
+          "tagInfos": [
+           {
+            "text": "三峡航线",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           },
+           {
+            "text": "含岸上观光费",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ]
+         },
+         "priceInfo": {
+          "priceStruct": {
+           "price": "3599",
+           "priceSuffix": "起",
+           "pricePrefix": "¥",
+           "discountPriceText": ""
+          },
+          "pricePromotionTagInfosV2": []
+         },
+         "recommendDescription": {
+          "rateCount": "",
+          "rateNumberWithoutUnit": "",
+          "comment": "",
+          "scoreDesc": ""
+         },
+         "jumpInfo": {
+          "h5Url": "https://outfliggys.m.taobao.com/app/trip/rx-travel-detail/pages/index?id=900000000002&_fli_online=true"
+         },
+         "trackArgs": {
+          "trackInfo": "bizArgs=%7B%22item_id%22%3A%20%22900000000002%22%2C%20%22card_type%22%3A%20%22vacation%22%7D"
+         }
+        }
+       },
+       {
+        "src": "",
+        "businessType": "vacation_dx",
+        "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.Auction",
+        "fields": {
+         "extendData": {
+          "itemPk": "vacation_900000000003",
+          "itemId": "900000000003",
+          "type": "vacation"
+         },
+         "originTitle": "长江三峡游轮4天3晚 多船可选 测试商品",
+         "nav": "SHIP",
+         "cateId": 124720017,
+         "titleStruct": {
+          "titleTagInfos": [
+           {
+            "icon": "",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ],
+          "shortTitleTag": false
+         },
+         "shopStruct": {
+          "shopInfo": [
+           {
+            "borderColor": "#00000000",
+            "text": "测试旅行社专营店",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ],
+          "shopHonorInfo": []
+         },
+         "auctionHot": {
+          "tagInfos": [
+           {
+            "borderColor": "#00000000",
+            "text": "",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo",
+            "textColor": "#5C5F66"
+           }
+          ]
+         },
+         "bottomSalesInfo": {
+          "icon": "",
+          "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+         },
+         "auctionFeature": {
+          "tagInfoType": "A",
+          "tagInfos": [
+           {
+            "text": "三峡航线",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           },
+           {
+            "text": "含岸上观光费",
+            "class": "com.alitrip.search.tripsearch.common.model.srp.newAuction.component.TagInfo"
+           }
+          ]
+         },
+         "priceInfo": {
+          "priceStruct": {
+           "price": "1999",
+           "priceSuffix": "起",
+           "pricePrefix": "¥",
+           "discountPriceText": ""
+          },
+          "pricePromotionTagInfosV2": []
+         },
+         "recommendDescription": {
+          "rateCount": "",
+          "rateNumberWithoutUnit": "",
+          "comment": "",
+          "scoreDesc": ""
+         },
+         "jumpInfo": {
+          "h5Url": "https://outfliggys.m.taobao.com/app/trip/rx-travel-detail/pages/index?id=900000000003&_fli_online=true"
+         },
+         "trackArgs": {
+          "trackInfo": "bizArgs=%7B%22item_id%22%3A%20%22900000000003%22%2C%20%22card_type%22%3A%20%22vacation%22%7D"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "auxiliary": {
+       "businessName": "trip_hotel",
+       "title": "酒店"
+      },
+      "auctions": [
+       {
+        "businessType": "hotel",
+        "fields": {
+         "extendData": {
+          "type": "hotel"
+         },
+         "originTitle": "测试酒店"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "query": {
+   "keyword": "世纪游轮"
+  },
+  "requestArgs": {
+   "pageNum": 1,
+   "nav": "AUCTION",
+   "keyword": "世纪游轮",
+   "cityName": "重庆",
+   "buyerLoc": "重庆",
+   "pageSize": 5,
+   "clientPlatform": "h5"
+  }
+ }
+}

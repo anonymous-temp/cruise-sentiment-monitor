@@ -1,0 +1,317 @@
+{
+ "filterNav": [
+  {
+   "text": "推荐排序",
+   "class": "sort",
+   "currentIndex": 0,
+   "isSelected": true,
+   "content": [
+    {
+     "name": "推荐排序",
+     "value": "appLocationNew:asc"
+    },
+    {
+     "name": "满意度优先",
+     "value": "totalScore:desc"
+    }
+   ]
+  }
+ ],
+ "lineList": [
+  {
+   "id": "9101",
+   "isOptSup": 1,
+   "title": "重庆-丰都-奉节-宜昌 · 5天4晚",
+   "subTitle": "测试副标题9101",
+   "tcPrice": 5000,
+   "days": "5",
+   "nights": "4",
+   "property": "2",
+   "tourType": "0",
+   "srcCityList": [
+    {
+     "name": "上海"
+    }
+   ],
+   "sdate": "20260101",
+   "imgUrl": "https://example.invalid/a.jpg",
+   "favRate": 100,
+   "gdList": [
+    {
+     "date": "20261222"
+    }
+   ],
+   "portCityId": "394",
+   "portCity": "重庆",
+   "isTCSpecialLine": "0",
+   "isChoiceRoom": "0",
+   "isRedPacket": "0",
+   "transport": "重庆-丰都-奉节-宜昌",
+   "isPromotion": "0",
+   "promotionDesc": "",
+   "newLabelList": [],
+   "crsCpId": 38,
+   "crsCpName": "世纪游轮",
+   "crsSpId": "9001",
+   "crsSpName": "世纪凯歌号",
+   "crsARId": 8,
+   "crsARName": "三峡",
+   "crsUpPtId": "16",
+   "crsUpPtName": "重庆",
+   "crsDownPtId": "17",
+   "crsDownPtName": "宜昌",
+   "crsProTypeId": 22,
+   "crsSmallLogoUrl": "https://example.invalid/l.png",
+   "sourceFrom": 3,
+   "storePriceInside": "0",
+   "storePriceSea": "0",
+   "storePriceBalcony": "5000",
+   "storePriceSuite": "0",
+   "totalScore": "4.8",
+   "roomTypeId": "1",
+   "roomTypeName": "测试房型",
+   "crsSerialId": "SR_test",
+   "maxOrder": "0",
+   "lineDate": "2026-12-22",
+   "lineDateStr": "2026/12/22",
+   "project": "yl",
+   "lineDateList": [
+    "12/22"
+   ],
+   "tagList": [],
+   "srcCity": "多地出发",
+   "isRecommend": false,
+   "isTcZy": false
+  },
+  {
+   "id": "9102",
+   "isOptSup": 1,
+   "title": "宜昌-丰都-奉节-重庆 · 5天4晚",
+   "subTitle": "测试副标题9102",
+   "tcPrice": 4200,
+   "days": "5",
+   "nights": "4",
+   "property": "2",
+   "tourType": "0",
+   "srcCityList": [
+    {
+     "name": "上海"
+    }
+   ],
+   "sdate": "20260101",
+   "imgUrl": "https://example.invalid/a.jpg",
+   "favRate": 100,
+   "gdList": [
+    {
+     "date": "20270105"
+    }
+   ],
+   "portCityId": "394",
+   "portCity": "宜昌",
+   "isTCSpecialLine": "0",
+   "isChoiceRoom": "0",
+   "isRedPacket": "0",
+   "transport": "宜昌-丰都-奉节-重庆",
+   "isPromotion": "0",
+   "promotionDesc": "",
+   "newLabelList": [],
+   "crsCpId": 38,
+   "crsCpName": "世纪游轮",
+   "crsSpId": "9001",
+   "crsSpName": "世纪凯歌号",
+   "crsARId": 8,
+   "crsARName": "三峡",
+   "crsUpPtId": "16",
+   "crsUpPtName": "宜昌",
+   "crsDownPtId": "17",
+   "crsDownPtName": "重庆",
+   "crsProTypeId": 22,
+   "crsSmallLogoUrl": "https://example.invalid/l.png",
+   "sourceFrom": 3,
+   "storePriceInside": "0",
+   "storePriceSea": "0",
+   "storePriceBalcony": "4200",
+   "storePriceSuite": "0",
+   "totalScore": "4.8",
+   "roomTypeId": "1",
+   "roomTypeName": "测试房型",
+   "crsSerialId": "SR_test",
+   "maxOrder": "0",
+   "lineDate": "2027-01-05",
+   "lineDateStr": "2027/01/05",
+   "project": "yl",
+   "lineDateList": [
+    "01/05"
+   ],
+   "tagList": [],
+   "srcCity": "多地出发",
+   "isRecommend": false,
+   "isTcZy": false
+  },
+  {
+   "id": "9103",
+   "isOptSup": 1,
+   "title": "重庆-丰都-奉节-宜昌 · 5天4晚",
+   "subTitle": "测试副标题9103",
+   "tcPrice": 3600,
+   "days": "5",
+   "nights": "4",
+   "property": "2",
+   "tourType": "0",
+   "srcCityList": [
+    {
+     "name": "上海"
+    }
+   ],
+   "sdate": "20260101",
+   "imgUrl": "https://example.invalid/a.jpg",
+   "favRate": 98,
+   "gdList": [
+    {
+     "date": "20261219"
+    }
+   ],
+   "portCityId": "394",
+   "portCity": "重庆",
+   "isTCSpecialLine": "0",
+   "isChoiceRoom": "0",
+   "isRedPacket": "0",
+   "transport": "重庆-丰都-奉节-宜昌",
+   "isPromotion": "0",
+   "promotionDesc": "",
+   "newLabelList": [],
+   "crsCpId": 22,
+   "crsCpName": "长江黄金游轮",
+   "crsSpId": "9002",
+   "crsSpName": "黄金5号",
+   "crsARId": 8,
+   "crsARName": "三峡",
+   "crsUpPtId": "16",
+   "crsUpPtName": "重庆",
+   "crsDownPtId": "17",
+   "crsDownPtName": "宜昌",
+   "crsProTypeId": 22,
+   "crsSmallLogoUrl": "https://example.invalid/l.png",
+   "sourceFrom": 3,
+   "storePriceInside": "0",
+   "storePriceSea": "0",
+   "storePriceBalcony": "3600",
+   "storePriceSuite": "0",
+   "totalScore": "4.6",
+   "roomTypeId": "1",
+   "roomTypeName": "测试房型",
+   "crsSerialId": "SR_test",
+   "maxOrder": "0",
+   "lineDate": "2026-12-19",
+   "lineDateStr": "2026/12/19",
+   "project": "yl",
+   "lineDateList": [
+    "12/19"
+   ],
+   "tagList": [],
+   "srcCity": "多地出发",
+   "isRecommend": false,
+   "isTcZy": false
+  },
+  {
+   "id": "9104",
+   "isOptSup": 1,
+   "title": "重庆-丰都-奉节-宜昌 · 5天4晚",
+   "subTitle": "测试副标题9104",
+   "tcPrice": 1500,
+   "days": "5",
+   "nights": "4",
+   "property": "2",
+   "tourType": "0",
+   "srcCityList": [
+    {
+     "name": "上海"
+    }
+   ],
+   "sdate": "20260101",
+   "imgUrl": "https://example.invalid/a.jpg",
+   "favRate": 0,
+   "gdList": [
+    {
+     "date": "20261230"
+    }
+   ],
+   "portCityId": "394",
+   "portCity": "重庆",
+   "isTCSpecialLine": "0",
+   "isChoiceRoom": "0",
+   "isRedPacket": "0",
+   "transport": "重庆-丰都-奉节-宜昌",
+   "isPromotion": "0",
+   "promotionDesc": "",
+   "newLabelList": [],
+   "crsCpId": 777,
+   "crsCpName": "测试游轮公司",
+   "crsSpId": "9003",
+   "crsSpName": "测试星光号",
+   "crsARId": 8,
+   "crsARName": "三峡",
+   "crsUpPtId": "16",
+   "crsUpPtName": "重庆",
+   "crsDownPtId": "17",
+   "crsDownPtName": "宜昌",
+   "crsProTypeId": 22,
+   "crsSmallLogoUrl": "https://example.invalid/l.png",
+   "sourceFrom": 3,
+   "storePriceInside": "0",
+   "storePriceSea": "0",
+   "storePriceBalcony": "1500",
+   "storePriceSuite": "0",
+   "totalScore": "0.0",
+   "roomTypeId": "1",
+   "roomTypeName": "测试房型",
+   "crsSerialId": "SR_test",
+   "maxOrder": "0",
+   "lineDate": "2026-12-30",
+   "lineDateStr": "2026/12/30",
+   "project": "yl",
+   "lineDateList": [
+    "12/30"
+   ],
+   "tagList": [],
+   "srcCity": "多地出发",
+   "isRecommend": false,
+   "isTcZy": false
+  }
+ ],
+ "totalCount": 4,
+ "crsARList": [
+  {
+   "id": "8",
+   "name": "三峡",
+   "count": "4"
+  }
+ ],
+ "cruisesConfig": {
+  "8": [
+   {
+    "crsCpId": 38,
+    "crsCpName": "世纪游轮",
+    "crsSpId": 9001,
+    "crsSpName": "世纪凯歌号",
+    "imgUrl": "//example.invalid/s.png",
+    "sort": 0,
+    "isFeatured": 1,
+    "crsUpPtId": "17,16"
+   },
+   {
+    "crsCpId": 38,
+    "crsCpName": "世纪游轮",
+    "crsSpId": 9004,
+    "crsSpName": "世纪神话号",
+    "imgUrl": "//example.invalid/s.png",
+    "sort": 1,
+    "isFeatured": 0,
+    "crsUpPtId": "17,16"
+   }
+  ]
+ },
+ "recommendData": {},
+ "realCount": 4,
+ "handpick": []
+}

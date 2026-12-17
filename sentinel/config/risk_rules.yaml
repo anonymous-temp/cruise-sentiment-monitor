@@ -1,0 +1,48 @@
+# 风险分级与预警规则 —— 首期测试基线（可在试运行中调整）
+# 设计参照：主流舆情监测系统（如新浪舆情通、清博舆情、识微商情、蚁坊鹰击等）通行做法：
+#  ①敏感词/事件类型触发（重大风险不看数量）②单条传播量阈值（按平台分档）③同类聚集（滑动窗口）④热度增速（同比基线倍数）⑤账号影响力加权
+# 互动量 = 点赞 + 评论 + 转发/分享 + 收藏（平台不提供的项按0计）
+windows: {growth_hours: 24, cluster_days: 7, baseline_days: 7, case_auto_days: 30}
+platform_thresholds:   # 单条负面内容：达到L2/L1的互动量或播放/阅读量
+  xhs:             {name: 小红书, l2_engagement: 1000,  l1_engagement: 10000, l2_comments: 100, l1_comments: 1000}
+  douyin:          {name: 抖音,   l2_engagement: 2000,  l1_engagement: 20000, l2_views: 100000, l1_views: 1000000, l2_comments: 200, l1_comments: 2000}
+  kuaishou:        {name: 快手,   l2_engagement: 2000,  l1_engagement: 20000, l2_views: 100000, l1_views: 1000000}
+  weibo:           {name: 微博,   l2_engagement: 500,   l1_engagement: 5000,  l2_shares: 100, l1_shares: 1000}
+  bilibili:        {name: B站,    l2_engagement: 1000,  l1_engagement: 10000, l2_views: 50000, l1_views: 500000}
+  zhihu:           {name: 知乎,   l2_engagement: 500,   l1_engagement: 5000}
+  wechat_channels: {name: 视频号, l2_engagement: 1000,  l1_engagement: 10000, l2_shares: 200, l1_shares: 2000}
+  wechat_mp:       {name: 微信公众号, l2_views: 10000, l1_views: 100000, l2_engagement: 200, l1_engagement: 2000}
+  mafengwo:        {name: 马蜂窝, l2_views: 10000,   l1_views: 100000, l2_comments: 50, l1_comments: 500}
+  ota:             {name: OTA评价, l2_useful: 10, l1_useful: 100}   # 有用数/点赞
+comment_thresholds: {l2_likes: 200, l1_likes: 2000}   # 评论区单条负面评论
+cluster_rules:        # 同一品牌 + 同一子类 负面在 cluster_days 内条数
+  l2_count: 3
+  l1_count: 10
+  l1_platforms: 3     # 72小时内≥3个平台出现同一事件 → L1
+  l1_platform_hours: 72
+growth_rules:         # 事件当日新增 vs 前7日日均
+  l2_ratio: 3.0
+  l2_min: 5
+  l1_ratio: 10.0
+  l1_min: 20
+influence:            # 账号影响力加权：媒体/官方/大V的负面内容 上调一级（不超过L1）
+  bump_types: [媒体]
+  big_v_followers: 100000     # 平台返回粉丝数时生效；当前数据源未返回粉丝数，以互动量替代
+hard_triggers:        # 不以数量判断：命中即L1（需同时为负面/风险语境且关联本品牌）
+  subtypes: [游轮安全, 食品安全, 群体性投诉]
+  media_exposure_kw: "记者|媒体(?:曝光|报道)|上热搜|电视台|新闻报道"
+  l2_subtypes: [维权曝光, 品牌声誉突发事件, 实际体验与宣传不符, 安全隐患与人身伤害]
+response_sla:         # 建议响应时效（技术方评估）
+  L1: {push: 发现后15分钟内推送企业微信（群@责任人）, track: 每2小时复查传播数据, handle: 2小时内确认责任部门、24小时内给出处置意见}
+  L2: {push: 发现后2小时内推送, track: 每日复查, handle: 1个工作日内分配、3个工作日内反馈}
+  L3: {push: 不单独推送，进入日报/周报汇总, track: 每周汇总, handle: 按常规客服/质检流程}
+delivery:             # 2026-12-15：预警送达。只有送达成功（或未配置机器人时写入 outbox）才算已预警；失败按退避重试，仍失败则升级通知
+  max_attempts: 4
+  backoff_minutes: [0, 10, 30, 120]   # 第n次失败后多久可重试（0=下一次 sync 即重试）
+  escalate_l1_after_minutes: 15       # 一级预警超过15分钟仍未送达 → 升级通道（运维群/备用机器人 + outbox 标记）
+case_reconcile:       # 事件在本期数据中暂时消失时：不自动归档，只标“待核对”；连续缺失期数达到下限时提醒人工确认
+  remind_after_syncs: 3
+collection_frequency_advice: "L1时效依赖采集频率：建议风险关键词每2–4小时采集一次，全量主题每日一次，OTA评价每日一次；当前为每周一次，仅能满足周报，不能满足即时预警。"
+
+# 个案专项盯防（2026-12-14 新增；2026-12-15 起由 sentinel/watch.py 每次 engine run 独立执行，输出命中依据/等级/负责人到 watch_hits，workflow sync 推送新命中；不改变常规分级）
+case_watch: []   # 个案专项盯防（机制保留在 sentinel/watch.py）。2026-12-16 业主说明：不设常规个案盯防，有需要时临时加规则。

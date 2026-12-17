@@ -1,0 +1,60 @@
+{
+ "code": 200,
+ "msg": "success",
+ "data": {
+  "city": {
+   "cityId": 179,
+   "cityName": "宜昌",
+   "provinceId": 17,
+   "parentCityId": 0,
+   "cityOrderId": 1,
+   "isActiveCity": true,
+   "cityEnName": "yichang",
+   "cityPyName": "yichang",
+   "cityAreaCode": "0717",
+   "cityAbbrCode": "YC",
+   "isOverseasCity": false,
+   "isScenery": false,
+   "TuanGouFlag": 1,
+   "cityLevel": 100,
+   "appHotLevel": 1,
+   "gLat": 30.0,
+   "gLng": 111.0,
+   "directURL": "",
+   "standardEnName": null
+  },
+  "cat": [
+   [
+    {
+     "categoryId": 80,
+     "cityId": 179,
+     "categoryName": "生活服务",
+     "categoryURLName": "life",
+     "categoryOrderId": 1,
+     "categoryLevelType": 1,
+     "mainParentCategoryId": 0
+    },
+    {
+     "categoryId": 2000,
+     "cityId": 179,
+     "categoryName": "交通设施",
+     "categoryURLName": "",
+     "categoryOrderId": 2,
+     "categoryLevelType": 2,
+     "mainParentCategoryId": 80
+    },
+    {
+     "categoryId": 809,
+     "cityId": 179,
+     "categoryName": "港口/码头",
+     "categoryURLName": "",
+     "categoryOrderId": 3,
+     "categoryLevelType": 3,
+     "mainParentCategoryId": 2000
+    }
+   ]
+  ],
+  "regionName": "示例片区",
+  "regionId": 1
+ }
+}

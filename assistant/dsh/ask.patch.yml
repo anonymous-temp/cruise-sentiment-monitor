@@ -1,0 +1,5 @@
+# headless 一次性问答（bin/ask.sh）用：新会话默认用助手预设 cruise-analyst（headless 模板本身不声明预设）。
+- id: agent-preset-registry
+  disabled: false
+  config:
+    default: cruise-analyst

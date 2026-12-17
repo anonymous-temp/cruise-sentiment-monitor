@@ -1,0 +1,134 @@
+{
+ "tikhub_hot_trend": {
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000000",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-15 02:00:00",
+  "time_stamp": 1797300000,
+  "time_zone": "America/Los_Angeles",
+  "router": "/api/v1/douyin/index/fetch_multi_keyword_hot_trend",
+  "params": {
+   "keyword_list": "世纪游轮,世纪绿洲,三峡游轮",
+   "app_name": "aweme"
+  },
+  "_fixture_note": "外层字段照 docs.tikhub.io/443673033e0 示例；data 内部结构文档未给出，为编造样例",
+  "data": {
+   "hot_list": [
+    {
+     "keyword": "世纪游轮",
+     "hot_list": [
+      {
+       "datetime": "20261212",
+       "index": "8123"
+      },
+      {
+       "datetime": "20261213",
+       "index": "9001"
+      },
+      {
+       "datetime": "20261214",
+       "index": null
+      }
+     ],
+     "search_hot_list": [
+      {
+       "datetime": "20261212",
+       "index": "312"
+      },
+      {
+       "datetime": "20261213",
+       "index": "0"
+      },
+      {
+       "datetime": "20261214",
+       "index": "355"
+      }
+     ]
+    },
+    {
+     "keyword": "世纪绿洲",
+     "hot_list": [],
+     "search_hot_list": []
+    },
+    {
+     "keyword": "三峡游轮",
+     "hot_list": [
+      {
+       "datetime": "20261212",
+       "index": 50211
+      },
+      {
+       "datetime": "20261213",
+       "index": 50100
+      },
+      {
+       "datetime": "20261214",
+       "index": 49876
+      }
+     ],
+     "search_hot_list": [
+      {
+       "datetime": "20261212",
+       "index": 2210
+      },
+      {
+       "datetime": "20261213",
+       "index": 2311
+      },
+      {
+       "datetime": "20261214",
+       "index": 2290
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "juliang_encrypted": {
+  "_fixture_note": "2026-12-15 实测 trendinsight /api/v2/index/get_valid_date_for_relation 的响应形态（密文为编造）",
+  "data": "dGhpcyBpcyBub3QgcmVhbCBjaXBoZXJ0ZXh0IGJ1dCBoYXMgdGhlIHNhbWUgc2hhcGU=",
+  "msg": "",
+  "status": 0
+ },
+ "juliang_plain": {
+  "_fixture_note": "假设登录后为明文时的形态（未核验），用于解析器测试",
+  "status": 0,
+  "msg": "",
+  "data": {
+   "hot_list": [
+    {
+     "keyword": "世纪游轮",
+     "hot_list": [
+      {
+       "datetime": "20261213",
+       "index": "7000"
+      },
+      {
+       "datetime": "20261214",
+       "index": "7100"
+      }
+     ],
+     "search_hot_list": [
+      {
+       "datetime": "20261213",
+       "index": "300"
+      },
+      {
+       "datetime": "20261214",
+       "index": "301"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "creator_user_info_logged_out": {
+  "extra": {
+   "logid": "x",
+   "now": 1797330810000
+  },
+  "status_code": 8,
+  "status_msg": "用户未登录"
+ }
+}

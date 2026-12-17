@@ -1,0 +1,110 @@
+{
+ "_note": "字段名/层级取自 2026-12-15 飞猪实测响应；所有取值均为合成数据（非真实商品/用户/评价）。 reply/appendRate 实测均为 null，这里的字符串/对象形态是推测，用来覆盖兼容解析。",
+ "success": true,
+ "messageCode": null,
+ "errTrace": null,
+ "totalSize": 0,
+ "moduleSize": 3,
+ "traceId": null,
+ "resultCode": null,
+ "module": {
+  "detailCore": null,
+  "rateList": {
+   "total": 3,
+   "action": null,
+   "eagleEyeId": null,
+   "systemTime": null,
+   "rateTagList": [
+    {
+     "count": 3,
+     "tagId": ":6",
+     "posi": 0,
+     "tagTip": "最新",
+     "weight": 0
+    }
+   ],
+   "rateCellList": [
+    {
+     "userNick": "测***客",
+     "userAvatar": "https://img.example.invalid/avatar.png",
+     "rateContent": "测试评价一：船上服务周到，房间干净。  ",
+     "rateDate": "2026-12-12 20:15:03",
+     "rateId": 1000000000001,
+     "skuInfo": "套餐类型:标准阳台房2人;出发月份:2026-12;出发日期:2026-12-08;出游人群:成人",
+     "reply": "测试回复：感谢您的认可。",
+     "replayId": 2000000000001,
+     "appendRate": {
+      "content": "测试追评：岸上游讲解不错。",
+      "rateDate": "2026-12-14 09:00:00",
+      "picList": []
+     },
+     "picList": []
+    },
+    {
+     "userNick": null,
+     "userAvatar": null,
+     "rateContent": "测试评价二：餐饮一般，早餐品种少。",
+     "rateDate": "2026-12-05 10:01:00",
+     "rateId": 1000000000002,
+     "skuInfo": "套餐类型:行政套房;出发月份:需预约;出发日期:需预约;出游人群:成人",
+     "reply": null,
+     "replayId": null,
+     "appendRate": null,
+     "picList": [
+      "https://img.example.invalid/a.jpg"
+     ]
+    },
+    {
+     "userNick": null,
+     "userAvatar": null,
+     "rateContent": "此用户没有填写评价。",
+     "rateDate": "2026-12-01 08:00:00",
+     "rateId": 1000000000003,
+     "skuInfo": "",
+     "reply": null,
+     "replayId": null,
+     "appendRate": null,
+     "picList": []
+    }
+   ],
+   "defaultRateTagList": [
+    {
+     "count": 0,
+     "tagId": ":0",
+     "posi": null,
+     "tagTip": "全部",
+     "weight": 0
+    },
+    {
+     "count": 0,
+     "tagId": ":4",
+     "posi": null,
+     "tagTip": "追评",
+     "weight": 0
+    },
+    {
+     "count": 0,
+     "tagId": ":5",
+     "posi": null,
+     "tagTip": "有图",
+     "weight": 0
+    }
+   ]
+  },
+  "rateScore": {
+   "commentsNum": null,
+   "totalScore": 4.8,
+   "action": null,
+   "perScore": [
+    {
+     "dimensionName": "旅行交通",
+     "score": 4.7
+    },
+    {
+     "dimensionName": "酒店住宿",
+     "score": 4.9
+    }
+   ]
+  }
+ }
+}

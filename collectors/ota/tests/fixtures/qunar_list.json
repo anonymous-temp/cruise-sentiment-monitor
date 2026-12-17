@@ -1,0 +1,221 @@
+{
+ "ret": true,
+ "data": {
+  "activityDetail": {},
+  "limit": {
+   "routeCount": 3
+  },
+  "list": {
+   "related": [],
+   "numFound": 3,
+   "results": [
+    {
+     "productSource": "tts",
+     "productCommentLabels": null,
+     "extendFunction": "跟团游",
+     "dep": "重庆",
+     "dayHotelNight": "4天3晚",
+     "score": 0.0,
+     "rawSourceUrl": "1000001",
+     "tuanTtsId": "8000000001",
+     "click": 10,
+     "encodeId": "8000000001",
+     "routeSummary": "重庆-丰都-宜昌",
+     "voyageRegion": "长江三峡航线",
+     "priceDesc": "起/人",
+     "firstArrive": "宜昌",
+     "mainSearchMap": {
+      "title": "测试线路 世纪游轮 世纪荣耀/凯歌号 重庆到宜昌4天3晚"
+     },
+     "soldCount15": 1,
+     "b2c": true,
+     "mainSearchCombineCard": [
+      {
+       "totalPrice": 3800,
+       "ttsEnid": "8000000001",
+       "encodeId": "8000000001",
+       "priceDate": "2026-12-20",
+       "price": 3800,
+       "departure": "重庆",
+       "id": "900000001",
+       "jumpInfo": {
+        "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000001"
+       }
+      }
+     ],
+     "subFunction": "邮轮",
+     "twoLeveltype": "邮轮",
+     "ttsRouteAllType": "邮轮",
+     "wrapperScore": 9.5,
+     "wrapperName": "测试旅行社甲",
+     "wrapperStar": 5,
+     "id": "900000001",
+     "title": "测试线路 世纪游轮 世纪荣耀/凯歌号 重庆到宜昌4天3晚",
+     "company": "世纪游轮",
+     "shipName": "世纪系列游轮",
+     "price": 3800,
+     "originalPrice": 4900,
+     "soldCount": 60,
+     "soldCount90": 9,
+     "productScore": "0.0",
+     "supplierId": "3000000001",
+     "recentValidperiodsDate": "2026-12-20",
+     "ttsEnid": "8000000001",
+     "sourceurl": "8000000001",
+     "url": "//dujia.qunar.com/pi/detail_900000001?source=none",
+     "redCommentSummary": {
+      "tag": null
+     },
+     "jumpInfo": {
+      "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000001",
+      "appUrl": "",
+      "mpUrl": "",
+      "parentJumpInfo": null
+     },
+     "ext": {
+      "soldDesc": "9人购买",
+      "productScore": null
+     }
+    },
+    {
+     "productSource": "tts",
+     "productCommentLabels": null,
+     "extendFunction": "跟团游",
+     "dep": "重庆",
+     "dayHotelNight": "4天3晚",
+     "score": 0.0,
+     "rawSourceUrl": "1000001",
+     "tuanTtsId": "8000000002",
+     "click": 10,
+     "encodeId": "8000000002",
+     "routeSummary": "重庆-丰都-宜昌",
+     "voyageRegion": "长江三峡航线",
+     "priceDesc": "起/人",
+     "firstArrive": "宜昌",
+     "mainSearchMap": {
+      "title": "测试线路 黄金游轮 长江奇迹号 重庆到宜昌4天3晚"
+     },
+     "soldCount15": 2,
+     "b2c": true,
+     "mainSearchCombineCard": [
+      {
+       "totalPrice": 4600,
+       "ttsEnid": "8000000002",
+       "encodeId": "8000000002",
+       "priceDate": "2026-12-20",
+       "price": 4600,
+       "departure": "重庆",
+       "id": "900000002",
+       "jumpInfo": {
+        "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000002"
+       }
+      }
+     ],
+     "subFunction": "邮轮",
+     "twoLeveltype": "邮轮",
+     "ttsRouteAllType": "邮轮",
+     "wrapperScore": 9.5,
+     "wrapperName": "测试旅行社乙",
+     "wrapperStar": 5,
+     "id": "900000002",
+     "title": "测试线路 黄金游轮 长江奇迹号 重庆到宜昌4天3晚",
+     "company": "黄金游轮",
+     "shipName": "黄金系列游轮",
+     "price": 4600,
+     "originalPrice": null,
+     "soldCount": 5,
+     "soldCount90": 5,
+     "productScore": "4.7",
+     "supplierId": "3000000001",
+     "recentValidperiodsDate": "2026-12-20",
+     "ttsEnid": "8000000002",
+     "sourceurl": "8000000002",
+     "url": "//dujia.qunar.com/pi/detail_900000002?source=none",
+     "redCommentSummary": {
+      "tag": null
+     },
+     "jumpInfo": {
+      "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000002",
+      "appUrl": "",
+      "mpUrl": "",
+      "parentJumpInfo": null
+     },
+     "ext": {
+      "soldDesc": "5人购买",
+      "productScore": null
+     }
+    },
+    {
+     "productSource": "tts",
+     "productCommentLabels": null,
+     "extendFunction": "跟团游",
+     "dep": "重庆",
+     "dayHotelNight": "4天3晚",
+     "score": 0.0,
+     "rawSourceUrl": "1000001",
+     "tuanTtsId": "8000000003",
+     "click": 10,
+     "encodeId": "8000000003",
+     "routeSummary": "重庆-丰都-宜昌",
+     "voyageRegion": "长江三峡航线",
+     "priceDesc": "起/人",
+     "firstArrive": "宜昌",
+     "mainSearchMap": {
+      "title": "测试线路 重庆市区一日游"
+     },
+     "soldCount15": 3,
+     "b2c": true,
+     "mainSearchCombineCard": [
+      {
+       "totalPrice": 199,
+       "ttsEnid": "8000000003",
+       "encodeId": "8000000003",
+       "priceDate": "2026-12-20",
+       "price": 199,
+       "departure": "重庆",
+       "id": "900000003",
+       "jumpInfo": {
+        "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000003"
+       }
+      }
+     ],
+     "subFunction": "跟团游",
+     "twoLeveltype": "跟团游",
+     "ttsRouteAllType": "跟团游",
+     "wrapperScore": 9.5,
+     "wrapperName": "测试旅行社丙",
+     "wrapperStar": 5,
+     "id": "900000003",
+     "title": "测试线路 重庆市区一日游",
+     "company": "",
+     "shipName": "",
+     "price": 199,
+     "originalPrice": 299,
+     "soldCount": 100,
+     "soldCount90": 20,
+     "productScore": "0.0",
+     "supplierId": "3000000001",
+     "recentValidperiodsDate": "2026-12-20",
+     "ttsEnid": "8000000003",
+     "sourceurl": "8000000003",
+     "url": "//dujia.qunar.com/pi/detail_900000003?source=none",
+     "redCommentSummary": {
+      "tag": null
+     },
+     "jumpInfo": {
+      "touchUrl": "https://touch.dujia.qunar.com/pg/cruise/detail_ticket/index?id=8000000003",
+      "appUrl": "",
+      "mpUrl": "",
+      "parentJumpInfo": null
+     },
+     "ext": {
+      "soldDesc": "20人购买",
+      "productScore": null
+     }
+    }
+   ]
+  }
+ },
+ "qdata": {},
+ "vpas": {}
+}

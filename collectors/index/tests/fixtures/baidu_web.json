@@ -1,0 +1,243 @@
+{
+ "search": {
+  "_fixture_note": "合成样例：结构照 2026-12-15 页面实测/官方文档，数值为编造，仅供离线测试",
+  "status": 0,
+  "logid": 1234567,
+  "message": 0,
+  "data": {
+   "userIndexes": [
+    {
+     "word": [
+      {
+       "name": "世纪游轮",
+       "wordType": 1
+      }
+     ],
+     "type": "day",
+     "all": {
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-14",
+      "data": "q7XLdqq99ddXdqmqX"
+     },
+     "pc": {
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-14",
+      "data": "LqXdLX2ddXdL77"
+     },
+     "wise": {
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-14",
+      "data": "9KLd99LddXdqX99"
+     }
+    }
+   ],
+   "generalRatio": [
+    {
+     "word": [
+      {
+       "name": "世纪游轮",
+       "wordType": 1
+      }
+     ],
+     "all": {
+      "avg": 950,
+      "yoy": 12,
+      "qoq": -3
+     }
+    }
+   ],
+   "uniqid": "3f9a1c0e-search"
+  }
+ },
+ "feed": {
+  "_fixture_note": "合成样例：结构照 2026-12-15 页面实测/官方文档，数值为编造，仅供离线测试",
+  "status": 0,
+  "message": 0,
+  "data": {
+   "index": [
+    {
+     "key": [
+      {
+       "name": "世纪游轮",
+       "wordType": 1
+      }
+     ],
+     "type": "day",
+     "startDate": "2026-12-10",
+     "endDate": "2026-12-14",
+     "data": "27XXXdm9zzXdPq7Lmdd2KXXX",
+     "generalRatio": {
+      "avg": 55251,
+      "yoy": "-",
+      "qoq": 4
+     }
+    }
+   ],
+   "uniqid": "77b2e5d1-feed"
+  }
+ },
+ "ptbk_key": "Xq7Lm2Pz9Kd4Vb8J0123456789,.-+%#",
+ "captured": [
+  {
+   "url": "https://index.baidu.com/api/AddWordApi/checkWordsExists?word=%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE",
+   "status": 200,
+   "json": {
+    "status": 0,
+    "message": 0,
+    "data": {
+     "result": []
+    }
+   }
+  },
+  {
+   "url": "https://index.baidu.com/api/SearchApi/index?area=0&word=%5B%5B%7B%22name%22%3A%22%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE%22%2C%22wordType%22%3A1%7D%5D%5D&days=30",
+   "status": 200,
+   "json": {
+    "_fixture_note": "合成样例：结构照 2026-12-15 页面实测/官方文档，数值为编造，仅供离线测试",
+    "status": 0,
+    "logid": 1234567,
+    "message": 0,
+    "data": {
+     "userIndexes": [
+      {
+       "word": [
+        {
+         "name": "世纪游轮",
+         "wordType": 1
+        }
+       ],
+       "type": "day",
+       "all": {
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-14",
+        "data": "q7XLdqq99ddXdqmqX"
+       },
+       "pc": {
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-14",
+        "data": "LqXdLX2ddXdL77"
+       },
+       "wise": {
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-14",
+        "data": "9KLd99LddXdqX99"
+       }
+      }
+     ],
+     "generalRatio": [
+      {
+       "word": [
+        {
+         "name": "世纪游轮",
+         "wordType": 1
+        }
+       ],
+       "all": {
+        "avg": 950,
+        "yoy": 12,
+        "qoq": -3
+       }
+      }
+     ],
+     "uniqid": "3f9a1c0e-search"
+    }
+   }
+  },
+  {
+   "url": "https://index.baidu.com/Interface/ptbk?uniqid=3f9a1c0e-search",
+   "status": 200,
+   "json": {
+    "status": 0,
+    "data": "Xq7Lm2Pz9Kd4Vb8J0123456789,.-+%#",
+    "message": 0
+   }
+  },
+  {
+   "url": "https://index.baidu.com/api/FeedSearchApi/getFeedIndex?area=0&word=%5B%5B%7B%22name%22%3A%22%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE%22%2C%22wordType%22%3A1%7D%5D%5D&days=30",
+   "status": 200,
+   "json": {
+    "_fixture_note": "合成样例：结构照 2026-12-15 页面实测/官方文档，数值为编造，仅供离线测试",
+    "status": 0,
+    "message": 0,
+    "data": {
+     "index": [
+      {
+       "key": [
+        {
+         "name": "世纪游轮",
+         "wordType": 1
+        }
+       ],
+       "type": "day",
+       "startDate": "2026-12-10",
+       "endDate": "2026-12-14",
+       "data": "27XXXdm9zzXdPq7Lmdd2KXXX",
+       "generalRatio": {
+        "avg": 55251,
+        "yoy": "-",
+        "qoq": 4
+       }
+      }
+     ],
+     "uniqid": "77b2e5d1-feed"
+    }
+   }
+  },
+  {
+   "url": "https://index.baidu.com/Interface/ptbk?uniqid=77b2e5d1-feed",
+   "status": 200,
+   "json": {
+    "status": 0,
+    "data": "Xq7Lm2Pz9Kd4Vb8J0123456789,.-+%#",
+    "message": 0
+   }
+  }
+ ],
+ "check_words_not_exist": {
+  "_fixture_note": "合成样例：结构照 2026-12-15 页面实测/官方文档，数值为编造，仅供离线测试",
+  "status": 0,
+  "message": 0,
+  "data": {
+   "result": [
+    {
+     "name": "世纪绿洲"
+    }
+   ]
+  }
+ },
+ "live_logged_out": {
+  "_fixture_note": "2026-12-15 未登录实测的真实响应（logid 已改写）",
+  "pcPass_logged_out": {
+   "status": 0,
+   "data": {
+    "result": {
+     "isLogin": 0,
+     "userName": "",
+     "accountType": null
+    }
+   }
+  },
+  "ptbk_logged_out": {
+   "status": 10000,
+   "message": "no login"
+  },
+  "checkWordsExists_logged_out": {
+   "status": 10000,
+   "data": "",
+   "logid": 1,
+   "message": "not login"
+  },
+  "searchapi_without_page_cipher": {
+   "status": 10018,
+   "data": "",
+   "logid": 1,
+   "message": "您好，百度指数监测到您疑似存在异常访问行为，如您未有类似行为，可能是由于您使用公共网络或访问频次过高，"
+  }
+ },
+ "plain": {
+  "all": "1203,1188,,0,1410",
+  "pc": "310,305,,0,322",
+  "wise": "893,883,,0,1088",
+  "feed": "52000,48770,61234,,59000"
+ }
+}

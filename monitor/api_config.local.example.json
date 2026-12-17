@@ -1,0 +1,41 @@
+{
+ "_note": "复制为 api_config.local.json 并填入真实值；该文件不进入任何报告输出（chmod 600）。字段名请按两份接口文档/Swagger 核对。",
+ "social": {
+  "base_url": "https://SOCIAL_HOST",
+  "token": "SOCIAL_BEARER_TOKEN",
+  "health_path": "/health",
+  "jobs_path": "/api/jobs",
+  "job_path": "/api/jobs/{id}",
+  "job_payload": {
+   "platform": "{platform}",
+   "keyword": "{query}",
+   "sort": "{sort}",
+   "page": "{page}",
+   "minimum_detail_posts": "{minimum_detail_posts}",
+   "collect_comments": "{collect_comments}"
+  },
+  "poll_seconds": 15,
+  "max_wait_seconds": 900
+ },
+ "llm": {
+  "base_url": "https://LLM_HOST",
+  "token": "LLM_BEARER_TOKEN",
+  "health_path": "/health",
+  "ask_path": "/ask",
+  "run_path": "/runs/{id}",
+  "ask_payload": {
+   "provider": "{provider}",
+   "question": "{question}",
+   "new_chat": 1,
+   "deep": "{deep}"
+  },
+  "poll_seconds": 15,
+  "max_wait_seconds": 600,
+  "retry_429_seconds": 60
+ },
+ "tikhub": {
+  "token": "<在 user.tikhub.io 后台生成的 API Token>",
+  "base_url": "https://api.tikhub.io",
+  "note": "按次计费；周采默认预算 2 美元/次，见 collectors/ext/tikhub_collect.py --budget-usd"
+ }
+}

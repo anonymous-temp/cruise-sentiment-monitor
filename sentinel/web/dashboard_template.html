@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世纪游轮舆情监控看板（内部资料）</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1b365d;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header h1{font-size:18px;margin:0}header .tag{background:#a67c2a;padding:2px 8px;border-radius:4px;font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px;background:#fff;border-bottom:1px solid #ddd}
+nav button{border:0;background:#eef1f5;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:14px}nav button.on{background:#1b365d;color:#fff}
+main{padding:16px 20px}section{display:none}section.on{display:block}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.card{background:#fff;border-radius:8px;padding:12px 16px;min-width:150px;box-shadow:0 1px 2px #0001}
+.card b{display:block;font-size:24px;margin-top:4px}.red{color:#b3261e}.amber{color:#a15c00}.muted{color:#667;font-size:12px}
+.box{background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:14px;box-shadow:0 1px 2px #0001;overflow-x:auto}
+h3{margin:4px 0 10px;font-size:15px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e6e8eb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f0f2f5;position:sticky;top:0}td.n{text-align:right}.lv1{background:#fde7e7}.lv2{background:#fff3df}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.filters select,.filters input{padding:5px;border:1px solid #ccd;border-radius:5px;font-size:13px}
+.btn{background:#1b365d;color:#fff;border:0;padding:6px 12px;border-radius:5px;cursor:pointer}a{color:#1b5fa8}
+.bar{height:12px;background:#4a78b5;display:inline-block;vertical-align:middle;border-radius:2px}.small{font-size:12px}
+</style></head><body>
+<header><h1>世纪游轮品牌舆情及竞品监控看板</h1><span class="tag">内部资料</span><span id="asof" class="small"></span></header>
+<nav id="nav"></nav><main>
+<section id="s0"><div id="gapbar"></div><div class="cards" id="kpi"></div>
+ <div class="box"><h3>数据完整性（本期各渠道是否采到；未采到≠无新增）</h3><div id="coll"></div></div>
+ <div class="box"><h3>待人工复核的风险陈述（评分不低或语气中性，但写到受伤、食品安全、群体投诉、维权）</h3><div id="rq"></div></div>
+ <div class="box"><h3>专项盯防命中</h3><div id="wh"></div></div>
+ <div class="box"><h3>需要业务部门介入的事项（未归档工单，按风险排序）</h3><div id="todo"></div></div>
+ <div class="box"><h3>重点舆情传播变化及处理状态（二级及以上事件）</h3><div id="hiev"></div></div>
+ <div class="box"><h3>本期新增负面评价（近7天）</h3><div id="recent"></div></div>
+ <div class="box"><h3>重要竞品动态（近30天营销/新品/活动，按互动排序）</h3><div id="comp"></div></div></section>
+<section id="s1"><div class="box"><div class="filters" id="flt"></div><div class="muted" id="cnt"></div><div id="qres"></div></div></section>
+<section id="s2"><div class="box"><div class="filters" id="cflt"></div><div id="cases"></div></div><div class="box"><h3>处理记录</h3><div id="logs"></div></div></section>
+<section id="s3"><div class="box"><h3>品牌声量对比（近90天公开内容；AI提及率/首推率来自主流AI助手问答）</h3><div id="vol"></div></div>
+ <div class="box"><h3>相同体验维度口碑对比（评价+评论，好评率%=正面÷(正面+负面)）</h3><div id="rep"></div></div>
+ <div class="box"><h3>竞品热门内容（近30天）</h3><div id="hot"></div></div>
+ <div class="box"><h3>OTA 经营快照（最近一天；销量为平台滚动值，只比较快照、不逐日累加；同一商品会在多个出发地出现，勿跨出发地相加）</h3><div id="biz"></div></div></section>
+<section id="s4"><div class="box"><h3>周趋势（世纪，近26周）</h3><div id="wk"></div></div><div class="box"><h3>月度趋势</h3><div id="mo"></div></div>
+ <div class="box"><h3>主要负面问题与改进建议</h3><div id="imp"></div></div><div class="box"><h3>GEO / 内容选题建议</h3><div id="geo"></div></div>
+ <div class="box"><h3>需核查信息（不实/易误解）</h3><div id="fc"></div></div></section>
+<section id="s5"><div class="box"><h3>品牌力月度指标（世纪与主要竞品）</h3><div id="bp"></div></div><div class="box"><h3>传播节点前后对比（日均口径，基线=宣发前28天）</h3><div id="camp"></div></div>
+ <div class="box small">搜索指数、品牌知名度（提示前/提示后）、首选品牌比例需接入搜索指数帐号或问卷/第三方调研数据后填充；当前以AI助手提及率、首推率与用户推荐倾向作为替代观察指标。</div></section>
+</main>
+<script>
+const P=/*__DATA__*/null;const D=P.D;const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LV={1:'一级',2:'二级',3:'三级',0:''};
+function table(rows,cols,opt={}){if(!rows.length)return '<div class="muted">本期无</div>';let h='<table><tr>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>';
+ for(const r of rows){h+=`<tr class="${opt.lv?('lv'+r[opt.lv]):''}">`+cols.map(c=>{let v=r[c[0]];if(c[2]=='url')return `<td><a href="${esc(v)}" target="_blank">原文</a></td>`;if(c[2]=='lv')return `<td>${LV[v]||''}</td>`;if(typeof v=='number')return `<td class="n">${Math.round(v*10)/10}</td>`;return `<td>${esc(v).slice(0,c[3]||400)}</td>`}).join('')+'</tr>'}return h+'</table>'}
+const tabs=['日常监控','历史查询','工单闭环','竞品对比','周报指标','品牌力'];$('nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}" class="${i?'':'on'}">${t}</button>`).join('');
+$('nav').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j==i));document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j==i))};
+$('s0').classList.add('on');$('asof').textContent=`数据截至 ${D.asof}｜本期 ${D.week[0]} 至 ${D.week[1]}｜生成 ${D.generated_at}`;
+const ws=D.week_senti,ps=D.prev_senti;const d=(a,b)=>b?((a-b)/b*100).toFixed(0)+'%':'—';
+$('kpi').innerHTML=[['近24小时新增负面',D.today_neg,'red'],['本期负面',ws['负面'],'red',`环比 ${d(ws['负面'],ps['负面'])}`],['本期正面占比',ws['正面占比']+'%','',`上期 ${ps['正面占比']}%`],['本期提及总量',ws['合计'],'',`环比 ${d(ws['合计'],ps['合计'])}`],['一级事件(累计/本期)',`${D.n_hi.L1}/${D.n_hi.L1_week}`,'red'],['二级事件(累计/本期)',`${D.n_hi.L2}/${D.n_hi.L2_week}`,'amber'],['待处理工单',(D.case_stat['待分配']||0)+(D.case_stat['处理中']||0)+(D.case_stat['跟踪中']||0),'amber',Object.entries(D.case_stat).map(([k,v])=>k+v).join(' ')]].map(x=>`<div class="card"><span class="muted">${x[0]}</span><b class="${x[2]}">${x[1]}</b><span class="muted">${x[3]||''}</span></div>`).join('');
+$('gapbar').innerHTML=(D.data_gaps||[]).length?`<div class="box" style="border-left:4px solid #b45309"><b>本期有渠道未采到：</b>${D.data_gaps.map(g=>esc(g['渠道'])+'（'+esc(g['原因'])+'）').join('；')}。这些渠道的“负面0条/无新增”不能当作确无问题。</div>`:'';
+$('coll').innerHTML=table(D.collection||[],[['渠道','渠道'],['最近状态','最近状态'],['最近运行','最近运行'],['最近成功','最近成功'],['本期已采','本期已采'],['覆盖对象','覆盖对象'],['未覆盖对象数','未覆盖'],['说明','说明','',60]]);
+$('rq').innerHTML=table(D.review_queue||[],[['date','日期'],['platform','平台'],['ships','船舶'],['risk_signal','风险信号'],['risk_level','等级','lv'],['text','内容','',90],['url','链接','url']],{lv:'risk_level'});
+$('wh').innerHTML=table(D.watch_hits||[],[['watch_id','专项'],['date','日期'],['platform','平台'],['level','等级','lv'],['basis','命中依据','',60],['owner','负责人'],['url','链接','url']],{lv:'level'});
+$('biz').innerHTML=table(D.ota_business||[],[['平台','平台'],['快照日','快照日'],['出发地','出发地'],['品牌','品牌'],['商品数','商品数'],['最低价','最低价'],['价格中位数','价格中位数'],['近15天销量合计','近15天销量'],['近90天销量合计','近90天销量'],['平均评分','平均评分'],['点评量合计','点评量']]);
+$('todo').innerHTML=table(D.todo,[['case_id','工单'],['risk_level','等级','lv'],['progress','进度'],['dept','建议部门'],['category','大类'],['subtype','问题'],['ship','船舶'],['platforms','平台'],['rep_date','发布'],['rep_text','摘要','',70],['rep_url','链接','url']],{lv:'risk_level'});
+$('hiev').innerHTML=table(D.hi_events.slice(0,25),[['risk_level','等级','lv'],['category','大类'],['subtype','问题'],['ship','船舶'],['platforms','平台'],['n_items','条数'],['total_engagement','互动'],['first_date','首发'],['last_date','最近'],['risk_reasons','判定依据','',60],['rep_url','链接','url']],{lv:'risk_level'});
+$('recent').innerHTML=table(D.recent_neg,[['date','日期'],['platform','平台'],['source_type','类型'],['ships','船舶'],['category','大类'],['subtype','问题'],['dept','部门'],['risk_level','等级','lv'],['info_status','状态'],['text','内容','',90],['url','链接','url']],{lv:'risk_level'});
+$('comp').innerHTML=table(D.comp_moves,[['primary_brand','品牌'],['platform','平台'],['date','日期'],['account_type','帐号类型'],['engagement','互动'],['title','标题','',40],['text','内容','',70],['url','链接','url']]);
+// 历史查询
+const C=P.cols,R=P.rows,ix=Object.fromEntries(C.map((c,i)=>[c,i]));const uniq=k=>[...new Set(R.flatMap(r=>String(r[ix[k]]).split('|')).filter(Boolean))].sort();
+const F=[['date0','起始日期','date'],['date1','结束日期','date'],['platform','平台'],['brands','品牌'],['ships','船舶'],['route','航线'],['problem_type','问题类型'],['category','负面大类'],['subtype','问题子类'],['sentiment','情感'],['risk_level','风险等级'],['info_status','信息状态'],['source_type','内容类型'],['kw','关键词','text']];
+$('flt').innerHTML=F.map(f=>f[2]?`<label class="small">${f[1]} <input id="f_${f[0]}" type="${f[2]}"></label>`:`<select id="f_${f[0]}"><option value="">${f[1]}（全部）</option>${uniq(f[0]).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`).join('')+'<button class="btn" id="go">查询</button><button class="btn" id="exp">下载CSV</button>';
+let cur=[];function q(){const v=Object.fromEntries(F.map(f=>[f[0],$('f_'+f[0]).value]));cur=R.filter(r=>{if(v.date0&&r[ix.date]<v.date0)return false;if(v.date1&&r[ix.date]>v.date1)return false;
+ for(const f of F){if(f[2])continue;const x=v[f[0]];if(x&&!String(r[ix[f[0]]]).split('|').includes(x))return false}if(v.kw&&!String(r[ix.text]).includes(v.kw))return false;return true}).sort((a,b)=>String(b[ix.date]).localeCompare(String(a[ix.date])));
+ $('cnt').textContent=`命中 ${cur.length} 条（显示前300条，下载为全部）；负面 ${cur.filter(r=>r[ix.sentiment]=='负面').length} 条`;
+ $('qres').innerHTML=table(cur.slice(0,300).map(r=>Object.fromEntries(C.map((c,i)=>[c,r[i]]))),[['date','日期'],['platform','平台'],['source_type','类型'],['brands','品牌'],['match_type','关联方式'],['ships','船舶'],['route','航线'],['sentiment','情感'],['category','大类'],['subtype','问题'],['problem_type','问题类型'],['dept','部门'],['risk_level','等级','lv'],['info_status','状态'],['engagement','互动'],['text','内容','',120],['url','链接','url']],{lv:'risk_level'})}
+$('go').onclick=q;$('exp').onclick=()=>{const csv='\ufeff'+[C.join(',')].concat(cur.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='舆情监控明细.csv';a.click()};q();
+// 工单
+const CF=[['progress','进度'],['dept','责任部门'],['problem_type','问题类型'],['ship','船舶'],['verification','核实结果']];
+$('cflt').innerHTML=CF.map(f=>`<select id="c_${f[0]}"><option value="">${f[1]}（全部）</option>${[...new Set(P.cases.map(r=>r[f[0]]).filter(Boolean))].map(v=>`<option>${esc(v)}</option>`).join('')}</select>`).join('')+'<input id="c_voy" placeholder="航次日期"><button class="btn" id="cgo">查询</button>';
+function cq(){const rs=P.cases.filter(r=>CF.every(f=>!$('c_'+f[0]).value||r[f[0]]==$('c_'+f[0]).value)&&(!$('c_voy').value||String(r.voyage).includes($('c_voy').value)));
+ $('cases').innerHTML=table(rs,[['case_id','工单'],['risk_level','等级','lv'],['progress','进度'],['dept','部门'],['owner','负责人'],['verification','核实'],['ai_verification','AI初判'],['category','大类'],['subtype','问题'],['problem_type','类型'],['ship','船舶'],['voyage','航次'],['platforms','平台'],['rep_date','发布'],['measures','处理措施'],['follow_up','跟踪'],['result','结果'],['rep_text','摘要','',60],['rep_url','链接','url']],{lv:'risk_level'})}
+$('cgo').onclick=cq;cq();$('logs').innerHTML=table(P.logs.slice(-200).reverse(),[['ts','时间'],['case_id','工单'],['actor','操作人'],['action','动作'],['note','说明','',120]]);
+// 竞品
+const mx=Math.max(...D.volume.map(r=>r['内容量']));$('vol').innerHTML=table(D.volume.map(r=>({...r,名单:r['名单内']?'':'名单外',bar:`<span class="bar" style="width:${r['内容量']/mx*160}px"></span>`})),[['品牌','品牌'],['名单','备注'],['内容量','内容量'],['内容占比%','内容占比%'],['互动量','互动量'],['互动占比%','互动占比%'],['官方','官方'],['达人','达人'],['媒体','媒体'],['普通用户','普通用户'],['AI提及率','AI提及率%'],['AI首推率','AI首推率%']]);
+const dims=[...new Set(D.reputation.map(r=>r['维度']))],bs=[...new Set(D.reputation.map(r=>r['品牌']))];
+$('rep').innerHTML='<table><tr><th>品牌</th>'+dims.map(x=>`<th>${x}</th>`).join('')+'</tr>'+bs.map(b=>'<tr><td>'+b+'</td>'+dims.map(x=>{const r=D.reputation.find(y=>y['品牌']==b&&y['维度']==x);return `<td class="n">${r?r['正面占比']+'<span class="muted"> /'+r['样本']+'</span>':'—'}</td>`}).join('')+'</tr>').join('')+'</table>';
+$('hot').innerHTML=table(D.comp_hot,[['primary_brand','品牌'],['platform','平台'],['date','日期'],['engagement','互动'],['title','标题','',40],['text','内容','',80],['url','链接','url']]);
+// 周报
+const wm=Math.max(1,...D.weeks.map(w=>w['正面']+w['中性']+w['负面']));$('wk').innerHTML=table(D.weeks.map(w=>({...w,图:`<span class="bar" style="width:${w['正面']/wm*200}px;background:#4a78b5"></span><span class="bar" style="width:${w['中性']/wm*200}px;background:#bbb"></span><span class="bar" style="width:${w['负面']/wm*200}px;background:#c0392b"></span>`})),[['周','周止'],['正面','正面'],['中性','中性'],['负面','负面'],['问题条目','问题条目'],['图','分布','',2000]]).replace(/&lt;span/g,'<span').replace(/&lt;\/span&gt;/g,'</span>').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
+$('mo').innerHTML=table(D.months,[['月','月份'],['提及','提及量'],['负面','负面'],['正面占比','正面占比%']]);
+$('imp').innerHTML=table(D.improve,[['问题','问题'],['条数','累计条数'],['建议','改进建议']]);$('geo').innerHTML=table(D.geo,[['选题方向','选题方向'],['依据','依据']]);
+$('fc').innerHTML=table(D.factcheck,[['date','日期'],['platform','平台'],['verification_note','核查点'],['ai_verification','AI初判'],['text','内容','',100],['url','链接','url']]);
+$('bp').innerHTML=table(D.brandpower_month,[['周期','月份'],['品牌','品牌'],['提及量','提及量'],['声量占比%','声量占比%'],['内容发布量','内容量'],['互动量','互动量'],['用户自发量','用户自发'],['正面占比','正面%'],['负面占比','负面%'],['推荐倾向','推荐倾向']]);
+$('camp').innerHTML=table(D.campaigns.filter(r=>r['品牌']=='世纪'||r['窗口']!='基线(前28天)'),[['节点','节点'],['品牌','品牌'],['窗口','窗口'],['起','起'],['止','止'],['有效天数','天数'],['日均提及','日均提及'],['日均提及变化率%','变化率%'],['日均互动','日均互动'],['日均互动变化率%','互动变化率%'],['正面占比','正面%'],['正面占比变化pp','正面变化pp'],['负面占比变化pp','负面变化pp']]);
+document.querySelectorAll('#vol td').forEach(td=>{if(td.textContent.startsWith('<span'))td.innerHTML=td.textContent});
+</script></body></html>

@@ -1,0 +1,80 @@
+# 采集对象与品牌映射。
+# discover：自动发现对象的检索条件（各平台模块读取）。
+# mapping：人工核验过的“对象ID → 品牌/船”映射；命中时 mapping_status=已核验，优先于标题推断。
+#          valid_from/valid_to = 该对象归属这个品牌的时期（按评价发布日期匹配，适用于更名/转手的船、换店的商品）；
+#          只写 verified_on（核验日期）不写有效期 = 长期有效。
+#          未在 mapping 中的对象按标题/船名推断（mapping_status=自动识别，报告中按“待核验”展示）；推断不出品牌的对象不采评价。
+# include_brands：只采这些品牌的对象（默认：实体库全部监测品牌）。
+# self_operated：是否我方自营店铺（代销店铺的点评只统计到品牌/店铺层，不当作船的事实）。
+common_brands: &brands [世纪, 长江探索, 长江行, 长航, 重轮, 美维, 黄金, 华夏, 楚天, 星际, 总统]
+
+tongcheng:
+  include_brands: *brands
+  # 同程点评按船聚合（对象 = 船，object_id = crsSpId）。areas：邮轮航线区域 crsARId，三峡 = 8。
+  # 欧洲河轮（世纪之星）可加 508（多瑙河/莱茵河），未实测。
+  discover:
+    areas: [8]
+    list_page_size: 60
+    list_max_pages: 4
+    comment_page_size: 10       # 点评页自身用 10；“最新”排序 orderType=3
+  # 2026-12-15 实测：m.ly.com getList/cruisesConfig 中 crsCpName=世纪游轮 的船ID（cruiseInfo?cruiseId=633 亦返回 世纪凯歌号/世纪游轮）
+  mapping:
+    - {object_id: '633', brand: 世纪, ship: 世纪凯歌号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList+cruiseInfo 实测}
+    - {object_id: '606', brand: 世纪, ship: 世纪荣耀号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList 实测}
+    - {object_id: '190', brand: 世纪, ship: 世纪传奇号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList 实测}
+    - {object_id: '878', brand: 世纪, ship: 世纪梦想号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList 实测}
+    - {object_id: '695', brand: 世纪, ship: 世纪远航号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList 实测}
+    - {object_id: '639', brand: 世纪, ship: 世纪绿洲号, verified_on: '2026-12-15', note: 同程船ID crsSpId，getList+cruisesConfig 实测}
+  # 注意船ID 182：cruisesConfig 快捷筛选仍写“世纪游轮/世纪神话号”，但 getList 在售商品写“楚天轮船/长江神话号”（2026-12-15 实测），
+  # 同一点评池（316 条）可能含更名/转手前的世纪神话号点评。未确认转手日期，故不做人工映射（按标题自动识别为 楚天/长江神话）；
+  # 公共层已支持按点评发布日期套用映射：业务确认转手日期后，可加两条（示例，日期待业务确认，确认前不要启用）：
+  #   - {object_id: '182', brand: 世纪, ship: 世纪神话号, valid_to: 'YYYY-MM-DD'}
+  #   - {object_id: '182', brand: 楚天, ship: 长江神话, valid_from: 'YYYY-MM-DD'}
+qunar:
+  include_brands: *brands
+  # 去哪儿只采经营快照（H5 邮轮商品无点评）。每个 出发城市 × 关键词 翻页取列表；同一商品同日同出发城市只存一份。
+  # dep_cities：上海为长期基线（放第一位，预算不足时优先保证），另采 重庆/宜昌/武汉。每次约 1 + 城市数×(max_pages+1) 次动作。
+  discover:
+    dep_cities: [上海, 重庆, 宜昌, 武汉]
+    queries: [三峡游轮, 世纪游轮]
+    category: 邮轮              # 列表“全部分类”里的 邮轮；留空则不过滤
+    page_size: 60
+    max_pages: 4                # 三峡游轮 上海出发 numFound≈212（2026-12-15）
+  mapping: []
+fliggy:
+  include_brands: *brands
+  # 搜索需登录：PC travelsearch 匿名即 tmd 跳登录；H5 搜索匿名首搜可见、第二次跳 login.m.taobao.com（2026-12-15 实测）。
+  # search_urls 依次尝试，某个模板解析出商品即不再试下一个。H5 结果在 SSR window.__INITIAL_DATA__（已实测结构）；
+  # PC 结果页结构未能实测，按接口 JSON 通用解析 + 页面 item.htm?id= 链接兜底。
+  discover:
+    keywords: [世纪游轮, 长江三峡游轮, 世纪梦想号, 世纪荣耀号, 美维游轮, 长江黄金游轮, 长江行游轮, 总统游轮, 长江叁号游轮]
+    search_urls:
+      - https://outfliggys.m.taobao.com/app/trip/rx-search-all/pages/list?titleBarHidden=1&disableNav=YES&nav=AUCTION&keyword={kw}
+      - https://travelsearch.fliggy.com/index.htm?searchType=product&keyword={kw}
+    scrolls: 1                  # 每个搜索词额外下拉次数（H5 首屏 SSR 约 6 个商品，下拉加载更多）
+  # 固定采集的商品ID（不依赖搜索，例如自营店核心商品）：['560291546051', …]；mapping 中的 object_id 也会自动加入
+  items: []
+  # mapping 示例：{object_id: '560291546051', brand: 世纪, ship: '', self_operated: true, valid_from: '2026-01-01', note: 重庆新世纪游轮旗舰店}
+  mapping: []
+meituan:
+  include_brands: *brands
+  # 搜索与评价页 URL 模板未能实测（i.meituan.com 匿名即 spiderindefence 验证页）；登录后若路径不同，只改这里。
+  discover:
+    search_url: https://i.meituan.com/s/{kw}
+    review_urls: {poi: 'https://i.meituan.com/poi/{id}/feedbacks', deal: 'https://i.meituan.com/deal/{id}/feedbacks'}
+    keywords: [世纪游轮, 三峡游轮 重庆, 三峡游轮 宜昌, 长江游轮]
+    scrolls: 1
+  # 人工核验过的对象（不依赖搜索）：{object_type: poi|deal, object_id: '…', title: '…', poi_id: '…', poi_category: '港口/码头'}
+  seeds: []
+  mapping: []
+dianping:
+  include_brands: *brands
+  # 城市ID：重庆 9、宜昌 179（门店品类接口实测）。搜索需登录。
+  discover:
+    cities: {重庆: 9, 宜昌: 179}
+    keywords: [世纪游轮, 三峡游轮, 长江游轮]
+    scrolls: 1
+  # 人工核验过的门店（m.dianping.com/shop/<ID>）：{shop_id: '…', title: '…', poi_category: '交通设施>港口/码头'}
+  # 码头/停车场类门店建议在 mapping 里标注 brand（若为某品牌专用码头）并保留 poi_category，分析时与船上服务分开。
+  seeds: []
+  mapping: []

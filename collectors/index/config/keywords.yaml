@@ -1,0 +1,23 @@
+# 搜索指数关键词 → 监测品牌（品牌键与 sentinel/config/entities.yaml 一致；行业词记“行业”）。
+# 禁止使用裸词“世纪/梦想/荣耀”等（指数里主要是别的含义）；单词不超过 20 字（百度指数 API 限制）。
+# providers 缺省为 [baidu, douyin]；某词只想在一个平台采时写 providers: [baidu]。
+keywords:
+  - {keyword: 世纪游轮,     brand: 世纪, primary: true}   # primary：品牌力表“搜索指数”列用的代表词（每品牌一个）
+  - {keyword: 世纪邮轮,     brand: 世纪}
+  - {keyword: 冠达世纪,     brand: 世纪}
+  - {keyword: 世纪绿洲,     brand: 世纪}
+  - {keyword: 世纪梦想号,   brand: 世纪}
+  - {keyword: 三峡游轮,     brand: 行业, primary: true}
+  - {keyword: 长江三峡游轮, brand: 行业}
+  - {keyword: 长江探索,     brand: 长江探索}
+  - {keyword: 美维游轮,     brand: 美维}
+  - {keyword: 长江黄金游轮, brand: 黄金}
+
+region: 全国            # 目前只采全国；分省需另配（百度 API 每多一个地域多一份配额）
+
+baidu:
+  api_datasources: [search]      # search=搜索指数；加 feed（资讯指数）会额外消耗配额
+  api_devices: [all]             # [all]=PC+移动聚合（最省配额）；分端改 [pc, mobile]（配额 ×2）。网页方式自动取 all/pc/wise 三条
+douyin:
+  tikhub_batch: 5                # 每次调用几个词
+  tikhub_budget_usd: 0.05        # 单次运行费用上限（0.003 美元/次，10 个词 = 2 次 ≈ 0.006 美元/天）

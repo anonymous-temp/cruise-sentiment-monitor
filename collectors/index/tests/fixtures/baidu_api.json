@@ -1,0 +1,149 @@
+{
+ "_fixture_note": "结构照 dev2.baidu.com 文档 pageId 100142/103374/103375/103377/103849 的返回示例，数值为编造",
+ "checkKeywords": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "match": [
+      [
+       {
+        "keyword": "世纪游轮",
+        "status": 1
+       },
+       {
+        "keyword": "三峡游轮",
+        "status": 1
+       },
+       {
+        "keyword": "世纪绿洲",
+        "status": 0
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "createTask": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "taskId": "14293",
+     "quotaAvailable": 5000,
+     "quotaFreeze": 30
+    }
+   ]
+  }
+ },
+ "getResult_running": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "status": "running"
+    }
+   ]
+  }
+ },
+ "getResult_finished": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "status": "finished",
+     "quotaCost": 28,
+     "quotaReturn": 2,
+     "quotaAvailable": 4972,
+     "quotaFreeze": 0,
+     "resultUrl": "http://example.invalid/index_result_14293.zip?param=foo"
+    }
+   ]
+  }
+ },
+ "getResult_expired": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "status": "expired"
+    }
+   ]
+  }
+ },
+ "refreshAccessToken": {
+  "header": {
+   "status": 0,
+   "desc": "success",
+   "quota": 2,
+   "rquota": 0,
+   "failures": [],
+   "oprs": 1,
+   "oprtime": 0
+  },
+  "body": {
+   "data": [
+    {
+     "accessToken": "eyJhbGciOiJIUzM4NCJ9.NEW.TOKEN",
+     "accessTokenExpireTime": "2026-12-16"
+    }
+   ]
+  }
+ },
+ "error_no_permission": {
+  "header": {
+   "status": 2,
+   "desc": "failure",
+   "failures": [
+    {
+     "code": 9016002,
+     "message": "无权限",
+     "position": "_sys"
+    }
+   ],
+   "oprs": 0
+  },
+  "body": {}
+ }
+}

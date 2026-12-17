@@ -1,0 +1,84 @@
+{
+ "_note": "字段名/层级取自 2026-12-15 飞猪实测响应；所有取值均为合成数据（非真实商品/用户/评价）。",
+ "_asyncshop_params": "pageId=&userId=1000001&shopId=2000001",
+ "__INITIAL_STATE__": {
+  "data": {
+   "itemTitle": {
+    "data": {
+     "title": "测试商品 长江三峡游轮 重庆-宜昌4天3晚",
+     "tagList": [
+      {
+       "text": "跟团游",
+       "color": "#FFC900",
+       "icon": null
+      }
+     ]
+    },
+    "type": "itemTitle"
+   },
+   "shopInfo": {
+    "data": {
+     "shopTitle": "测试世纪游轮旗舰店",
+     "shopUrl": "//shop2000001.taobao.com",
+     "shopDomain": "testshop",
+     "location": null,
+     "userNick": "测试世纪游轮旗舰店",
+     "companyName": "重庆测试世纪游轮有限公司",
+     "id": 2000001,
+     "shopType": 3,
+     "siteId": 2,
+     "dsrInfo": {
+      "merchandisAvgScoreOf6Month": "4.8",
+      "serviceAvgScoreOf6Month": "4.9"
+     },
+     "cSeller": false
+    },
+    "type": "shopInfo"
+   },
+   "itemBasic": {
+    "data": {
+     "itemId": "900000000004",
+     "pageId": null,
+     "categoryId": 124720017,
+     "shopId": 2000001,
+     "categoryType": 6
+    },
+    "type": "itemBasic"
+   },
+   "itemComments": {
+    "data": {
+     "id": "J_Comments",
+     "title": "累计评价",
+     "categoryType": 6,
+     "itemId": "900000000004"
+    },
+    "type": "itemComments"
+   },
+   "itemPrice": {
+    "data": {
+     "finalPrice": {
+      "name": "价格",
+      "min": 299900,
+      "max": 459900
+     },
+     "itemInfo": {
+      "sold": "-",
+      "rateLevel": "-",
+      "rate": "-"
+     }
+    },
+    "type": "itemPrice"
+   }
+  },
+  "root": "pageCoreData",
+  "structer": {
+   "pageCoreData": {
+    "children": [
+     "top",
+     "property",
+     "description"
+    ]
+   }
+  }
+ }
+}

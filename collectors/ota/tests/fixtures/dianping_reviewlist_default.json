@@ -1,0 +1,54 @@
+{
+ "list": [
+  {
+   "mainId": 9001,
+   "feedType": 1,
+   "reviewType": 1,
+   "bussId": 9001,
+   "star": 50,
+   "time": "2026-06-01",
+   "feedUser": {
+    "userId": "u9001",
+    "userIdentifier": "uid9001",
+    "source": "",
+    "followStatus": 0,
+    "honorUrl": ""
+   },
+   "pictures": [],
+   "feedScoreList": [
+    {
+     "title": "服务",
+     "score": "4"
+    }
+   ],
+   "price": "¥1999/人",
+   "richTags": [],
+   "reviewNlpTagList": null,
+   "content": "合成样例：默认排序第一条"
+  }
+ ],
+ "nextStartIndex": 10,
+ "isEnd": false,
+ "reviewAbstractList": [
+  {
+   "rankType": 800,
+   "name": "全部",
+   "count": 26
+  },
+  {
+   "rankType": 1,
+   "name": "最新",
+   "count": 0
+  },
+  {
+   "rankType": 600,
+   "name": "好评",
+   "count": 20
+  },
+  {
+   "rankType": 3100,
+   "name": "差评",
+   "count": 3
+  }
+ ]
+}

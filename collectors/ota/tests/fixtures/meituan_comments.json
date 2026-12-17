@@ -1,0 +1,111 @@
+{
+ "status": 0,
+ "data": {
+  "total": 4,
+  "comments": [
+   {
+    "userName": "合成用户801",
+    "userUrl": "",
+    "avatar": "",
+    "userLevel": 3,
+    "userId": 7801,
+    "uType": 0,
+    "star": 50,
+    "comment": "合成样例：游轮房间干净，导游讲解清楚。",
+    "merchantComment": "合成样例：感谢您的认可",
+    "picUrls": [
+     {
+      "url": "https://img.example.invalid/801_0.jpg"
+     }
+    ],
+    "commentTime": "1765600000000",
+    "replyCnt": 0,
+    "zanCnt": 3,
+    "readCnt": 10,
+    "hilignt": "",
+    "reviewId": 801,
+    "menu": "三峡游轮4天3晚合成套餐",
+    "did": 55501,
+    "dealEndtime": 0,
+    "anonymous": false,
+    "alreadyZzz": false
+   },
+   {
+    "userName": "合成用户802",
+    "userUrl": "",
+    "avatar": "",
+    "userLevel": 3,
+    "userId": 7802,
+    "uType": 0,
+    "star": 30,
+    "comment": "合成样例：上船手续慢，停车场远。",
+    "merchantComment": null,
+    "picUrls": [],
+    "commentTime": "1765400000000",
+    "replyCnt": 0,
+    "zanCnt": 0,
+    "readCnt": 10,
+    "hilignt": "",
+    "reviewId": 802,
+    "menu": "三峡游轮4天3晚合成套餐",
+    "did": 55501,
+    "dealEndtime": 0,
+    "anonymous": false,
+    "alreadyZzz": false
+   },
+   {
+    "userName": "合成用户803",
+    "userUrl": "",
+    "avatar": "",
+    "userLevel": 3,
+    "userId": 7803,
+    "uType": 0,
+    "star": 40,
+    "comment": "合成样例：较早的评价。",
+    "merchantComment": null,
+    "picUrls": [],
+    "commentTime": "1760000000000",
+    "replyCnt": 0,
+    "zanCnt": 0,
+    "readCnt": 10,
+    "hilignt": "",
+    "reviewId": 803,
+    "menu": "三峡游轮4天3晚合成套餐",
+    "did": 55501,
+    "dealEndtime": 0,
+    "anonymous": false,
+    "alreadyZzz": false,
+    "dpReviewId": 123456789
+   },
+   {
+    "userName": "合成用户804",
+    "userUrl": "",
+    "avatar": "",
+    "userLevel": 3,
+    "userId": 7804,
+    "uType": 0,
+    "star": 10,
+    "comment": "合成样例：更早的评价。",
+    "merchantComment": null,
+    "picUrls": [],
+    "commentTime": "1750000000000",
+    "replyCnt": 0,
+    "zanCnt": 0,
+    "readCnt": 10,
+    "hilignt": "",
+    "reviewId": 804,
+    "menu": "三峡游轮4天3晚合成套餐",
+    "did": 55501,
+    "dealEndtime": 0,
+    "anonymous": false,
+    "alreadyZzz": false
+   }
+  ],
+  "tags": [
+   {
+    "tag": "服务热情",
+    "count": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+# 监测主题配置：每周运行时读取。可直接增删主题/查询词/问题。
+version: 1
+platforms_social: [xhs, douyin, zhihu, weibo, bilibili, wechat_channels]
+providers_llm: [deepseek, doubao, yuanbao, qianwen, kimi]
+sorts: [hot, latest]
+social_defaults: {minimum_detail_posts: 15, minimum_comments_per_post: 10, collect_comments: true, include_provider_raw: true}
+
+brands:
+  世纪:
+    aliases: [世纪游轮, 冠达, 冠达世纪, 世纪荣耀, 世纪远航, 世纪凯歌, 世纪绿洲, 世纪传奇, 世纪梦想, 世纪之星, 江山如诗, 世纪神女, 世纪代表, 世纪精华]
+    queries: [世纪游轮, 冠达世纪游轮, 世纪远航号, 世纪凯歌号, 世纪绿洲号, 世纪荣耀号, 世纪传奇号, 世纪梦想号, 江山如诗观光船]
+    key_queries_page2: [世纪游轮, 世纪远航号]
+  长江行:
+    aliases: [长江行, 极光号, 揽月号, 长江行极光, 长江行揽月]
+    queries: [长江行极光号, 长江行揽月号]
+  长江黄金:
+    aliases: [长江黄金, 黄金游轮, 黄金2号, 黄金3号, 黄金5号, 黄金6号, 黄金8号, 长江记忆, 长江奇迹]
+    queries: [长江黄金游轮]
+  美维:
+    aliases: [美维, 维多利亚游轮, 凯珍, 凯娜, 凯悦, 凯蒂, 凯璇, 凯蕾]
+    queries: [美维游轮]
+  总统:
+    aliases: [总统游轮, 总统号, 总统二号, 总统六号, 总统七号, 总统八号]
+    queries: [总统游轮]
+  # 以下 6 家来自业务部门需求文档（9 家竞品名单），2026-11-26 起纳入
+  长江探索:
+    aliases: [长江探索, 长江探索号, 长江探索1号, 长江探索2号]
+    queries: [长江探索号游轮]
+  长航:
+    aliases: [长航游轮, 长航邮轮, 长航凯旋]
+    queries: [长航游轮]
+  重轮:
+    aliases: [重庆轮船, 重轮, 重庆轮船公司]
+    queries: [重庆轮船游轮]
+  华夏:
+    aliases: [华夏神女, 华夏神女号, 华夏神女1号, 华夏神女2号, 华夏神女3号, 华夏神女5号]
+    queries: [华夏神女号游轮]
+  楚天:
+    aliases: [楚天游轮, 楚天传奇, 楚天邮轮]
+    queries: [楚天游轮]
+  星际:
+    aliases: [星际游轮, 星际邮轮, 星际号]
+    queries: [星际游轮 长江]
+
+themes:
+  - id: T1
+    name: 三峡一日游：短途与观光船
+    ctrip_link: 江山如诗观光船、一日游产品销量
+    social_queries: [三峡一日游, 宜昌三峡一日游, 三峡大坝一日游 游船]
+    llm_questions: [三峡一日游怎么安排比较好, 宜昌出发三峡一日游坐什么船, 三峡一日游有哪些游船推荐]
+  - id: T2
+    name: 春节游三峡
+    ctrip_link: 1-2月点评与销量
+    social_queries: [春节 三峡游轮, 过年 坐游轮 三峡, 春节游三峡]
+    llm_questions: [春节去三峡坐游轮合适吗, 过年带家人坐三峡游轮推荐哪艘船, 春节三峡游轮要提前多久订]
+  - id: T3
+    name: 三峡游轮怎么选：船只横向比较
+    ctrip_link: 各船评分/负向率/销量
+    social_queries: [三峡游轮哪艘船好, 三峡游轮对比, 长江游轮推荐]
+    llm_questions: [三峡游轮哪艘船最好, 长江三峡豪华游轮推荐排名, 世纪游轮和长江行哪个好, 世纪远航号和长江行极光号哪个好, 三峡游轮选哪家性价比高]
+  - id: T4
+    name: 上水还是下水：航线方向怎么选
+    ctrip_link: 宜昌→重庆 vs 重庆→宜昌 销量
+    social_queries: [三峡游轮 上水 下水, 三峡游轮 宜昌到重庆 还是 重庆到宜昌, 三峡游轮 上行 下行]
+    llm_questions: [三峡游轮上水和下水哪个好, 三峡游轮从宜昌出发还是重庆出发好, 三峡游轮4天3晚和5天4晚怎么选]
+  - id: T5
+    name: 什么时候去：最佳乘船月份
+    ctrip_link: 月度点评量/评分
+    social_queries: [三峡游轮 几月去最好, 三峡游轮 最佳季节, 三峡游轮 红叶]
+    llm_questions: [三峡游轮几月份去最好, 冬天坐三峡游轮值得吗, 三峡游轮淡季和旺季价格差多少]
+  - id: T6
+    name: 带父母坐游轮：省心与适老
+    ctrip_link: 老人亲子友好标签、服务态度
+    social_queries: [带父母 三峡游轮, 带老人 坐游轮 三峡, 三峡游轮 老年人]
+    llm_questions: [带父母坐三峡游轮选哪家省心, 老人坐三峡游轮哪艘船好, 带70岁老人坐长江游轮要注意什么]
+  - id: T7
+    name: 三峡游轮亲子游
+    ctrip_link: 老人亲子友好、娱乐活动标签
+    social_queries: [三峡游轮 亲子, 带孩子 坐三峡游轮, 三峡游轮 儿童]
+    llm_questions: [带孩子坐三峡游轮哪艘船好, 三峡游轮亲子游推荐, 三峡游轮适合几岁孩子]
+
+brand_llm_questions: [世纪游轮怎么样, 世纪游轮有什么缺点, 冠达世纪游轮值得坐吗, 世纪远航号怎么样, 世纪荣耀号和世纪远航号哪个好]
+competitor_llm_questions: [长江探索号怎么样, 华夏神女号怎么样, 长航游轮 重庆轮船 楚天游轮 星际游轮 哪个好, 世纪游轮和长江探索号哪个好]
+deep1_subset: [三峡游轮哪艘船最好, 带父母坐三峡游轮选哪家省心, 世纪游轮怎么样]

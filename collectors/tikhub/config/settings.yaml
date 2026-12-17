@@ -1,0 +1,85 @@
+# TikHub 社媒采集设置（费用上限、分层频率、评论策略、识别词表）。改完无需重新生成 queries.yaml，除非改了 plan 段。
+budget:
+  daily_cap_usd: 4.0            # 当天（北京时间）全部 TikHub 调用合计上限，按 collect.db 的 tikhub_calls 流水累计（2026-12-16 搜索轮询降为每天两次后由 6 降到 4；实测折算常规约 2.5 美元/天，plan 估算 3.5 为偏高口径）
+  run_caps_usd:                 # 单次运行上限；到上限即干净停止，台账记 partial
+    tier1: 1.0
+    tier2: 3.0
+    tier3: 1.0
+    all: 4.0
+    hotlist: 0.05
+    track: 0.6
+    accounts_discover: 1.0
+    accounts_fetch: 0.6
+    index_extras: 0.1
+
+# 分层：tier1 本品牌 + 风险词（2026-12-16 起每天 07:00、17:00 两次，由 deploy/crontab.txt 决定），tier2 竞品品牌/船（每日），tier3 行业词（每日）。
+# 热榜与已有事件追踪另由 jobs.sh watch 每 2 小时跑。
+tier1_runs_per_day: 2          # 只用于 plan 命令的费用估算；实际次数看 crontab
+# every_hours：同一（平台, 查询词）两次采集的最小间隔；未到期的组合本轮跳过（--force 忽略）。
+tiers:
+  1:
+    since_hours: 48             # 时间窗：早于此的结果不入新、不再翻页
+    max_pages: 1
+    every_hours: {fast: 2, slow: 6}             # 主查询（世纪游轮 + 本品牌风险词）：fast 平台每 2 小时，slow 平台每 6 小时
+    secondary_every_hours: {fast: 6, slow: 12}  # 次查询（世纪邮轮/冠达世纪 + 行业风险词）
+    ship_every_hours: 24                        # 本品牌船名
+    rotate_per_run: 8                           # 每平台每次最多跑几个“轮转查询”（every_hours ≥12 的），把船名摊到多次运行里；每天两次运行时 8 个才能让 11 条船每天都轮到
+  2:
+    since_hours: 192
+    max_pages: 1
+    every_hours: {fast: 24, slow: 24}
+    secondary_every_hours: {fast: 72, slow: 72} # 每个竞品第二个品牌词
+    ship_every_hours: 72                        # 竞品船名约 3 天轮一遍
+    rotate_per_run: 12
+  3:
+    since_hours: 192
+    max_pages: 1
+    every_hours: {fast: 24, slow: 24}
+fast_platforms: [douyin, xhs, weibo]
+slow_platforms: [kuaishou, bilibili, zhihu, wechat_channels, wechat_mp]
+
+comments:
+  max_posts_per_platform_run: 6     # 每平台每次运行最多给几条帖子拉一级评论
+  pages_per_post: 1                 # 每帖评论页数（一级评论，第一页按热度/默认排序）
+  refetch_hours: 24                 # 同一帖子评论的最短重拉间隔（评论数增长 ≥ 30% 时提前重拉）
+  regrow_ratio: 1.3
+  min_post_comments: 1              # 平台给出评论数且为 0 时不拉
+  wechat_channels_max: 2            # 视频号评论需先查详情拿 objectId（每帖 0.02 美元），单独限量
+  wechat_mp_max: 2                  # 公众号评论 0.01 美元/篇
+
+wechat_mp_stats:
+  max_articles_per_run: 4           # 命中品牌/风险的公众号文章补查阅读/点赞/在看（fetch_article_stats，0.01 美元/篇）
+
+track:
+  max_items: 60
+  since_days: 7
+  max_risk_level: 2                 # 一/二级事件原帖
+  xhs_max_risk_level: 1             # 小红书详情较贵，只追一级事件
+  min_interval_hours: 1.5           # 同一条两次刷新的最短间隔
+
+accounts:
+  candidates_per_platform: 5        # 每个品牌每个平台保留的候选数
+  profile_checks: 3                 # 需要额外查资料页拿认证信息的平台（抖音/微博），只查前 N 个
+  auto_min_score: 0.6               # 未人工核验时，得分 ≥ 此值的第一名标 auto: true 并参与抓取
+  min_score: 0.2                    # 低于此分的候选不写入 accounts.yaml
+  posts_since_days: 30
+  discover_platforms: [douyin, weibo, xhs, kuaishou, bilibili, wechat]   # wechat = 公众号 + 视频号（同一个搜一搜账号垂类）
+
+# 风险信号（决定是否拉评论、是否进 tier1 关注）：与 engine 的负面/重大风险词同源的精简版
+risk_terms: "投诉|避雷|踩雷|退款|退票|维权|曝光|欺骗|骗局|坑人|被坑|黑心|差评|垃圾|失望|后悔|事故|受伤|摔伤|摔倒|骨折|落水|溺水|死亡|身亡|食物中毒|中毒|拉肚子|腹泻|火灾|起火|着火|漏水|停航|滞留|延误|甩客|强制消费|乱收费|霸王条款|12315|黑猫投诉|起诉|律师|赔偿|索赔|报警|警察"
+cruise_context: "游轮|邮轮|三峡|长江|宜昌|重庆|船上|登船|下船|船票|甲板|客房|阳台房|河轮"
+
+# 热榜识别：行业词（命中记 matched_brand=行业）。品牌/船名只用“强名称”（含品牌前缀或“游轮/邮轮”），裸名不参与热榜匹配。
+hotlist_industry: "游轮|邮轮|游船|客船|客轮|河轮|三峡游|长江游|三峡大坝.{0,6}船|沉船|翻船|船难"
+
+# 有歧义的短名（凯悦=凯悦酒店、极光、揽月、雅典娜、水晶、领航、黄金2号…）：生成查询时必须加品牌前缀或“游轮”。
+ambiguous_terms: [凯悦, 凯璇, 凯娜, 凯珍, 凯蒂, 凯蕾, 极光, 揽月, 雅典娜, 水晶, 领航, 阿波罗, 美维, 长江探索, 长江记忆, 长江传说, 长江神话,
+                  长江发现, 长江奇迹, 长江印象, 长江如歌, 长江云帆, 长江壹号, 长江贰号, 长江叁号, 江山如诗, 世纪之星, 大美长江, 华夏神女, 重庆轮船,
+                  长江黄金, 长江世纪, 冠达游轮, 重庆冠达]
+# 品牌前缀足以消歧的船名（以这些开头的船名不再追加“游轮”）
+distinct_prefixes: [世纪, 美维, 星际, 长江行, 华夏神女]
+
+plan:
+  industry_terms: [三峡游轮, 长江游轮, 长江三峡游轮]
+  self_alias_queries: [世纪游轮, 世纪邮轮, 冠达世纪]   # 本品牌别名中直接作查询词的（其余别名太泛或是英文）
+  brand_queries_per_brand: 2

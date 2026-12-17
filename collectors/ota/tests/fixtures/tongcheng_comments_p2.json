@@ -1,0 +1,58 @@
+{
+ "comments": [
+  {
+   "dpGuid": "aaaaaaaa-0000-0000-0000-000000000011",
+   "best": 0,
+   "userAvatar": "https://example.invalid/avatar.jpg",
+   "userName": "测试用户子",
+   "nickName": "",
+   "userLevel": 3,
+   "rating": 1,
+   "score": 5,
+   "dpTime": "2026-10-30 12:00:00.000",
+   "content": "测试好评内容十一",
+   "images": [],
+   "tcReply": "",
+   "sjReply": "",
+   "replyTime": "",
+   "location": "重庆",
+   "replyList": []
+  },
+  {
+   "dpGuid": "aaaaaaaa-0000-0000-0000-000000000012",
+   "best": 0,
+   "userAvatar": "https://example.invalid/avatar.jpg",
+   "userName": "测试用户丑",
+   "nickName": "",
+   "userLevel": 3,
+   "rating": 2,
+   "score": 5,
+   "dpTime": "2026-09-01 12:00:00.000",
+   "content": "测试中评内容十二",
+   "images": [],
+   "tcReply": "",
+   "sjReply": "",
+   "replyTime": "",
+   "location": "上海",
+   "replyList": []
+  },
+  {
+   "dpGuid": "aaaaaaaa-0000-0000-0000-000000000013",
+   "best": 0,
+   "userAvatar": "https://example.invalid/avatar.jpg",
+   "userName": "测试用户寅",
+   "nickName": "",
+   "userLevel": 3,
+   "rating": 1,
+   "score": 5,
+   "dpTime": "2025-06-01 12:00:00.000",
+   "content": "测试好评内容十三",
+   "images": [],
+   "tcReply": "",
+   "sjReply": "",
+   "replyTime": "",
+   "location": "湖南",
+   "replyList": []
+  }
+ ]
+}

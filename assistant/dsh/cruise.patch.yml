@@ -1,0 +1,61 @@
+# 世纪游轮舆情助手：共用配置层（只读 MCP 工具 + 助手 Agent 预设）。
+# bin/run.sh：dsh --profile cruise --patch cruise.patch.yml --patch cruise-im.patch.yml（Web + IM）；
+# bin/ask.sh：dsh --profile cruise-ask --patch cruise.patch.yml --patch ask.patch.yml（headless 一次性问答，测试用）。
+# profile 自己的 cordis.patch.yml 留给 Web 页面写，这里不碰。
+# 依赖 run.sh 导出的环境变量：CRUISE_ASSISTANT（本目录的上一级）、CRUISE_ROOT（监测数据根）、CRUISE_PYTHON、CM_ROOT。
+# 不含任何密钥：DeepSeek 密钥走环境变量 DEEPSEEK_API_KEY；企业微信 BotID/Secret 走 WECOM_BOT_ID/WECOM_BOT_SECRET 或机器人页面。
+
+- insert:
+    # 只读舆情数据工具：stdio MCP（assistant/mcp/cruise_mcp.py，仅用 Python 标准库，sqlite 以 mode=ro 打开）。
+    # 作为宿主级 MCP 连接注册，工具名 mcp__cruise__<工具>，所有 Agent（含 Web 页面里的会话）都能用。
+    - id: mcp-cruise
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: cruise
+        command: /usr/bin/python3
+        args:
+          - !!js "process.env.CRUISE_ASSISTANT + '/mcp/cruise_mcp.py'"
+        env:
+          CRUISE_ROOT: !!js "process.env.CRUISE_ROOT ?? '/srv/cruise-monitor/app'"
+          CRUISE_PYTHON: !!js "process.env.CRUISE_PYTHON ?? ''"
+        cwd: !!js "process.env.CRUISE_ASSISTANT"
+        toolCallTimeoutMs: 130000
+        startupTimeoutMs: 20000
+        closeTimeoutMs: 5000
+        expandTemplates: false
+        failOnStartupError: false
+        toolLoading: eager
+        catalogDescriptionMaxLength: 160
+
+    # 业务助手的 Agent 预设：只有人设、时间上下文和上下文压缩；不带 bash / 文件 / 联网 / 技能工具，
+    # 只能用 MCP 只读工具和 IM 工具作答（企业微信、飞书机器人的调度会话都选它）。
+    - id: preset-cruise-analyst
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cruise-analyst
+        name: 世纪游轮舆情助手
+        description: 面向业务同事的只读舆情问答（企业微信 / 飞书）
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: !!js "process.getBuiltinModule('node:fs').readFileSync(process.env.CRUISE_ASSISTANT + '/dsh/persona.md', 'utf8')"
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

@@ -1,0 +1,25 @@
+{
+  "name": "@cruise/dsh-im-connector-wecom",
+  "version": "0.1.0",
+  "description": "WeCom (企业微信) AI-bot long-connection platform for the dsh 0.3 IM connector",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "test"],
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24.22.3" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/cordis-plugin-im-core": "~5.0.1",
+    "@deepseek-ai/dsh-im-connector": "0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.20.0"
+  }
+}

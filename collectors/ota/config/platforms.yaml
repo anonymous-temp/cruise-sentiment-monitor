@@ -1,0 +1,215 @@
+# 各平台登录与采集参数。平台页面改版时只改这里或对应 platforms/<平台>.py。
+# login.cookies_any：任一 cookie 存在且未过期即视为已登录；probe_url 打开后跳到 logged_out_url_regex 或出现 logged_out_text 视为未登录。
+# login.qr：扫码登录（默认恢复方式）；login.sms：短信验证码登录（配置了 sms_provider 时优先，全程无人值守）。
+# pace：每次页面动作之间随机等待秒数；max_actions_per_run：单次运行动作上限（超过即停，台账记“部分覆盖”）。
+# 所有平台：出现滑块/验证码/风控页立即停止本平台，不识别、不拖动、不重试。
+defaults: &defaults
+  pace: {min_seconds: 4, max_seconds: 9, max_actions_per_run: 300}
+  max_pages_per_object: 20
+  timeout_ms: 30000
+
+platforms:
+  tongcheng:
+    <<: *defaults
+    display: 同程
+    # 桌面 Chrome：扫码入口只在 PC 登录页（手机版登录页只有短信/密码）；m.ly.com 列表/点评页与接口在桌面上下文实测正常（2026-12-15）
+    mobile: false
+    # 点评接口公开可读，Crawler.needs_login=False；以下登录配置供 run_ota.py login/keepalive 备用（无账号，登录后状态未验证）
+    login:
+      login_url: https://m.ly.com/member              # 先开会员页（无验证词）；Crawler.qr_prepare 再转 PC 登录页 → 勾选协议 → 微信快捷登录
+      home_url: https://m.ly.com/youlun/
+      probe_url: https://m.ly.com/member
+      keepalive_url: https://m.ly.com/member
+      logged_out_text: "登录/注册"                     # 未登录时会员页显示“登录/注册”（实测）
+      cookie_domain: ly.com
+      cookies_any: [cnUser, us]                       # 同程登录态 cookie（平台常识，未用真实账号核验）；匿名只有 __tctm*/longKey/vaSessionId/passport_login_state 等
+      logged_in_url_regex: '^https://(www|m)\.ly\.com/(?!passport)'   # 微信确认后经 wx.17u.cn → passport.ly.com/ThirdParty 跳回同程站
+      renew_warn_days: 3
+      # PC 登录页 passport.ly.com 无同程App扫码；页面预载腾讯滑块组件（不可见，但文本含“安全验证”，通用 check_challenge 会误判），
+      # 所以 login_url 不直接指向它。短信登录点“获取验证码”会弹腾讯滑块 → 不配置 sms。
+      qr:
+        selector: img.web_qrcode_img                  # open.weixin.qq.com/connect/qrconnect 二维码（2026-12-15 实测 _qr_png 截图成功）
+        app_name: 微信（须是已绑定同程采集专用账号的微信）
+        expired_text: "二维码已?失效|已过期|点击刷新"
+        ttl_s: 240
+        max_refresh: 3
+  qunar:
+    <<: *defaults
+    display: 去哪儿
+    # 桌面 Chrome：扫码登录只在 PC 登录页；touch.dujia.qunar.com 列表页与 /list 接口在桌面上下文实测正常（2026-12-15）
+    mobile: false
+    # H5 邮轮商品没有点评，Crawler.needs_login=False；以下登录配置供 run_ota.py login/keepalive 备用（无账号，登录后状态未验证）
+    login:
+      login_url: https://user.qunar.com/passport/login.jsp
+      home_url: https://touch.dujia.qunar.com/
+      probe_url: https://user.qunar.com/index/basic   # 未登录返回 {"errcode":22032,"errmsg":"用户未登录",...}（实测）
+      keepalive_url: https://user.qunar.com/index/basic
+      logged_out_text: "用户未登录"
+      logged_out_url_regex: 'passport/login'
+      cookie_domain: qunar.com
+      cookies_any: [_q, _t]                           # 去哪儿登录态 cookie（平台常识，未用真实账号核验）；匿名只有 QN1/QN48/QN271/fid/JSESSIONID 等
+      renew_warn_days: 3
+      qr:                                             # 登录页默认即显示“手机扫码安全登录”（2026-12-15 实测 _qr_png 截图成功）
+        selector: img.QRcodeImg                       # src=user.qunar.com/qcode/show?token=…；页面自己轮询 passport/qcodeLogin.jsp
+        app_name: 去哪儿旅行App（或微信）扫一扫
+        expired_text: "二维码已?失效|已过期|请刷新"
+        ttl_s: 120                                    # 实际有效期未核验；不配 refresh_click → 过期后整页刷新换新码
+        max_refresh: 3
+      sms:                                            # 选择器为页面实测（未输入/未点击）；点“获取验证码”若弹滑块即 Blocked 停止
+        phone_selector: '#telphone'
+        agree_click: ['#agreement']
+        send_click: 'span.codeButton'
+        code_selector: '#codenum'
+        submit_click: 'div.button'
+  fliggy:
+    <<: *defaults
+    display: 飞猪
+    mobile: false            # PC 详情页 traveldetail.fliggy.com 的评价接口 queryRateList.do 已实测；H5 详情页评价接口未实测
+    # 2026-12-15 实测（无账号、境外出口）：匿名第 2 次打开详情页即出阿里滑块页，故放慢节奏、压低单次动作数
+    pace: {min_seconds: 8, max_seconds: 15, max_actions_per_run: 150}
+    max_pages_per_object: 10
+    # 阿里滑块页（URL 不变、页内渲染）：“亲，请拖动下方滑块完成验证 / 通过验证以确保正常访问”；通用规则已含 滑块/nocaptcha/punish/_____tmd_____
+    challenge_regex: "请拖动下方滑块|通过验证以确保正常访问|x5secdata|baxia-punish"
+    login:
+      # 淘宝统一登录（飞猪账号即淘宝账号）；登录后访问飞猪时 pass.fliggy.com/add 自动把会话同步到 .fliggy.com
+      login_url: "https://login.taobao.com/member/login.jhtml?redirectURL=https%3A%2F%2Fwww.fliggy.com%2F"
+      home_url: "https://www.fliggy.com/"
+      probe_url: "https://www.fliggy.com/"          # Crawler.is_logged_in 读页面自带的 membercenter.userinfo.get / ffa userInfo.htm 判定
+      keepalive_url: "https://www.fliggy.com/"
+      # 未登录时也会下发 cookie2/t/_tb_token_（有值）和 .fliggy.com 上的 _nk_/lgc/dnk/sn（空值），不能用作登录标志
+      cookies_any: [unb, cookie17]
+      cookie_domain: "taobao.com"
+      logged_out_url_regex: "login\\.taobao\\.com|login\\.m\\.taobao\\.com|havanaone/login"
+      logged_in_url_regex: "^https://www\\.fliggy\\.com/"      # 扫码确认后跳回 redirectURL
+      renew_warn_days: 3
+      # 会话持久化未核验：Chrome 持久化配置目录不保存会话 cookie（匿名实测 cookie2/_tb_token_ 均为会话 cookie）；
+      # 若登录后 unb/cookie17 也是会话 cookie，每次启动都会要求扫码 → 需框架层保存/恢复 storage_state。
+      qr:                                   # 2026-12-15 实测：LoginManager._qr_png 截到 240x240 二维码；约 180 秒失效；“刷新”按钮可换新码
+        pre_click: []                       # 登录页默认左侧即显示二维码（同页 canvas，无 iframe）
+        selector: "#qrcode-img"
+        expired_text: "二维码已失效"          # 失效后 #qrcode-img 内出现 .qrcode-error：<p>二维码已失效</p><button class="refresh">刷新</button>
+        refresh_click: ["#qrcode-img button.refresh"]
+        app_name: 淘宝 App 或飞猪 App
+        ttl_s: 180
+        max_refresh: 4
+      # 短信登录（选择器为“短信登录”页签实测，未输入/未点发送）：淘宝点“获取验证码”时常弹滑块（baxia），遇到即 Blocked 停止
+      sms:
+        pre_click: [".sms-login-tab-item"]
+        phone_selector: "#fm-sms-login-id"
+        send_click: ".send-btn-link"
+        code_selector: "#fm-smscode"
+        submit_click: ".fm-button.fm-submit.sms-login"
+        agree_click: ["#fm-agreement-checkbox"]
+  meituan:
+    <<: *defaults
+    display: 美团
+    mobile: true                     # PC 消费站已下线（www.meituan.com 为企业官网），只能走 H5 i.meituan.com
+    pace: {min_seconds: 6, max_seconds: 12, max_actions_per_run: 150}
+    max_pages_per_object: 10
+    challenge_regex: 'spiderindefence|身份核实'
+    # 2026-12-15 实测：匿名访问 i.meituan.com 任意页 → verify.meituan.com/v2/app/general_page?...action=spiderindefence；
+    # 美团网页登录没有扫码方式（PC passport 只有账号密码/手机动态码，H5 只有短信/微信），只能配 sms_provider 自动登录。
+    login:
+      login_url: https://passport.meituan.com/useraccount/ilogin?backurl=https%3A%2F%2Fi.meituan.com%2F
+      home_url: https://i.meituan.com/
+      probe_url: https://i.meituan.com/my/
+      keepalive_url: https://i.meituan.com/my/
+      cookie_domain: meituan.com
+      cookies_any: [token, mt_c_token]            # 美团账号登录态（未用真实账号核验）；匿名只有 uuid/_lxsdk_cuid/mtcdn
+      logged_out_url_regex: 'passport\.meituan\.com/(useraccount/ilogin|account/unitivelogin)'
+      renew_warn_days: 3
+      sms:                                        # H5 登录页选择器（2026-12-15 页面实测，未输入/未点击）
+        url: https://passport.meituan.com/useraccount/ilogin?backurl=https%3A%2F%2Fi.meituan.com%2F
+        phone_selector: '#phoneNumInput'
+        agree_click: ['#inputChecked']
+        send_click: '#sendCodeBtn'
+        code_selector: '#codeInput'
+        submit_click: '#iloginBtn'
+      # PC 版同样可用（需 mobile: false）：url https://passport.meituan.com/account/unitivelogin，pre_click '#J-mobile-link'，
+      # phone '#login-mobile'，send '#J-verify-btn'，code '#login-verify-code'，agree '#user-input-checked'，
+      # submit 'input[data-mtevent="login.mobile.submit"]'
+  dianping:
+    <<: *defaults
+    display: 大众点评
+    mobile: true                     # H5 评价为 JSON 明文；PC 站评价正文有 svgmtsi/woff 字形替换，不走 PC
+    pace: {min_seconds: 6, max_seconds: 12, max_actions_per_run: 150}
+    max_pages_per_object: 10
+    challenge_regex: 'spiderindefence|身份核实'
+    # 2026-12-15 实测：H5 搜索页、营业中门店页未登录均 302 到 mlogin.dianping.com/mlogin/smslogin；
+    # account.dianping.com/pclogin 默认即“大众点评APP扫码”二维码（移动端上下文可渲染，页面写“APP扫码，享七天免登录”）。
+    login:
+      login_url: https://account.dianping.com/pclogin
+      home_url: https://m.dianping.com/
+      probe_url: https://m.dianping.com/nmy/myinfo
+      keepalive_url: https://m.dianping.com/nmy/myinfo
+      cookie_domain: dianping.com
+      cookies_any: [dper]                         # 点评登录态 cookie（未用真实账号核验）；匿名只有 _hc.v/_lxsdk*/WEBDFPID
+      logged_out_url_regex: 'mlogin\.dianping\.com|account\.dianping\.com/(pc)?login'
+      renew_warn_days: 2
+      qr:
+        selector: img.qrcode-img                  # 二维码图片（接口 accountapi.dianping.com/mlogin/dp/api/v1/qrlogin/getQrCodeImg）
+        expired_text: '二维码已失效'               # .qrcode-invalid-cover，隐藏时不计入页面文本
+        refresh_click: ['.qrcode-invalid-cover .btn-refresh']
+        app_name: 大众点评App
+        ttl_s: 120                                # 实际有效期未核验，过期由 expired_text 提前识别
+        max_refresh: 3
+      sms:                                        # H5 短信登录（mlogin 页面实测选择器，未输入/未点击）
+        url: https://mlogin.dianping.com/mlogin/smslogin?redir=https%3A%2F%2Fm.dianping.com%2Fnmy%2Fmyinfo
+        phone_selector: '#mobile'
+        agree_click: ['.agreement img']
+        send_click: '#send-vcode'
+        code_selector: '#vcode'
+        submit_click: '.btn-box > div'
+
+  # ---------------------------------------------------------------- 搜索指数（collectors/index/，平台模块不在 platforms/ 下）
+  baidu_index:
+    <<: *defaults
+    display: 百度指数
+    mobile: false
+    pace: {min_seconds: 6, max_seconds: 12, max_actions_per_run: 40}   # 每个关键词打开一次趋势页；10 个词约 2 分钟
+    # 2026-12-15 实测：不经页面直接请求 /api/SearchApi/index（缺页面生成的 Cipher-Text）→ status 10018“疑似存在异常访问行为”，视同验证页
+    challenge_regex: '异常访问行为|百度安全验证'   # 接口 status 10018 由 collectors/index/baidu_index.py api_status() 判定
+    login:
+      login_url: "https://index.baidu.com/v2/index.html#/"
+      home_url: "https://index.baidu.com/v2/index.html#/"
+      probe_url: "https://index.baidu.com/v2/index.html#/"   # 实际判定由 BaiduHooks 读页面自带 POST /Interface/api/pcPass（未登录 isLogin=0）
+      keepalive_url: "https://index.baidu.com/v2/index.html#/"
+      cookie_domain: baidu.com
+      cookies_any: [BDUSS, BDUSS_BFESS]          # 百度账号登录态（未用真实账号核验）；匿名只有 BAIDUID/BAIDUID_BFESS/ab_*/RT
+      renew_warn_days: 5
+      qr:                                        # 2026-12-15 实测：LoginManager._qr_png 截到 120x120 二维码（passport /v2/api/qrcode?sign=…）
+        pre_click: []        # 打开弹窗并切到二维码由 BaiduHooks.qr_prepare 完成（角标中心被表单遮挡，普通 click 会被拦截，需按外框点右上角）
+        selector: img.tang-pass-qrcode-img
+        expired_text: '二维码已失效|二维码加载失败'   # #…__QrcodeRefresh 面板文案（实测 DOM，隐藏时不计入页面文本）
+        refresh_click: ['.Qrcode-status-refresh .Qrcode-refresh-btn']   # “点击刷新”，避免整页重载（重载后不会再调 qr_prepare）
+        app_name: 百度 App（采集专用百度账号）
+        ttl_s: 120
+        max_refresh: 3
+      # 弹窗另有“短信快捷登录”，发送验证码可能触发百度安全验证（旋转/滑块），未配置；需要时在此加 sms 段
+  juliang:
+    <<: *defaults
+    display: 抖音指数（原巨量算数）
+    mobile: false
+    timeout_ms: 45000
+    pace: {min_seconds: 6, max_seconds: 12, max_actions_per_run: 40}
+    # 2026-12-15 实测：trendinsight.oceanengine.com 提示“巨量算数已升级为抖音指数”并跳转抖音创作者中心 creator-count；
+    # 关键词页 URL 由旧路径推断（登录后未核验），改版时只改这里
+    index_url: "https://creator.douyin.com/creator-micro/creator-count/arithmetic-index/analysis?keyword={kw}&appName=aweme"
+    challenge_regex: 'verify\.zijieapi|captcha|验证码中间页|请完成下列验证'
+    login:
+      login_url: "https://creator.douyin.com/"
+      home_url: "https://creator.douyin.com/creator-micro/home"
+      probe_url: "https://creator.douyin.com/"   # 实际判定由 JuliangHooks 读页面自带 /web/api/media/user/info/（未登录 status_code=8）
+      keepalive_url: "https://creator.douyin.com/creator-micro/home"
+      cookie_domain: douyin.com
+      cookies_any: [sessionid, sessionid_ss, sid_guard]   # 抖音账号登录态（未用真实账号核验）；匿名只有 ttwid/passport_csrf_token/s_v_web_id 等
+      logged_in_url_regex: 'creator\.douyin\.com/creator-micro/'
+      renew_warn_days: 5
+      qr:                                        # 2026-12-15 实测：“我是创作者”页签左侧扫码登录，约 15–20 秒渲染；_qr_png 截到 178x178
+        selector: "[class*=douyin-login] img[src^='data:image']"   # 类名是构建哈希，用属性选择器
+        wait_visible_ms: 40000                   # 二维码 15–20 秒才渲染，留足余量
+        expired_text: '二维码已失效|二维码已过期|已失效'            # 文案未实测
+        app_name: 抖音 App（采集专用抖音账号，右上角“扫一扫”）
+        ttl_s: 120
+        max_refresh: 3
+      # 右侧“验证码登录”控制台可见滑块组件初始化（sliderView），短信登录大概率触发滑块，未配置

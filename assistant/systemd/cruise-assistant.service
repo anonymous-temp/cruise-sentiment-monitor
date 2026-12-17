@@ -1,0 +1,22 @@
+# 世纪游轮舆情助手：systemd --user 单元（ubuntu 用户已开启 linger，开机后无人登录也会运行）。
+# 安装：/srv/cruise-monitor/app/assistant/bin/install_service.sh
+# 非交互 ssh 里用 systemctl --user 前先 export XDG_RUNTIME_DIR=/run/user/$(id -u)
+[Unit]
+Description=Cruise sentiment assistant (dsh 0.3, 127.0.0.1:18920)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/srv/cruise-monitor/app/assistant/bin/run.sh
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=30
+KillMode=control-group
+Nice=5
+MemoryMax=2G
+StandardOutput=append:/srv/cruise-monitor/logs/assistant.log
+StandardError=append:/srv/cruise-monitor/logs/assistant.log
+
+[Install]
+WantedBy=default.target

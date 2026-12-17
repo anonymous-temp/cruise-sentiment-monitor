@@ -1,0 +1,6591 @@
+{
+"source": "https://api.tikhub.io/api/v1/tikhub/user/get_all_endpoints_info",
+"fetched_at": "2026-12-15T21:32:53+08:00",
+"unit": "USD/次",
+"data": [
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_bangumi_tab",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_cinema_tab",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_home_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_popular_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_reply_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_search_all",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_search_by_type",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_user_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_user_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/app/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/account_session_info",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/cooperate_experience_industry",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/dmp_pkg_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/effect_goods_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/industry_tags",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/label_char_style",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_area_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_commerce_info",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_good_category",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_guild_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_parent_tag",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/live_upper_portrait",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/mcn_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/partition_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_avid_category_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_avid_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_goods_industry_up_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_goods_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_goods_up_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_up_list",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_up_tid_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/popular_up_x_huo",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/region_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/search_live_upper",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/search_upper",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/search_upper_suggest",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/square_static_info",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/tag_character",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/tag_commercial",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/tag_occupation",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_archive_highlights",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_base_info",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_busy_time",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_by_nickname",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_detail",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_draft_performance",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_draft_trend",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_fans_trend",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_label_tree",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_overlap_uppers",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_representative",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_seek_info",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/upper_similar",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/x_huo_date_options",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/huahuo/x_huo_industry_drop",
+"endpoint_cost": 0.006,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/bv_to_aid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_all_live_areas",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_bangumi_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_bangumi_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_collect_folders",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_com_popular",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_comment_reply",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_dynamic_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_dynamic_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_dynamic_detail_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_comment_replies",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_content",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-owned"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_ranking_types",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_game_test_schedule",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_general_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_get_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_hot_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_live_room_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_live_streamers",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_live_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_one_video_v2",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_one_video_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_related_games",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_collection_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_dynamic",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_post_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_post_videos_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_relation_stat",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_user_up_stat",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_danmaku",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_parts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_play_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_playurl",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_video_subtitle",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/fetch_vip_video_playurl",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/search_game_guides",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/bilibili/web/search_games",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_brand_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_brand_hot_search_list_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_general_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_hashtag_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_hashtag_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_hashtag_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_live_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_music_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_music_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_music_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_music_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_one_video_by_share_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_user_like_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_user_post_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_user_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_video_comment_replies",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/fetch_video_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v1/handler_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_brand_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_brand_hot_search_list_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_general_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_hashtag_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_hashtag_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_hashtag_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_live_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_music_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_music_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_music_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_music_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_one_video_by_share_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_user_like_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_user_post_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_user_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_video_comment_replies",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_video_mix_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_video_mix_post_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/fetch_video_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/generate_douyin_short_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/generate_douyin_video_share_qrcode",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v2/handler_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_brand_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_brand_hot_search_list_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_general_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_hashtag_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_hashtag_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_hashtag_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_live_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_live_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_multi_video",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_multi_video_high_quality_play_url",
+"endpoint_cost": 0.25,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_multi_video_statistics",
+"endpoint_cost": 0.025,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_multi_video_v2",
+"endpoint_cost": 0.05,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_music_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_music_hot_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_music_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_music_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_one_video_by_share_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_one_video_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_one_video_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_series_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_series_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_share_info_by_share_code",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_fans_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_following_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_like_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_post_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_user_series_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_comment_replies",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_high_quality_play_url",
+"endpoint_cost": 0.005,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_mix_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_mix_post_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/fetch_video_statistics",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/generate_douyin_short_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/generate_douyin_video_share_qrcode",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/handler_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/open_douyin_app_to_keyword_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/open_douyin_app_to_send_private_message",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/open_douyin_app_to_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/open_douyin_app_to_video_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/app/v3/register_device",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_city_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_content_tag",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_fans_interest_account_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_fans_interest_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_fans_interest_topic_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_fans_portrait_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_item_analysis_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_account_trends_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_calendar_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_calendar_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_category_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_challenge_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_city_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_comment_word_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_item_trends_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_rise_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_high_fan_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_high_like_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_high_play_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_high_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_high_topic_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_hot_word_detail_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_hot_word_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_low_fan_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_search_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_topic_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_total_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/billboard/fetch_hot_user_portrait_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_activity_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_activity_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_content_category",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_content_course",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_challenge_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_course",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_music_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_props_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_spot_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_hot_topic_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_material_center_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_material_center_config",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_creator_material_center_related",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_industry_category_config",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_mission_task_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_user_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator/fetch_video_danmaku_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_author_diagnosis",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_analysis_involved_vertical",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_analysis_item_performance",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_analysis_overview",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_audience_others",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_audience_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_danmaku_analysis",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_list_download",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_overview_data",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_play_source",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_search_keyword",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_item_watch_trend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/creator_v2/fetch_live_room_history_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/calculate_cost",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_analyse_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_analyse_graph",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_analyse_overview",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_promotable_item_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_promoted_accounts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_sec_token",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_talent_categories",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_talents_by_category",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_user_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_video_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/fetch_video_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/order_options_action",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/search_live_room",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/search_user",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/search_user_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/douplus/search_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_all_area",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_all_valid_date",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_cycles",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_hot_videos_time_scope",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_initiative_rank_weekly",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_lines",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_radar_chart",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_suggest",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_brand_valid_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_author_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_consume_trend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_consumer_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_creative_duration",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_creative_keyword_items",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_creative_keywords",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_creative_topic",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_interact_trend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_publish_trend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_content_valid_date",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_current_hot_topic",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_compare_users_stable",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_great_item_mile_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_great_user_fans_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_great_user_top_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_similar_users",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_daren_sug_great_user_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_encrypt_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_get_user_sub_word",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_hot_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_hot_trend_word",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_hot_words",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_insight_get_rec",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_insight_recommend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_analysis",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_base",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_filter_options",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_index",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_index_interpret",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_query",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_sug",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_item_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_keyword_valid_date",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_multi_keyword_hot_trend",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_multi_keyword_interpretation",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_relation_word",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_report_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_report_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_topic_query",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_topic_suggest",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/index/fetch_valid_date_for_relation",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_challenge_search_v1",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_challenge_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_challenge_suggest",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_discuss_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_experience_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_general_search_v1",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_general_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_general_search_v3",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_general_search_v4",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_general_search_v5",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_image_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_image_search_v3",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_live_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_live_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_live_search_v4",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_multi_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_music_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_school_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_search_suggest",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_search_suggest_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_user_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_user_search_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_user_search_v3",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_user_search_v4",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_video_search_v1",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_video_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_video_search_v3",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_video_search_v4",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_video_search_v5",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/search/fetch_vision_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/douyin_live_room_ws",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/encrypt_uid_to_sec_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_ai_assistant_suggestion",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_ai_chat",
+"endpoint_cost": 0.0015,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_ai_video_summary",
+"endpoint_cost": 0.0015,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_batch_user_profile_v1",
+"endpoint_cost": 0.03,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_batch_user_profile_v2",
+"endpoint_cost": 0.15,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_billboard_categories",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_billboard_related_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_cartoon_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_challenge_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_city_hot_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_city_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_douyin_web_guest_cookie",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_food_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_game_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_general_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_home_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_hot_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_hot_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_knowledge_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_live_gift_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_live_im_fetch",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_live_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_multi_video",
+"endpoint_cost": 0.05,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_multi_video_high_quality_play_url",
+"endpoint_cost": 0.25,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_multi_video_play_count",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_music_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_one_video_by_share_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_one_video_danmaku",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_one_video_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_product_coupon",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_product_detail",
+"endpoint_cost": 0.05,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_product_review_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_product_review_score",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_product_sku_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_query_user",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_real_time_challenge_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_real_time_rising_hot_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_related_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_search_challenge",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_series_aweme",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_collection_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_collects",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_collects_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_fans_interest",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_fans_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_fans_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_following_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_like_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_live_info_by_uid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_live_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_live_videos_by_room_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_live_videos_by_room_id_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_live_videos_by_sec_uid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_mix_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_post_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_profile_by_short_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_profile_by_uid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_search_result_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_user_search_result_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_billboard",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_channel_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_comment_replies",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_fans_add_count",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_high_quality_play_url",
+"endpoint_cost": 0.005,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_like_portrait",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_play_count",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/fetch_video_search_result",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/generate_ttwid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/generate_wss_xb_signature",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_all_aweme_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_all_sec_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_all_webcast_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_aweme_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_sec_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/get_webcast_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/handler_shorten_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/handler_user_profile",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/handler_user_profile_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/handler_user_profile_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/handler_user_profile_v4",
+"endpoint_cost": 0.003,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/web/webcast_id_2_room_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_commerce_seed_base_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_content_hot_comment_keywords_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_contract_base_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_display_status_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_homepage_videos_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_hot_comment_tokens_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_live_statistics_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_live_watch_distribution_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_order_experience_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_platform_channel_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_side_base_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/author_tags_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/get_sign_image",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/get_xingtu_kolid_by_sec_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/get_xingtu_kolid_by_uid",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/get_xingtu_kolid_by_unique_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_audience_portrait_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_base_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_conversion_ability_analysis_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_convert_video_display_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_cp_info_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_daily_fans_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_data_overview_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_fans_portrait_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_link_struct_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_rec_videos_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_service_price_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_touch_distribution_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_video_performance_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/kol_xingtu_index_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/search_kol_v1",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu/search_kol_v2",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_audience_distribution",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_base_info",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_business_card_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_commerce_spread_info",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_content_hot_keywords",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_convert_ability",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_convert_videos_or_products",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_cp_info",
+"endpoint_cost": 0.004,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_daily_fans",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_daily_link",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_daily_link_score",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_fans_distribution",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_homepage_videos",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_hot_comment_tokens",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_link_info",
+"endpoint_cost": 0.004,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_local_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_market_fields",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_rec_videos_v2",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_show_items",
+"endpoint_cost": 0.0035,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_spread_info",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_spread_videos",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_touch_distribution",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_author_video_distribution",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_content_trend_guide",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_demander_mcn_list",
+"endpoint_cost": 0.005,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_excellent_case_category_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_ip_activity_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_ip_activity_industry_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_ip_activity_list",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_emotion",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_hot_comment_keywords",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_play_count",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_reach_5a_distribution",
+"endpoint_cost": 0.004,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_report_comments",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_report_detail",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_report_th_analysis",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_report_trend",
+"endpoint_cost": 0.003,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_spread_metrics_v2",
+"endpoint_cost": 0.004,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_item_user_distribution_v2",
+"endpoint_cost": 0.004,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_playlet_actor_rank_catalog",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_playlet_actor_rank_list",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_ranking_list_catalog",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_ranking_list_data",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_recommend_for_star_authors",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_resource_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_search_field_options",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_user_profile_qrcode",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_xingtu_kolid_by_sec_user_id",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_xingtu_kolid_by_uid",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/get_xingtu_kolid_by_unique_id",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/multi_get_author_info",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/multi_get_item_stats",
+"endpoint_cost": 0.04,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/search_anchor",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/search_creator",
+"endpoint_cost": 0.002,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/douyin/xingtu_v2/search_toutiao_creator",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_brand_top_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_hot_board_categories",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_hot_board_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_hot_search_person",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_live_top_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_music_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_one_user_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_one_video",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_one_video_by_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_selection_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_shopping_top_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_tag_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_user_hot_post",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_user_live_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_user_post_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_video_comment",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_video_sub_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/fetch_videos_batch",
+"endpoint_cost": 0.04,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/generate_kuaishou_share_link",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_comprehensive",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_image",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_live",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_music",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_tag",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_user_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/app/search_video_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/mp/fetch_video_comment_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_get_user_id",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_home_page_video",
+"endpoint_cost": 0.005,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_kuaishou_hot_list_v1",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_kuaishou_hot_list_v2",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video_by_url",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video_by_url_v2",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video_comment",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video_sub_comment",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_one_video_v2",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_user_collect",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_user_info",
+"endpoint_cost": 0.002,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_user_info_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "5/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_user_live_replay",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/fetch_user_post",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/kuaishou/web/generate_share_short_url",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/calculate_price",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/create_token",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/get_all_endpoints_info",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/get_endpoint_info",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/get_tiered_discount_info",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/get_user_daily_usage",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/tikhub/user/get_user_info",
+"endpoint_cost": 0.0,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "1/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_default_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_home_page",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_hot_words",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_live_history",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_search_channels",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_search_latest",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_search_ordinary",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_user_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_user_search_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_video_by_share_url",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/fetch_video_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_channel_id_to_username",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_channel_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_collection_videos",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_live_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_live_history",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_search_channel_videos",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_user_collections",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_user_profile",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_user_videos",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_video_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_video_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_channels/v2/fetch_video_share_url",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_account_articles",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_account_profile",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_account_services",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_ad",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_detail_h5",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_full",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_stats",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_article_stats_h5",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_comment_replies",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/v2/fetch_related_articles",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_ad",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_comment_list",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_comment_reply_list",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_detail_html",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_detail_json",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_list",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_read_count",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_url",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_article_url_conversion",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_mp_related_articles",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_search_article",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_mp/web/fetch_search_official_account",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_search/v2/fetch_search",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/wechat_search/v2/fetch_search_videos",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_ai_smart_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_home_recommend_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_hot_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_hot_search_brief",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_hot_search_categories",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_search_all",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_status_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_status_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_status_likes",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_status_reposts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_album",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_articles",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_audios",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_followers",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_following",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_info_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_profile_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_super_topics",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_timeline",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_user_videos",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_video_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/app/fetch_video_featured_feed",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/check_allow_comment_with_pic",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_advanced_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_ai_related_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_ai_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_all_groups",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_city_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_entertainment_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_hot_ranking_timeline",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_hot_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_hot_search_index",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_hot_search_summary",
+"endpoint_cost": 0.0015,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_life_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_pic_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_post_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_post_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_post_sub_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_realtime_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_similar_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_social_ranking",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_topic_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_basic_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_fans",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_following",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_home_timeline",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_original_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_recommend_timeline",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_video_collection_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_video_collection_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_user_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_video_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_video_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/fetch_video_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/weibo/web_v2/search_user_posts",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/extract_share_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_note_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_note_info_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_notes_by_topic",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_product_detail ",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_sub_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_topic_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-owned"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_user_id_and_xsec_token",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_user_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_user_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/get_video_note_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/search_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/search_notes_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/search_products",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/search_users",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app/test",
+"endpoint_cost": 0.0,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_creator_hot_inspiration_feed",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_creator_inspiration_feed",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_image_note_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_mixed_note_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_note_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_note_sub_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_notes_detail_batch",
+"endpoint_cost": 0.2,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_product_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_product_recommendations",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_product_review_overview",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_product_reviews",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_topic_feed",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_topic_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_user_faved_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_user_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_user_posted_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/get_video_note_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/search_groups",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/search_images",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/search_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/search_products",
+"endpoint_cost": 0.01,
+"allow_free_credit": 1,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/app_v2/search_users",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_core_data",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_data_summary",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_detail",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_fans_history",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_fans_profile",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_fans_summary",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_filter_options",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_list",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_notes",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_notes_rate",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_notes_v2",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_blogger_similar",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_content_square",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_keyword_daily",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_keyword_related",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_keyword_stat",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_live_blogger_list",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_note_components",
+"endpoint_cost": 0.0,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/pgy/get_note_detail",
+"endpoint_cost": 0.02,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_home_recommend",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_comment_replies",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_id_and_xsec_token",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_info_v4",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_info_v5",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_note_info_v7",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_product_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_user_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_user_notes_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/get_visitor_cookie",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/search_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/search_notes_v3",
+"endpoint_cost": 0.011,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/search_users",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/sign",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web/test",
+"endpoint_cost": 0.0,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_feed_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_feed_notes_v2",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_home_notes_app",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_hot_list",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_search_notes_app",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_sub_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v2/fetch_user_info_app",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "third-party"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_homefeed",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_homefeed_categories",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_hot_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_note_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_note_detail",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_search_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_search_suggest",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_search_users",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_sub_comments",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_trending",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_user_info",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/xiaohongshu/web_v3/fetch_user_notes",
+"endpoint_cost": 0.01,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_ai_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_ai_search_result",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_ai_search_stream",
+"endpoint_cost": 0.005,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_answer_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_article_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_article_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_articles",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_comment_config",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_recommend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_relationship",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_column_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_comment_v5",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_ebook_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_hot_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_hot_recommend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_pin_comments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_pin_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_preset_search",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_question_answers",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_question_detail",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_recommend_followees",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_salt_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_scholar_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_search_recommend",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_search_suggest",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_sub_comment_v5",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_topic_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_answers",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_articles",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_collections",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_follow_collections",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_follow_columns",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_follow_questions",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_follow_topics",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_followees",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_followers",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_included_articles",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_info",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_pins",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_user_segments",
+"endpoint_cost": 0.001,
+"allow_free_credit": 0,
+"allow_discount": 0,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_video_list",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+},
+{
+"endpoint_uri": "/api/v1/zhihu/web/fetch_video_search_v3",
+"endpoint_cost": 0.001,
+"allow_free_credit": 1,
+"allow_discount": 1,
+"rate_limit": "10/second",
+"endpoint_type": "self-operated"
+}
+]
+}

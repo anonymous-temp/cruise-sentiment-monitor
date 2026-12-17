@@ -1,0 +1,12 @@
+# 世纪游轮舆情监测 —— 服务器 crontab（服务器时区 Asia/Shanghai）。安装：deploy/install_cron.sh（只增删本标记段，不动其他任务）
+# BEGIN cruise-monitor
+0 7,17 * * *  /srv/cruise-monitor/app/deploy/jobs.sh cycle
+0 */2 * * *   /srv/cruise-monitor/app/deploy/jobs.sh watch
+30 7 * * *    /srv/cruise-monitor/app/deploy/jobs.sh daily
+30 8 * * *    /srv/cruise-monitor/app/deploy/jobs.sh morning
+0 18 * * *    /srv/cruise-monitor/app/deploy/jobs.sh dynamics
+0 9 * * 1     /srv/cruise-monitor/app/deploy/jobs.sh weekly
+*/10 * * * *  /srv/cruise-monitor/app/deploy/jobs.sh retry
+0 20 * * *    /srv/cruise-monitor/app/deploy/jobs.sh keepalive
+0 21 * * 0    /srv/cruise-monitor/app/deploy/jobs.sh accounts
+# END cruise-monitor

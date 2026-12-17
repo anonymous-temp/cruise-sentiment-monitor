@@ -1,0 +1,49 @@
+# 携程邮轮船舶页（公开点评接口 listComments 的 queryId = shipId）。2026-12-16 由公司页 cruise.ctrip.com/newpackage/company/{id} 扫描 + 网页检索核对得到：
+# 世纪120 美维118 黄金121 华夏(重庆大美)123 长航132 星际133 长江探索(东方皇家)137 总统77 长江行498 重轮526 楚天134。长江壹号不在长航公司页上，船舶页仍在。
+# brand 用 sentinel/config/entities.yaml 的品牌键；总统二号、六号按报告口径计入楚天，七号、八号计入“总统”。新船上架或改名时在这里增删。
+# 页面：https://cruise.ctrip.com/newpackage/poi/{slug}?shipId={ship_id}
+ships:
+  - {ship: 世纪之星, brand: 世纪, ship_id: 7505, slug: century_cruises-centurystar}
+  - {ship: 世纪传奇号, brand: 世纪, ship_id: 817, slug: century_cruises-century_legend}
+  - {ship: 世纪凯歌号, brand: 世纪, ship_id: 938, slug: century_cruises-century_victory}
+  - {ship: 世纪梦想号, brand: 世纪, ship_id: 7631, slug: century_cruises-century_vision}
+  - {ship: 世纪江山如诗, brand: 世纪, ship_id: 1198, slug: century_cruises-centurama_verse}
+  - {ship: 世纪绿洲号, brand: 世纪, ship_id: 949, slug: century_cruises-century_oasis}
+  - {ship: 世纪荣耀号, brand: 世纪, ship_id: 815, slug: century_cruises-century_glory}
+  - {ship: 世纪远航号, brand: 世纪, ship_id: 1184, slug: century_cruises-century_voyage}
+  - {ship: 长江探索号, brand: 长江探索, ship_id: 918, slug: orient_royal_cruise-yangzi_explorer}
+  - {ship: 长江行·揽月, brand: 长江行, ship_id: 7477, slug: vista_cruises-vista_harmony}
+  - {ship: 长江行·极光, brand: 长江行, ship_id: 7582, slug: vista_cruises-vista_aurora}
+  - {ship: 长江七号, brand: 长航, ship_id: 8422, slug: yangtze_shipping-yangtz_7}
+  - {ship: 长江叁号, brand: 长航, ship_id: 927, slug: yangtze_shipping-yangtze_3}
+  - {ship: 长江壹号, brand: 长航, ship_id: 914, slug: yangtze_shipping-yangtze_1}
+  - {ship: 长江贰号, brand: 长航, ship_id: 902, slug: yangtze_shipping-yangtze_2}
+  - {ship: 长江云帆, brand: 重轮, ship_id: 7533, slug: chonglun_jituan_jianjie-chonglun_changjiang_yunfan}
+  - {ship: 美维凯娜, brand: 美维, ship_id: 793, slug: vc-victoria_anna}
+  - {ship: 美维凯悦, brand: 美维, ship_id: 798, slug: vc-victoria_sabrina}
+  - {ship: 美维凯珍, brand: 美维, ship_id: 792, slug: vc-victoria_jenna}
+  - {ship: 美维凯璇, brand: 美维, ship_id: 1471, slug: vc-victoria_isabella}
+  - {ship: 美维凯蒂, brand: 美维, ship_id: 794, slug: vc-victoria_katarina}
+  - {ship: 美维凯蕾, brand: 美维, ship_id: 814, slug: vc-victoria_grace}
+  - {ship: 长江奇迹, brand: 黄金, ship_id: 820, slug: yangtze_gold_cruises-yangtze_miracle_cruise}
+  - {ship: 长江记忆, brand: 黄金, ship_id: 1366, slug: yangtze_gold_cruises-memory_cruise}
+  - {ship: 黄金2号, brand: 黄金, ship_id: 821, slug: yangtze_gold_cruises-gold_2_cruise}
+  - {ship: 黄金3号, brand: 黄金, ship_id: 822, slug: yangtze_gold_cruises-gold_3_cruise}
+  - {ship: 黄金5号, brand: 黄金, ship_id: 823, slug: yangtze_gold_cruises-gold_5_cruise}
+  - {ship: 黄金6号, brand: 黄金, ship_id: 824, slug: yangtze_gold_cruises-gold_6_cruise}
+  - {ship: 黄金8号, brand: 黄金, ship_id: 826, slug: yangtze_gold_cruises-gold_8_cruise}
+  - {ship: 华夏三号, brand: 华夏, ship_id: 922, slug: damei-chinese_goddess_three}
+  - {ship: 华夏二号, brand: 华夏, ship_id: 908, slug: damei-chinese_goddess_two}
+  - {ship: 华夏五号, brand: 华夏, ship_id: 882, slug: damei-chinese_goddess_5}
+  - {ship: 总统二号, brand: 楚天, ship_id: 911, slug: zongtong_cruises-mv_president_2_cruise}
+  - {ship: 总统六号, brand: 楚天, ship_id: 784, slug: zongtong_cruises-mv_president_6_cruise}
+  - {ship: 长江传说号, brand: 楚天, ship_id: 912, slug: b.c.s-yangtze_legend}
+  - {ship: 长江如歌号, brand: 楚天, ship_id: 1499, slug: b.c.s-chang_jiang_ru_ge}
+  - {ship: 长江神话, brand: 楚天, ship_id: 7526, slug: b.c.s-changjiangshenhua}
+  - {ship: 星际水晶号, brand: 星际, ship_id: 909, slug: interstellar_cruise-interstellar_crystal}
+  - {ship: 星际阿波罗号, brand: 星际, ship_id: 921, slug: interstellar_cruise-xing_ji_a_bo_luo}
+  - {ship: 星际雅典娜号, brand: 星际, ship_id: 920, slug: interstellar_cruise-xing_ji_ya_dian_na}
+  - {ship: 星际领航号, brand: 星际, ship_id: 917, slug: interstellar_cruise-xing_ji_ling_hang}
+  - {ship: 长江印象号, brand: 星际, ship_id: 941, slug: interstellar_cruise-yangtza_river_impression}
+  - {ship: 总统七号, brand: 总统, ship_id: 502, slug: zongtong_cruises-president_7}
+  - {ship: 总统八号, brand: 总统, ship_id: 783, slug: zongtong_cruises-mv_president_8_cruise}
