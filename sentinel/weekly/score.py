@@ -60,7 +60,7 @@ def calc(D: WeekData, wk: Week, prev: Week, ev: dict) -> dict:
     import datetime as _dt
     if _dt.date.today().isoformat() <= wk.end and len(nw) < MIN_N_WEEK:
         chg = s_chg = None
-        reasons.append(f"本周尚未结束（数据截至{str(cut.date()) if not pd.isna(cut) else '—'}），携程本周{len(nw)}条，周度变化暂不出分")
+        reasons.append(f"本周尚未结束，携程本周{'暂无世纪点评' if not len(nw) else f'仅{len(nw)}条'}" + (f"，数据截至{cut.month}月{cut.day}日" if not pd.isna(cut) else "") + "，周度变化暂不出分")
     elif pd.isna(cut) or cut < end - pd.Timedelta(days=GRACE):
         chg = s_chg = None
         reasons.append("本周携程点评未采到，周度变化不出分")

@@ -415,7 +415,9 @@ def voices(material: dict) -> dict:
         summ = ok_text(t.get("概述"), 270, pool, [by[i]["text"] for i in ids])
         if not quotes and not summ:
             continue
-        out["议题"].append(dict(名称=name, 倾向=str(t.get("倾向") or "")[:4], ids=ids, 概述=summ, 原话=quotes[:4]))
+        tend = str(t.get("倾向") or "")
+        tend = "渠道推广" if "渠道" in tend or "推广" in tend else next((k for k in ("负面", "分化", "正面", "中性") if k in tend), "")
+        out["议题"].append(dict(名称=name, 倾向=tend, ids=ids, 概述=summ, 原话=quotes[:4]))
     out["内容结构"] = ok_text(j.get("内容结构"), 200, pool, texts)
     out["评论区"] = ok_text(j.get("评论区"), 180, pool, texts)
     out["官方反响"] = ok_text(j.get("官方反响"), 180, pool, texts)

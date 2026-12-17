@@ -136,7 +136,10 @@ def load(asof_sunday: str) -> WeekData:
     ev = _q(sentinel_db(), "select * from events")
     cs = _q(sentinel_db(), "select * from cases")
     wh = _q(sentinel_db(), "select * from watch_hits")
-    runs = _q(collect_db(), "select platform, status, started_at, finished_at, error from runs")
+    runs = _q(collect_db(), "select * from runs")
+    for c in ("platform", "status", "started_at", "finished_at", "error", "rows"):
+        if c not in runs:
+            runs[c] = None
     rules = (yaml.safe_load(open(os.path.join(S, "config", "risk_rules.yaml"), encoding="utf-8")) or {}).get("case_watch") or []
     D = WeekData(W, P, P2, it, ct, ev, cs, wh, runs, names, rules)
     D.ctrip_all = ct_all
@@ -674,7 +677,9 @@ def voice_material(D: WeekData, k_posts=80, k_comments=40, k_ota=40, k_off=10) -
     off = a.account_type.fillna("").str.contains("官方")
     soc = a[a.platform.isin(CONTENT) & ~off]
     posts = soc[soc.source_type == "内容"].sort_values("engagement", ascending=False).head(k_posts)
-    coms = a[a.platform.isin(CONTENT) & (a.source_type == "评论区")].sort_values("likes", ascending=False).head(k_comments)
+    posts_ids = w[(w.brand == SELF) & (w.source_type == "内容")].item_id.tolist()
+    coms = w[w.platform.isin(CONTENT) & (w.source_type == "评论区") & ((w.brand == SELF) | (w.parent_id.isin(posts_ids) if "parent_id" in w else False))]
+    coms = coms[~coms.t.str.contains(NOISE_RX)].sort_values("likes", ascending=False).head(k_comments)   # 世纪帖子下的评论即使没写品牌名也算（漏过“维京性价比更高”的比价评论）
     ota = a[a.platform.isin(OTA)].copy()
     if len(ota):
         ota["_r"] = pd.to_numeric(ota.get("rating_star", ota.rating), errors="coerce").fillna(5)

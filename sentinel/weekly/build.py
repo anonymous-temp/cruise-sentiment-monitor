@@ -72,14 +72,23 @@ def coverage_note(D, V) -> str:
     r = D.runs
     parts = []
     names = {"小红书": "小红书", "抖音": "抖音", "快手": "快手", "微博": "微博", "B站": "B站", "知乎": "知乎", "视频号": "视频号", "微信公众号": "微信公众号"}
-    for ch in V.get("bad_ch") or []:
-        ok = r[(r.platform.str.replace("TikHub·", "", regex=False) == ch) & r.status.isin(["ok_new", "ok_no_new"])] if len(r) else r
-        last = str(ok.started_at.max())[:10] if len(ok) else ""
-        parts.append(f"{ch}接口故障" + (f"，{int(last[5:7])}月{int(last[8:10])}日以后未采到新内容" if last else "，本周未采到"))
+    down = list(V.get("bad_ch") or [])
+    if len(r):                                     # 本周前几天采到、后来接口故障的渠道（如小红书 12-16 起）也要交代
+        rr = r[(r.started_at.fillna("") >= D.W.start) & (r.started_at.fillna("") <= D.W.end + "T23:59:59") & r.platform.str.startswith("TikHub·")]
+        for ch, g in rr.groupby(rr.platform.str.replace("TikHub·", "", regex=False)):
+            g = g.sort_values("started_at")
+            if ch in names and len(g) >= 2 and g.status.iloc[-1] in ("partial", "error") and int(g.rows.fillna(0).iloc[-1]) == 0 and ch not in down:
+                down.append(ch)
+    for ch in down:
+        allr = r[r.platform.str.replace("TikHub·", "", regex=False) == ch].sort_values("started_at") if len(r) else r
+        ok = allr[allr.status.isin(["ok_new", "ok_no_new"]) & (allr.rows.fillna(0) > 0)] if len(allr) else allr
+        after = allr[allr.started_at > ok.started_at.max()] if len(ok) else allr
+        since = str(after.started_at.min())[:10] if len(after) else ""
+        parts.append(f"{ch}接口故障" + (f"，{int(since[5:7])}月{int(since[8:10])}日起未采到新内容" if since else "，本周未采到"))
     w = D.win(D.W)
     me = w[w.brand == DA.SELF]
     if V["comp_flag"]["社交媒体本周已采集"]:
-        zero = [p for p in DA.CONTENT if p in names and p not in (V.get("bad_ch") or []) and not len(me[me.platform == p])]
+        zero = [p for p in DA.CONTENT if p in names and p not in down and not len(me[me.platform == p])]
         if zero:
             parts.append("、".join(zero) + "采集正常，本周未检索到世纪相关内容")
     ota0 = [p for p in ("携程", "同程") if p in (V.get("ok_ch") or []) and not len(me[me.platform == p])]
