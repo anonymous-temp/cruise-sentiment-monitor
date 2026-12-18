@@ -120,7 +120,7 @@ $B/stop.sh ; $B/start.sh                       # 停 / 起（装了 systemd 单�
 export XDG_RUNTIME_DIR=/run/user/$(id -u); systemctl --user status cruise-assistant   # 非交互 ssh 需先设 XDG_RUNTIME_DIR
 tail -f /srv/cruise-monitor/logs/assistant.log
 $B/ask.sh "最近7天世纪游轮有几条负面？"             # 不经 IM 直接问一次（headless；加 --json 看工具调用）
-CRUISE_ROOT=/srv/cruise-monitor/dsh-home/fixture $B/ask.sh "..."   # 用合成测试数据问
+python3 $B/../mcp/fixture.py /srv/cruise-monitor/dsh-home/fixture && CRUISE_ROOT=/srv/cruise-monitor/dsh-home/fixture $B/ask.sh "..."   # 用合成测试数据问（问完删掉 fixture 目录）
 python3 $B/usage.py /srv/cruise-monitor/dsh-home/sessions          # DeepSeek token 用量合计
 ```
 
