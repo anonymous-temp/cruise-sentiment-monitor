@@ -10,12 +10,15 @@ import os
 from collections import Counter
 import re
 import sqlite3
+import sys
 from dataclasses import dataclass, field
 
 import pandas as pd
 import yaml
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if S not in sys.path:
+    sys.path.insert(0, S)
 DATA = os.path.join(S, "data")
 SELF = "世纪"
 COMP = ["长江探索", "长江行", "长航", "重轮", "美维", "黄金", "华夏", "楚天", "星际", "总统"]
@@ -214,10 +217,7 @@ def _avg(g):
 
 
 # 分销/营销内容的识别（2026-12-17：旅行社、分销账号发的“参考价格”“春节航次价格”被当成了消费者声音；Gemini 复审补充特征词）
-SELLER_RX = re.compile(r"参考价|价格表|报价|元/人|/人起|\d{3,}元?起|立减|特价|尾单|秒杀|抢购|下单|报名|预订|预定|订购|咨询(?:热线|电话|请)|私信|私聊|加[vV微]|[vV][xX]|微信号|"
-                       r"客服电话|电话[:：]|热线|联系我|欢迎咨询|名额|余位|团期|班期|出团|代办|旅行社|旅游顾问|航次及价格|航次价格|价格全曝光|船期表|航期|评论区扣|拿行程|"
-                       r"旅游推荐官|旅行推荐官|中老年团|小编|粉丝专享|专享福利|一价全含|一价全包")
-NOISE_RX = re.compile(r"招聘|五险一金|朝九晚五|千元/月|[0-9]千-[0-9]+千|包吃住|诚聘|岗位职责|任职要求")   # 招聘启事等与口碑无关的内容
+from poster import SELLER_RX, NOISE_RX  # noqa: E402  （与简报共用，2026-12-18）
 
 
 def is_seller(x) -> bool:

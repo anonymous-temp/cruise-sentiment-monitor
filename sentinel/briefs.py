@@ -16,6 +16,7 @@ import argparse, datetime as dt, json, os, re, sqlite3, sys
 S = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(S); DATA = os.path.join(S, "data")
 sys.path.insert(0, S)
 import pandas as pd  # noqa: E402
+import poster as PO  # noqa: E402
 
 SELF = "世纪"
 COMP = ["长江探索", "长江行", "长航", "重轮", "美维", "黄金", "华夏", "楚天", "星际", "总统"]
@@ -216,23 +217,28 @@ def excerpt(r, n=220):
     return t[:n]
 
 
+def poster(r):
+    return PO.kind(r.get("author"), r.get("account_type"), excerpt(r, 400))
+
+
 def item_view(r, iid, names, n=220):
-    """交给模型的原帖摘录：只给写作需要的字段（无作者信息）。"""
+    """交给模型的原帖摘录：只给写作需要的字段（不给作者名，只给发帖方类别：品牌官方/分销商/达人/网友/媒体）。"""
     return dict(id=iid, brand=names.get(r.get("primary_brand"), r.get("primary_brand")) if iid.startswith("c") else SELF,
-                platform=r.get("platform"), date=str(r.get("date") or "")[5:10], type=r.get("source_type"), ships=r.get("ships") or "",
+                platform=r.get("platform"), date=str(r.get("date") or "")[5:10], type=r.get("source_type"), ships=r.get("ships") or "", poster=poster(r),
                 engagement=int(r.get("engagement") or 0), rating=None if pd.isna(r.get("rating")) else r.get("rating"),
                 sentiment=r.get("sentiment"), promo=int((r.get("promo") or 0) == 1 or (r.get("brand_event") or 0) == 1), text=excerpt(r, n), url=r.get("url") or "")
 
 
 def comp_candidates(it, names, per=5, cap=40):
-    """竞品原帖候选：每个品牌按“营销/品牌事件优先、再按互动”取前几条，同文去重。"""
+    """竞品原帖候选：每个品牌按“官方号优先、营销/品牌事件其次、再按互动”取前几条，同文去重。"""
     out = []
     for b in COMP:
         g = it[(it.primary_brand == b) & (it.get("dup_of", pd.Series("", index=it.index)).fillna("") == "")] if len(it) else it
         if not len(g):
             continue
-        g = g.assign(_p=((g.get("promo", 0).fillna(0) == 1) | (g.get("brand_event", 0).fillna(0) == 1)).astype(int), _k=g.text.fillna("").str[:40])
-        g = g.sort_values(["_p", "engagement"], ascending=False).drop_duplicates("_k").head(per)
+        g = g.assign(_o=g.get("account_type", pd.Series("", index=g.index)).fillna("").str.contains("官方").astype(int),
+                     _p=((g.get("promo", 0).fillna(0) == 1) | (g.get("brand_event", 0).fillna(0) == 1)).astype(int), _k=g.text.fillna("").str[:40])
+        g = g.sort_values(["_o", "_p", "engagement"], ascending=False).drop_duplicates("_k").head(per)
         out += [item_view(r, f"c{len(out) + i + 1}", names) for i, (_, r) in enumerate(g.iterrows())]
     return out[:cap]
 
@@ -242,6 +248,15 @@ def self_candidates(cen, names, k=6):
         return []
     g = cen[cen.source_type == "内容"].sort_values("engagement", ascending=False).head(k)
     return [item_view(r, f"s{i + 1}", names) for i, (_, r) in enumerate(g.iterrows())]
+
+
+def poster_mix(cen):
+    """世纪相关内容的发帖方构成（与口径行的总条数一致）：分销商推广不算口碑，业务要知道声量里有多少是渠道在发。"""
+    g = cen
+    if not len(g):
+        return {}
+    v = g.apply(lambda r: poster(r.to_dict()), axis=1).value_counts()
+    return {k: int(v[k]) for k in PO.KINDS if v.get(k)}
 
 
 def risk_candidates(cen, names, k=3):
@@ -288,7 +303,8 @@ def morning(asof):
     soc, ota = platform_mix(cen)
     F = dict(kind="morning", asof=asof, window=[since, asof], self=sent_counts(cen), change7=baseline_change(L["c"], len(cen), asof, 2),
              platforms=soc, ota_platforms=ota, risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names),
-             self_items=[], competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
+             self_items=self_candidates(cen, names, 8), self_mix=poster_mix(cen),
+             competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
              hotlist=hotlist(L["c"], since), gaps=gaps(asof, L["fresh"], L["c"]))
     return F
 
@@ -298,7 +314,7 @@ def daily(asof):
     cen = it[brand_mask(it, SELF)] if len(it) else it
     soc, ota = platform_mix(cen)
     F = dict(kind="daily", asof=asof, window=[asof, asof], self=sent_counts(cen), platforms=soc, ota_platforms=ota,
-             risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names, per=4), self_items=self_candidates(cen, names),
+             risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names, per=4), self_items=self_candidates(cen, names), self_mix=poster_mix(cen),
              competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
              ota=ota_today(it), index=index_moves(L["c"], asof), hotlist=hotlist(L["c"], asof), gaps=gaps(asof, L["fresh"], L["c"]))
     return F
@@ -410,8 +426,27 @@ def comp_lines(F, W):
     for c in F["comp_items"]:                 # 模型不可用：只列营销/品牌事件类原帖，每个品牌一条
         if c["promo"] and c["brand"] not in seen:
             seen.add(c["brand"])
-            out.append(f"- **{c['brand']}**：{c['text'][:40]}（{c['platform']} {c['date']}）{md_link('来源', c['url'])}")
+            who = "" if c.get("poster") == "品牌官方" else f"{c.get('poster') or '网友'}发布："
+            out.append(f"- **{c['brand']}**：{who}{c['text'][:40]}（{c['platform']} {c['date']}）{md_link('来源', c['url'])}")
     return out[:5]
+
+
+def self_lines(F, W, fallback=3):
+    """世纪动态：每条句末附平台与互动；一条合写了几条原帖时附“共 N 条”。"""
+    byid = {x["id"]: x for x in F["self_items"]}
+    def tail(d, src):
+        xs = [byid[i] for i in src]
+        if len(xs) > 1:
+            plats = "、".join(dict.fromkeys(x["platform"] for x in xs))
+            return f"（{plats}，共 {len(xs)} 条）"
+        x = xs[0]       # 句中已写了互动数时，句末只附平台
+        said = re.search(rf"互动(?:量|数)?\s*{x['engagement']}(?!\d)", d.replace(",", ""))
+        return f"（{x['platform']}）" if said or not x["engagement"] else f"（{x['platform']}，互动 {x['engagement']:,}）"
+    url = lambda src: next((byid[i]["url"] for i in src if byid[i].get("url")), "")      # 合写时链到第一条有网址的原帖（视频号没有网址）
+    out = [f"- {d['动态']}{tail(d['动态'], d['来源'])}。{md_link('原帖', url(d['来源']))}" for d in W["世纪动态"]]
+    if not out:         # 模型不可用：列互动最高的几条
+        out = [f"- {x['platform']}：{x['text'][:40]}…（互动 {x['engagement']:,}）{md_link('原帖', x['url'])}" for x in F["self_items"][:fallback]]
+    return out
 
 
 def render_morning(F, W):
@@ -422,6 +457,9 @@ def render_morning(F, W):
     rl = risk_lines(F, W)
     if rl:
         L += ["", "**重点舆情**"] + rl
+    sl = self_lines(F, W, fallback=0)
+    if sl:
+        L += ["", "**世纪动态**"] + sl
     cl = comp_lines(F, W)
     if cl:
         L += ["", "**竞品动态**"] + cl
@@ -435,13 +473,7 @@ def render_morning(F, W):
 def render_daily(F, W):
     s = F["self"]
     L = [f"## 世纪游轮每日动态｜{cn_date(F['asof'])}", caliber(F, "今日") + f"，互动 {s['eng']:,}"]
-    byid = {x["id"]: x for x in F["self_items"]}
-    def tail(d, x):     # 句中已写了互动数时，句末只附平台
-        said = re.search(rf"互动(?:量|数)?\s*{x['engagement']}(?!\d)", d.replace(",", ""))
-        return f"（{x['platform']}）" if said else f"（{x['platform']}，互动 {x['engagement']:,}）"
-    sl = [f"- {d['动态']}{tail(d['动态'], byid[d['来源'][0]])}。{md_link('原帖', byid[d['来源'][0]]['url'])}" for d in W["世纪动态"]]
-    if not sl:
-        sl = [f"- {x['platform']}：{x['text'][:40]}…（互动 {x['engagement']:,}）{md_link('原帖', x['url'])}" for x in F["self_items"][:3]]
+    sl = self_lines(F, W)
     if sl:
         L += ["", "**世纪动态**"] + sl
     rl = risk_lines(F, W)
