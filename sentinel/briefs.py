@@ -149,7 +149,7 @@ def index_moves(c, asof):
     import analytics as A
     prim = A.primary_keywords()
     d = q(c, "select date, platform, metric, provider, keyword, brand, value from index_daily where status='ok' and value is not null "
-             "and device in ('all','') and region in ('全国','') and date<=?", (asof,))
+             "and device in ('all','') and region in ('全国','') and date<=? and provider != 'xhs_pgy'", (asof,))   # 小红书指数每周一采一次，只进周报
     out = []
     for b, kw in prim.items():
         x = d[d.keyword == kw]
