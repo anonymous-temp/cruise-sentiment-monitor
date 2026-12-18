@@ -1,0 +1,127 @@
+{
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000002",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-17 02:00:10",
+  "time_stamp": 1797501610,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/Xiaohongshu-PGY-API/get_note_detail_api_v1_xiaohongshu_pgy_get_note_detail_post",
+  "cache_url": "https://example.invalid/cache/pgy_note_detail",
+  "router": "/api/v1/xiaohongshu/pgy/get_note_detail",
+  "params": {
+    "note_id": "6b0000000000000000010001"
+  },
+  "data": {
+    "code": 0,
+    "msg": "成功",
+    "guid": null,
+    "success": true,
+    "data": {
+      "noteId": "6b0000000000000000010001",
+      "noteLink": "https://www.xiaohongshu.com/explore/6b0000000000000000010001?xsec_token=FAKE_XSEC_TOKEN_DETAIL&xsec_source=pc_pgy",
+      "userId": "fake_user_0001",
+      "headPhoto": "https://example.invalid/avatar/1.jpg",
+      "name": "合成用户1",
+      "redId": null,
+      "type": 2,
+      "atUserList": null,
+      "title": "合成笔记1：世纪游轮三峡五天四晚全攻略",
+      "content": "合成正文：本次乘坐世纪游轮世纪远航号游览三峡，餐食丰富且行程安排紧凑，整体体验省心。#世纪游轮[话题]# #三峡游轮[话题]#",
+      "imagesList": [
+        {
+          "fileId": "fake_file_0001",
+          "url": "https://example.invalid/img/1.jpg",
+          "original": "https://example.invalid/img/1_orig.jpg",
+          "width": 1297,
+          "height": 1728,
+          "latitude": null,
+          "longitude": null,
+          "traceId": "fake_trace_0001",
+          "sticker": null,
+          "imageExtraInfo": {
+            "livePhotoVideoId": null,
+            "livePhotoVideoFileId": null,
+            "imageMetadata": "{\"thumbHash\":\"FAKEHASH\",\"RGB\":\"0x808080\"}"
+          }
+        }
+      ],
+      "videoInfo": {
+        "id": "9900000000000000001",
+        "videoKey": "stream/fake/1.mp4",
+        "originVideoKey": "pre_post/fake/1",
+        "meta": {
+          "width": 2560,
+          "height": 1440,
+          "duration": 141,
+          "videoId": "990000000000000001"
+        },
+        "gifKey": "",
+        "videoUrl": "https://example.invalid/video/1.mp4",
+        "gifUrl": "",
+        "videoKeyList": [],
+        "hasFragments": false,
+        "thumbnail": "frame/fake/1.webp",
+        "firstFrame": "frame/fake/1.jpg",
+        "volume": 0.0,
+        "chapters": null,
+        "redGifInfo": null
+      },
+      "time": {
+        "createTime": 1797416785000,
+        "updateTime": 1797420000000,
+        "userUpdateTime": 1797416785000
+      },
+      "createTime": "2026-12-16 18:26",
+      "impNum": 136323,
+      "likeNum": 1348,
+      "favNum": 1194,
+      "cmtNum": 161,
+      "readNum": 21153,
+      "shareNum": 295,
+      "followCnt": 27,
+      "reportBrandUserId": "fake_brand_user_0001",
+      "reportBrandName": "世纪游轮",
+      "featureTags": null,
+      "userInfo": {
+        "nickName": "合成用户1",
+        "avatar": "https://example.invalid/avatar/1.jpg",
+        "userId": "fake_user_0001",
+        "advertiserId": null,
+        "fansNum": 25388,
+        "cooperType": 1,
+        "priceState": 1,
+        "pictureState": 1,
+        "picturePrice": 5500.0,
+        "videoState": 1,
+        "videoPrice": 9500.0,
+        "userType": 2,
+        "operateState": 1,
+        "currentLevel": 2,
+        "location": "北京",
+        "contentTags": [
+          {
+            "taxonomy1Tag": "出行旅游",
+            "taxonomy2Tags": ["城市出行", "旅行"]
+          }
+        ],
+        "featureTags": ["vlog", "测评"],
+        "personalTags": ["家庭"],
+        "gender": "女",
+        "isCollect": false,
+        "clickMidNum": 3030,
+        "interMidNum": 1010,
+        "pictureInCart": null,
+        "videoInCart": null,
+        "kolType": 0,
+        "mengagementNum": 1049,
+        "mEngagementNum": 1049
+      },
+      "compClickData": null,
+      "agentName": null,
+      "recommendedKeywords": null,
+      "contentItemList": null,
+      "goodCaseCollect": false
+    }
+  }
+}

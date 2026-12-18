@@ -1,0 +1,155 @@
+{
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000003",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-17 02:00:12",
+  "time_stamp": 1797501612,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/Xiaohongshu-PGY-API/get_note_comments_api_v1_xiaohongshu_pgy_get_note_comments_post",
+  "cache_url": "https://example.invalid/cache/pgy_note_comments",
+  "router": "/api/v1/xiaohongshu/pgy/get_note_comments",
+  "params": {
+    "note_id": "6b0000000000000000010001"
+  },
+  "data": {
+    "code": 0,
+    "msg": "成功",
+    "guid": null,
+    "success": true,
+    "data": [
+      {
+        "comment": {
+          "id": 900000000000000001,
+          "idStr": "900000000000000001",
+          "createTime": "2026-12-16 20:08",
+          "userId": 800000000000000001,
+          "userIdStr": "800000000000000001",
+          "content": "合成评论1：码头登船衔接很顺畅，沿途三峡风景很好看。",
+          "noteId": 700000000000000001,
+          "noteIdStr": "700000000000000001",
+          "enabled": true,
+          "atUsers": null,
+          "likeCount": 12,
+          "updateTime": "2026-12-16 21:00",
+          "targetCommentId": 0,
+          "subCommentCount": 2
+        },
+        "createTime": 1797422880000,
+        "updateTime": 1797426000000,
+        "l1L2Comments": [
+          {
+            "id": 900000000000000101,
+            "idStr": "900000000000000101",
+            "createTime": "2026-12-16 20:30",
+            "userId": 800000000000000002,
+            "userIdStr": "800000000000000002",
+            "content": "合成回复1：请问船上自助餐种类多吗？",
+            "noteId": 700000000000000001,
+            "noteIdStr": "700000000000000001",
+            "enabled": true,
+            "atUsers": null,
+            "likeCount": 1,
+            "updateTime": "2026-12-16 20:30",
+            "targetCommentId": 900000000000000001,
+            "subCommentCount": 0
+          },
+          {
+            "id": 900000000000000102,
+            "idStr": "900000000000000102",
+            "createTime": "2026-12-16 21:00",
+            "userId": 800000000000000003,
+            "userIdStr": "800000000000000003",
+            "content": "合成回复2：比较丰富，口味清淡老少皆宜。",
+            "noteId": 700000000000000001,
+            "noteIdStr": "700000000000000001",
+            "enabled": true,
+            "atUsers": null,
+            "likeCount": 0,
+            "updateTime": "2026-12-16 21:00",
+            "targetCommentId": 900000000000000101,
+            "subCommentCount": 0
+          }
+        ],
+        "userMap": {
+          "800000000000000001": {
+            "userId": "fake_user_0011",
+            "userNickName": "合成用户11",
+            "imageUrl": "https://example.invalid/avatar/11.jpg",
+            "gender": "FEMALE"
+          },
+          "800000000000000002": {
+            "userId": "fake_user_0012",
+            "userNickName": "合成用户12",
+            "imageUrl": "https://example.invalid/avatar/12.jpg",
+            "gender": "FEMALE"
+          },
+          "800000000000000003": {
+            "userId": "fake_user_0001",
+            "userNickName": "合成用户1",
+            "imageUrl": "https://example.invalid/avatar/1.jpg",
+            "gender": "FEMALE"
+          }
+        }
+      },
+      {
+        "comment": {
+          "id": 900000000000000002,
+          "idStr": "900000000000000002",
+          "createTime": "2026-12-16 22:15",
+          "userId": 800000000000000004,
+          "userIdStr": "800000000000000004",
+          "content": "合成评论2：旺季船票需要提前多久预订比较划算？",
+          "noteId": 700000000000000001,
+          "noteIdStr": "700000000000000001",
+          "enabled": true,
+          "atUsers": null,
+          "likeCount": 5,
+          "updateTime": "2026-12-16 22:15",
+          "targetCommentId": 0,
+          "subCommentCount": 0
+        },
+        "createTime": 1797430500000,
+        "updateTime": 1797430500000,
+        "l1L2Comments": [],
+        "userMap": {
+          "800000000000000004": {
+            "userId": "fake_user_0014",
+            "userNickName": "合成用户14",
+            "imageUrl": "https://example.invalid/avatar/14.jpg",
+            "gender": "MALE"
+          }
+        }
+      },
+      {
+        "comment": {
+          "id": 900000000000000003,
+          "idStr": "900000000000000003",
+          "createTime": "2026-12-17 08:10",
+          "userId": 800000000000000005,
+          "userIdStr": "800000000000000005",
+          "content": "合成评论3：带家里长辈选阳台房确实省心。",
+          "noteId": 700000000000000001,
+          "noteIdStr": "700000000000000001",
+          "enabled": true,
+          "atUsers": null,
+          "likeCount": 3,
+          "updateTime": "2026-12-17 08:10",
+          "targetCommentId": 0,
+          "subCommentCount": 0
+        },
+        "createTime": 1797466200000,
+        "updateTime": 1797466200000,
+        "l1L2Comments": [],
+        "userMap": {
+          "800000000000000005": {
+            "userId": "fake_user_0015",
+            "userNickName": "合成用户15",
+            "imageUrl": "https://example.invalid/avatar/15.jpg",
+            "gender": "UNKNOWN"
+          }
+        }
+      }
+    ]
+  }
+}

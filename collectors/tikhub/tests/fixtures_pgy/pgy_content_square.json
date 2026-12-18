@@ -1,0 +1,176 @@
+{
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000001",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-17 02:00:07",
+  "time_stamp": 1797501607,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/Xiaohongshu-PGY-API/get_content_square_api_v1_xiaohongshu_pgy_get_content_square_post",
+  "cache_url": "https://example.invalid/cache/pgy_content_square",
+  "router": "/api/v1/xiaohongshu/pgy/get_content_square",
+  "params": {
+    "biz_type": 1,
+    "page_num": 1,
+    "page_size": 34,
+    "search_word": "世纪游轮,三峡游轮",
+    "order_by": "",
+    "date_range": 7
+  },
+  "data": {
+    "code": 0,
+    "msg": "成功",
+    "success": true,
+    "data": {
+      "noteList": [
+        {
+          "noteInfo": {
+            "cmtNum": 157,
+            "videoUrl": "https://example.invalid/video/1.mp4",
+            "title": "合成笔记1：世纪游轮三峡五天四晚全攻略",
+            "noteType": 2,
+            "likeNum": 1338,
+            "videoDuration": 141,
+            "hotContentCollect": false,
+            "goodNoteTypeList": ["互动高潜笔记"],
+            "noteImages": [
+              {
+                "imageWidth": 1297,
+                "imageHeight": 1728,
+                "imageUrl": "https://example.invalid/img/1.jpg"
+              }
+            ],
+            "noteLink": "https://www.xiaohongshu.com/explore/6b0000000000000000010001?xsec_token=FAKE_XSEC_TOKEN_1&xsec_source=pc_pgy",
+            "bizType": 0,
+            "readNum": 19883,
+            "bindType": 1,
+            "isAdNote": 1,
+            "noteId": "6b0000000000000000010001",
+            "notePublishTime": "2026-12-16 18:26:25",
+            "favNum": 1189
+          },
+          "userInfo": {
+            "fansNum": 25419,
+            "currentLevel": 2,
+            "userType": 2,
+            "nickName": "合成用户1",
+            "avatar": "https://example.invalid/avatar/1.jpg",
+            "userId": "fake_user_0001"
+          }
+        },
+        {
+          "noteInfo": {
+            "cmtNum": 15,
+            "videoUrl": "https://example.invalid/video/2.mp4",
+            "title": "合成笔记2：三峡游轮避雷退款经历记录",
+            "noteType": 2,
+            "likeNum": 1261,
+            "videoDuration": 153,
+            "hotContentCollect": false,
+            "goodNoteTypeList": ["种草高潜笔记", "互动高潜笔记"],
+            "noteImages": [
+              {
+                "imageWidth": 2880,
+                "imageHeight": 3840,
+                "imageUrl": "https://example.invalid/img/2.jpg"
+              }
+            ],
+            "noteLink": "https://www.xiaohongshu.com/explore/6b0000000000000000010002?xsec_token=FAKE_XSEC_TOKEN_2&xsec_source=pc_pgy",
+            "bizType": 0,
+            "readNum": 3966,
+            "bindType": 1,
+            "isAdNote": 0,
+            "noteId": "6b0000000000000000010002",
+            "notePublishTime": "2026-12-16 20:41:16",
+            "favNum": 1040
+          },
+          "userInfo": {
+            "fansNum": 96681,
+            "currentLevel": 2,
+            "userType": 2,
+            "nickName": "合成用户2",
+            "avatar": "https://example.invalid/avatar/2.jpg",
+            "userId": "fake_user_0002"
+          }
+        },
+        {
+          "noteInfo": {
+            "cmtNum": 72,
+            "videoUrl": "",
+            "title": "合成笔记3：美维游轮长江三峡出游体验",
+            "noteType": 1,
+            "likeNum": 820,
+            "videoDuration": 0,
+            "hotContentCollect": false,
+            "goodNoteTypeList": ["互动高潜笔记"],
+            "noteImages": [
+              {
+                "imageWidth": 1080,
+                "imageHeight": 1440,
+                "imageUrl": "https://example.invalid/img/3.jpg"
+              }
+            ],
+            "noteLink": "https://www.xiaohongshu.com/explore/6b0000000000000000010003?xsec_token=FAKE_XSEC_TOKEN_3&xsec_source=pc_pgy",
+            "bizType": 0,
+            "readNum": 12276,
+            "bindType": 1,
+            "isAdNote": 0,
+            "noteId": "6b0000000000000000010003",
+            "notePublishTime": "2026-12-15 19:03:25",
+            "favNum": 1118
+          },
+          "userInfo": {
+            "fansNum": 15200,
+            "currentLevel": 2,
+            "userType": 2,
+            "nickName": "合成用户3",
+            "avatar": "https://example.invalid/avatar/3.jpg",
+            "userId": "fake_user_0003"
+          }
+        },
+        {
+          "noteInfo": {
+            "cmtNum": 0,
+            "videoUrl": "",
+            "title": "合成笔记4：周末宅家日常随笔",
+            "noteType": 1,
+            "likeNum": 45,
+            "videoDuration": 0,
+            "hotContentCollect": false,
+            "goodNoteTypeList": [],
+            "noteImages": [
+              {
+                "imageWidth": 1080,
+                "imageHeight": 1080,
+                "imageUrl": "https://example.invalid/img/4.jpg"
+              }
+            ],
+            "noteLink": "https://www.xiaohongshu.com/explore/6b0000000000000000010004?xsec_token=FAKE_XSEC_TOKEN_4&xsec_source=pc_pgy",
+            "bizType": 0,
+            "readNum": 520,
+            "bindType": 0,
+            "isAdNote": 0,
+            "noteId": "6b0000000000000000010004",
+            "notePublishTime": "2026-12-15 10:00:00",
+            "favNum": 12
+          },
+          "userInfo": {
+            "fansNum": 1200,
+            "currentLevel": 1,
+            "userType": 1,
+            "nickName": "合成用户4",
+            "avatar": "https://example.invalid/avatar/4.jpg",
+            "userId": "fake_user_0004"
+          }
+        }
+      ],
+      "total": 4,
+      "pageInfoDto": {
+        "totalPage": 1,
+        "pageNum": 1,
+        "pageSize": 34,
+        "total": 4
+      }
+    }
+  }
+}

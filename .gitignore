@@ -132,3 +132,6 @@ collectors/index/outbox/
 !collectors/tikhub/tests/fixtures/*.json
 !assistant/dsh/persona.md
 !assistant/wecom-im/package.json
+# 2026-12-18：服务必需文件曾被上面的 *.md / *.json 规则挡掉
+!assistant/dsh/analyst.md
+!collectors/tikhub/tests/fixtures_pgy/*.json

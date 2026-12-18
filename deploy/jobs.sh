@@ -40,6 +40,13 @@ pipeline() {   # 合并 → 引擎 → 预警/工单（每次有新数据后立�
   flock -u 8
 }
 
+housekeep() {   # 过程文件保留期（2026-12-18）：任务日志与待发目录 30 天，dsh 写报告留下的过程会话 7 天；舆情助手的会话不动
+  find "${CRUISE_LOGS:?}" -maxdepth 1 -type f -name '*-20[0-9][0-9]*.log' -mtime +30 -delete
+  [ -d "${CRUISE_ROOT:?}/sentinel/outbox" ] && find "${CRUISE_ROOT:?}/sentinel/outbox" -maxdepth 1 -type f -mtime +30 -delete
+  [ -d "${CRUISE_BASE:?}/dsh-home/sessions" ] && find "${CRUISE_BASE:?}/dsh-home/sessions" -mindepth 1 -path '*workdir-report*' \( -type f -mtime +7 -o -type d -empty \) -delete
+  return 0
+}
+
 TIKHUB="collectors/tikhub/run_tikhub.py"
 case "$JOB" in
   cycle)
@@ -67,7 +74,8 @@ case "$JOB" in
     }
     for prov in ${CRUISE_INDEX_PROVIDERS//,/ }; do step "index_$prov" "$PY" collectors/index/run_index.py crawl --provider "$prov" --days 14; done
     pipeline
-    data_lock && { step analytics "$PY" sentinel/analytics.py --asof "$(date +%F)"; step dashboard "$PY" sentinel/build_dashboard.py; flock -u 8; } ;;
+    data_lock && { step analytics "$PY" sentinel/analytics.py --asof "$(date +%F)"; step dashboard "$PY" sentinel/build_dashboard.py; flock -u 8; }
+    step housekeep housekeep ;;
   morning)   step brief_morning "$PY" sentinel/briefs.py morning --send --ai ;;
   dynamics)  step brief_daily "$PY" sentinel/briefs.py daily --send --ai ;;
   weekly)    data_lock && { step brief_weekly "$PY" sentinel/briefs.py weekly --send --ai; flock -u 8; } ;;

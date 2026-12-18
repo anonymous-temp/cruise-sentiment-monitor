@@ -1,0 +1,80 @@
+{
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000007",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-17 02:00:20",
+  "time_stamp": 1797501620,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/Weibo-Web-V2-API/fetch_topic_search_api_v1_weibo_web_v2_fetch_topic_search_get",
+  "cache_url": "https://example.invalid/cache/weibo_topic_search",
+  "router": "/api/v1/weibo/web_v2/fetch_topic_search",
+  "params": {
+    "query": "世纪游轮",
+    "page": "1"
+  },
+  "data": {
+    "parsed_data": {
+      "items": [
+        {
+          "topic": {
+            "name": "#世纪游轮#",
+            "name_plain": "世纪游轮",
+            "url": "https://s.weibo.com/weibo/%23%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE%23"
+          },
+          "cover": {
+            "thumb": "https://example.invalid/weibo/cover_1_thumb.jpg",
+            "large": "https://example.invalid/weibo/cover_1_large.jpg"
+          },
+          "desc": "合成话题描述：世纪游轮",
+          "discuss_count": 12000,
+          "read_count": 51835000
+        },
+        {
+          "topic": {
+            "name": "#合成话题世纪游轮之旅#",
+            "name_plain": "合成话题世纪游轮之旅",
+            "url": "https://s.weibo.com/weibo?q=%23%E5%90%88%E6%88%90%E8%AF%9D%E9%A2%98%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE%E4%B9%8B%E6%97%85%23"
+          },
+          "cover": {
+            "thumb": "https://example.invalid/weibo/cover_2_thumb.jpg",
+            "large": "https://example.invalid/weibo/cover_2_large.jpg"
+          },
+          "desc": null,
+          "discuss_count": 156000,
+          "read_count": 49618000
+        },
+        {
+          "topic": {
+            "name": "#合成话题世纪游轮开航季#",
+            "name_plain": "合成话题世纪游轮开航季",
+            "url": "https://s.weibo.com/weibo?q=%23%E5%90%88%E6%88%90%E8%AF%9D%E9%A2%98%E4%B8%96%E7%BA%AA%E6%B8%B8%E8%BD%AE%E5%BC%80%E8%88%AA%E5%AD%A3%23"
+          },
+          "cover": {
+            "thumb": "https://example.invalid/weibo/cover_3_thumb.jpg",
+            "large": "https://example.invalid/weibo/cover_3_large.jpg"
+          },
+          "desc": null,
+          "discuss_count": 33000,
+          "read_count": 62004000
+        },
+        {
+          "topic": {
+            "name": "#合成话题三峡游轮美食季#",
+            "name_plain": "合成话题三峡游轮美食季",
+            "url": "https://s.weibo.com/weibo?q=%23%E5%90%88%E6%88%90%E8%AF%9D%E9%A2%98%E4%B8%89%E5%B3%A1%E6%B8%B8%E8%BD%AE%E7%BE%8E%E9%A3%9F%E5%AD%A3%23"
+          },
+          "cover": {
+            "thumb": "https://example.invalid/weibo/cover_4_thumb.jpg",
+            "large": "https://example.invalid/weibo/cover_4_large.jpg"
+          },
+          "desc": "合成话题描述：长江沿线游轮旅行",
+          "discuss_count": 15000,
+          "read_count": 27758000
+        }
+      ],
+      "count": 4,
+      "parse_success": true
+    }
+  }
+}

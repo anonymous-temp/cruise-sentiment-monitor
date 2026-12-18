@@ -1,0 +1,58 @@
+{
+  "code": 200,
+  "request_id": "00000000-0000-0000-0000-000000000006",
+  "message": "Request successful. This request will incur a charge.",
+  "message_zh": "请求成功，本次请求将被计费。",
+  "time": "2026-12-17 02:00:18",
+  "time_stamp": 1797501618,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://api.tikhub.io/#/Xiaohongshu-Web-V3-API/fetch_search_suggest_api_v1_xiaohongshu_web_v3_fetch_search_suggest_get",
+  "cache_url": "https://example.invalid/cache/xhs_search_suggest",
+  "router": "/api/v1/xiaohongshu/web_v3/fetch_search_suggest",
+  "params": {
+    "keyword": "世纪游轮"
+  },
+  "data": {
+    "ok": true,
+    "status": 200,
+    "success": true,
+    "msg": "成功",
+    "code": 1000,
+    "data": {
+      "search_cpl_id": "fake_cpl_id_0001",
+      "word_request_id": "fake_word_req_0001",
+      "sug_items": [
+        {
+          "text": "世纪游轮宜昌到重庆",
+          "highlight_flags": [true, true, true, true, false, false, false, false, false],
+          "search_type": "notes",
+          "type": "top_note"
+        },
+        {
+          "text": "世纪游轮三峡游轮攻略",
+          "highlight_flags": [true, true, true, true, false, false, false, false, false, false],
+          "search_type": "notes",
+          "type": "top_note"
+        },
+        {
+          "text": "世纪游轮餐食评价",
+          "highlight_flags": [true, true, true, true, false, false, false, false],
+          "search_type": "notes",
+          "type": "top_note"
+        },
+        {
+          "text": "世纪游轮哪个好",
+          "highlight_flags": [true, true, true, true, false, false, false],
+          "search_type": "notes",
+          "type": "top_note"
+        },
+        {
+          "text": "世纪游轮房型选择",
+          "highlight_flags": [true, true, true, true, false, false, false, false],
+          "search_type": "notes",
+          "type": "top_note"
+        }
+      ]
+    }
+  }
+}
