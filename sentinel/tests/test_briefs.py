@@ -209,6 +209,7 @@ def test_poster_kind():
     assert PO.kind("某某带你玩游轮", "达人", "") == "达人"
     assert PO.kind("路人甲", "普通用户", "会员价3999元/人起，私信咨询") == "分销商"   # 正文在卖货
     assert PO.kind("路人甲", "普通用户", "早上在甲板看日出") == "网友"
+    assert PO.kind("路人乙", "普通用户", "八点半办理离船，预定的包车准时到了") == "网友"     # 游记里的“预定”不算在卖
 
 
 def test_morning_poster_and_self_section(dbs):
@@ -238,4 +239,56 @@ def test_writer_distributor_not_brand_action(dbs):
     out = W.compose({"self": F["self"]}, F["risks"], F["comp_items"], F["self_items"], [], {"美维", "重轮"},
                     chat=lambda system, user, **k: calls.append(system) or (fixed if system == W.PROOF else draft))
     assert calls == [W.SYSTEM, W.PROOF]
+    out = W.compose({"self": F["self"]}, F["risks"], F["comp_items"], F["self_items"], [], {"美维", "重轮"},
+                    chat=lambda system, user, **k: {"草稿": fixed} if system == W.PROOF else draft)       # 校对稿多包了一层也能用
+    assert out["要点"] == ["世纪昨日以来口碑平稳"]
     assert out["要点"] == ["世纪昨日以来口碑平稳"] and out["竞品动态"][0]["动态"] == "分销商挂出重轮冬季航次"
+
+
+def test_writer_wants_analysis_not_activity(dbs):
+    """2026-12-18 业主：世纪动态要写“说了什么、说明什么”，不能写“网友分享了……”；同类竞品动作可以跨品牌合成一条。"""
+    import brief_writer as W
+    F = B.morning("2026-12-16")
+    s1 = F["self_items"][0]["id"]
+    c = {x["brand"]: x["id"] for x in F["comp_items"]}
+    draft = {"要点": [], "重点舆情": [], "AI解读": "",
+             "世纪动态": [{"动态": "网友分享船上日出与红叶内容", "来源": [s1]},
+                          {"动态": "游客内容以风景旅拍为主，未涉及服务和餐饮评价", "来源": [s1]}],
+             "竞品动态": [{"品牌": ["美维", "重轮"], "动态": "美维官方与重轮分销商同时推冬季航次", "来源": [c["美维"], c["重轮"]]}]}
+    out = W.compose({"self": F["self"]}, F["risks"], F["comp_items"], F["self_items"], [], {"美维", "重轮"}, chat=lambda s, u, **k: None if s == W.PROOF else draft)
+    assert [x["动态"] for x in out["世纪动态"]] == ["游客内容以风景旅拍为主，未涉及服务和餐饮评价"]
+    assert out["竞品动态"][0]["品牌"] == "美维、重轮"
+    md = B.render_morning(F, out)
+    assert "**美维、重轮**：" in md and "共 2 条" in md
+
+
+def test_self_items_carry_comments(dbs):
+    con = sqlite3.connect(dbs / "sentinel.db")
+    rows = [dict(_row(50, "2026-12-16", "", platform="抖音", source="评论区", eng=0, parent_id="i3", likes=5), text="票价多少？"),
+            dict(_row(51, "2026-12-16", "世纪", platform="抖音", source="评论区", eng=0, parent_id="zz", likes=2), text="船上餐饮一般")]
+    old = pd.read_sql("select * from items", con)
+    pd.concat([old, pd.DataFrame(rows)]).to_sql("items", con, index=False, if_exists="replace")
+    con.close()
+    F = B.morning("2026-12-16")
+    top = next(x for x in F["self_items"] if x["engagement"] == 900)
+    assert any("票价多少" in t for t in top["评论区"])                     # 帖子下的评论（未写品牌名也算）
+    assert any("船上餐饮一般" in x["text"] for x in F["self_comments"])     # 不挂在候选帖下的世纪评论
+
+
+def test_writer_repairs_rejected_items(dbs):
+    """没通过校验的条目带原因退回模型改一次（2026-12-18：超字数的分析句被整条丢掉）。"""
+    import brief_writer as W
+    F = B.morning("2026-12-16")
+    s1 = F["self_items"][0]["id"]
+    long = "游客内容以风景旅拍为主" + "，" .join(["未涉及服务和餐饮评价"] * 8)
+    draft = {"要点": [], "重点舆情": [], "竞品动态": [], "AI解读": "", "世纪动态": [{"动态": long, "来源": [s1]}]}
+    fixed = dict(draft, 世纪动态=[{"动态": "游客内容以风景旅拍为主，未涉及服务和餐饮评价", "来源": [s1]}])
+    seen = []
+    def chat(system, user, **k):
+        if system == W.REPAIR:
+            seen.append(json.loads(user)["未通过"])
+            return fixed
+        return None if system == W.PROOF else draft
+    out = W.compose({"self": F["self"]}, F["risks"], F["comp_items"], F["self_items"], [], {"美维", "重轮"}, chat=chat)
+    assert "超过70字" in seen[0][0]["原因"]
+    assert [x["动态"] for x in out["世纪动态"]] == ["游客内容以风景旅拍为主，未涉及服务和餐饮评价"]

@@ -243,11 +243,34 @@ def comp_candidates(it, names, per=5, cap=40):
     return out[:cap]
 
 
-def self_candidates(cen, names, k=6):
+def _likes(df):
+    return pd.to_numeric(df.get("likes", pd.Series(0, index=df.index)), errors="coerce").fillna(0)
+
+
+def self_candidates(cen, names, k=12, it=None):
+    """世纪原帖候选（带正文与帖子下的评论）：2026-12-18 业主要分析“说了什么、说明什么”，只给标题写不出来，评论区的提问和吐槽是重点。"""
     if not len(cen):
         return []
     g = cen[cen.source_type == "内容"].sort_values("engagement", ascending=False).head(k)
-    return [item_view(r, f"s{i + 1}", names) for i, (_, r) in enumerate(g.iterrows())]
+    com = it[it.source_type == "评论区"] if it is not None and len(it) and "parent_id" in it else None
+    out = []
+    for i, (_, r) in enumerate(g.iterrows()):
+        v = item_view(r, f"s{i + 1}", names, 360)
+        if com is not None:
+            cm = com[com.parent_id == r.item_id]
+            v["评论区"] = [excerpt(x, 80) for _, x in cm.assign(_l=_likes(cm)).sort_values("_l", ascending=False).head(4).iterrows()]
+        out.append(v)
+    return out
+
+
+def self_comments(cen, self_items, k=8):
+    """不挂在候选原帖下的世纪相关评论（按点赞），只作分析材料，不作来源。"""
+    c = cen[cen.source_type == "评论区"] if len(cen) else cen
+    if not len(c):
+        return []
+    shown = {t for x in self_items for t in x.get("评论区", [])}
+    c = c.assign(_l=_likes(c)).sort_values("_l", ascending=False)
+    return [dict(platform=r["platform"], likes=int(r["_l"]), text=t) for _, r in c.iterrows() if (t := excerpt(r, 100)) not in shown][:k]
 
 
 def poster_mix(cen):
@@ -303,7 +326,7 @@ def morning(asof):
     soc, ota = platform_mix(cen)
     F = dict(kind="morning", asof=asof, window=[since, asof], self=sent_counts(cen), change7=baseline_change(L["c"], len(cen), asof, 2),
              platforms=soc, ota_platforms=ota, risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names),
-             self_items=self_candidates(cen, names, 8), self_mix=poster_mix(cen),
+             self_items=(si := self_candidates(cen, names, it=it)), self_comments=self_comments(cen, si), self_mix=poster_mix(cen),
              competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
              hotlist=hotlist(L["c"], since), gaps=gaps(asof, L["fresh"], L["c"]))
     return F
@@ -314,7 +337,7 @@ def daily(asof):
     cen = it[brand_mask(it, SELF)] if len(it) else it
     soc, ota = platform_mix(cen)
     F = dict(kind="daily", asof=asof, window=[asof, asof], self=sent_counts(cen), platforms=soc, ota_platforms=ota,
-             risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names, per=4), self_items=self_candidates(cen, names), self_mix=poster_mix(cen),
+             risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names, per=4), self_items=(si := self_candidates(cen, names, it=it)), self_comments=self_comments(cen, si), self_mix=poster_mix(cen),
              competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
              ota=ota_today(it), index=index_moves(L["c"], asof), hotlist=hotlist(L["c"], asof), gaps=gaps(asof, L["fresh"], L["c"]))
     return F
@@ -418,8 +441,9 @@ def comp_lines(F, W):
     byid = {c["id"]: c for c in F["comp_items"]}
     out = []
     for c in W["竞品动态"]:
-        src = byid[c["来源"][0]]
-        out.append(f"- **{c['品牌']}**：{c['动态']}（{src['platform']} {src['date']}）。" + md_link("来源", src["url"]))
+        xs = [byid[i] for i in c["来源"]]
+        tail = f"（{xs[0]['platform']} {xs[0]['date']}）" if len(xs) == 1 else f"（{'、'.join(dict.fromkeys(x['platform'] for x in xs))}，共 {len(xs)} 条）"
+        out.append(f"- **{c['品牌']}**：{c['动态']}{tail}。" + md_link("来源", next((x["url"] for x in xs if x.get("url")), "")))
     if out:
         return out
     seen = set()
