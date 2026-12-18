@@ -3,8 +3,7 @@
 0 7,17 * * *  /srv/cruise-monitor/app/deploy/jobs.sh cycle
 0 */2 * * *   /srv/cruise-monitor/app/deploy/jobs.sh watch
 30 7 * * *    /srv/cruise-monitor/app/deploy/jobs.sh daily
-30 8 * * *    /srv/cruise-monitor/app/deploy/jobs.sh morning
-0 18 * * *    /srv/cruise-monitor/app/deploy/jobs.sh dynamics
+0 9 * * *     /srv/cruise-monitor/app/deploy/jobs.sh dynamics
 0 9 * * 1     /srv/cruise-monitor/app/deploy/jobs.sh weekly
 */10 * * * *  /srv/cruise-monitor/app/deploy/jobs.sh retry
 0 20 * * *    /srv/cruise-monitor/app/deploy/jobs.sh keepalive

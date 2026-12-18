@@ -1,6 +1,6 @@
 # 冠达世纪游轮 舆情与竞品监测服务
 
-服务部署在服务器上长期运行：定时采集社媒与 OTA 点评，识别品牌、船名、情感和风险，发预警，每天出晨报和每日动态，每周一出周报。
+服务部署在服务器上长期运行：定时采集社媒与 OTA 点评，识别品牌、船名、情感和风险，发预警，每天 09:00 出每日动态，每周一 09:00 出周报。
 分析与写作由服务器上的 dsh（DeepSeek Harness 0.3）完成；程序只负责计算数字、校验 dsh 写出的内容、排版和推送。
 
 本仓库只放代码、规则配置和配置模板，不含采集数据、报告产出、日志和任何密钥。
@@ -14,7 +14,7 @@
 | `collectors/index/` | 百度指数、抖音指数日度数据（见 `collectors/index/README.md`） |
 | `collectors/ext/` | 各渠道数据合并入引擎（`merge_ext.py`） |
 | `sentinel/` | 监测引擎：品牌/船名识别、情感与负面分类、风险分级、事件归并、预警与工单（`engine.py`、`workflow.py`、`watch.py`），看板数据（`analytics.py`、`build_dashboard.py`），企业微信推送（`push.py`） |
-| `sentinel/briefs.py`、`brief_writer.py`、`poster.py` | 晨报与每日动态：程序整理事实和原帖，dsh 写初稿、校对、按校验意见修改，程序逐项校验；`poster.py` 区分品牌官方、分销商、达人、网友 |
+| `sentinel/briefs.py`、`brief_writer.py`、`poster.py` | 每日动态：程序整理事实和原帖，dsh 写初稿、校对、按校验意见修改，程序逐项校验；`poster.py` 区分品牌官方、分销商、达人、网友 |
 | `sentinel/weekly/` | 周报（Word + 企业微信摘要）：数据汇总、口碑评分与归因、问题编号、舆情内容分析、图表与排版 |
 | `sentinel/config/` | 实体库、负面分类体系、风险规则、品牌事实库、传播节点、业务口径（YAML） |
 | `assistant/` | dsh 配置与入口：企业微信里的舆情助手（只读数据工具），以及报告用的分析引擎 `bin/analyze.sh`（见 `assistant/README.md`） |
@@ -27,7 +27,7 @@
 部署、定时任务和推送去向见 `deploy/README.md`。手动运行：
 
 ```bash
-python3 sentinel/briefs.py morning --ai            # 晨报（不加 --send 只生成不推送）；daily = 每日动态
+python3 sentinel/briefs.py daily --ai              # 每日动态（不加 --send 只生成不推送）
 python3 sentinel/briefs.py weekly --ai             # 上一周周报 Word 与企业微信摘要；--send 推送
 python3 sentinel/engine.py run --asof YYYY-MM-DD   # 分类、风险判定、事件归并
 python3 sentinel/workflow.py cases --status 待分配  # 工单查询

@@ -68,11 +68,14 @@ def test_morning(dbs):
 def test_daily(dbs):
     out = B.build("daily", "2026-12-16")
     F, md = out["facts"], out["md"]
-    assert F["self"]["n"] == 3 and F["self_items"][0]["engagement"] == 900
+    assert F["window"] == ["2026-12-15", "2026-12-16"]        # 2026-12-18 起晨报并入每日动态：09:00 发，覆盖昨天以来
+    assert F["self"]["n"] == 4 and F["self_items"][0]["engagement"] == 900
     mw = next(c for c in F["comp_items"] if c["brand"].startswith("美维"))
     assert mw["promo"] == 1 and mw["poster"] == "品牌官方"
     assert {o["platform"] for o in F["ota"]} == {"同程"}
-    assert "世纪动态" in md and "竞品动态" in md and "交易平台新评价" in md
+    assert "世纪游轮每日动态" in md and "晨报" not in md
+    for sec in ("今日要点", "重点舆情", "竞品动态", "交易平台新评价", "热榜"):
+        assert sec in md, sec
 
 
 def test_writer_validates_model_output(dbs):

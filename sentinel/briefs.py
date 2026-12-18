@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""晨报 / 每日动态 / 周报：从监测库生成企业微信消息（markdown）与结构化事实（JSON），可直接推送。
+"""每日动态 / 周报：从监测库生成企业微信消息（markdown）与结构化事实（JSON），可直接推送。
 
-  python3 sentinel/briefs.py morning --asof 2026-12-16 [--format md|json] [--send] [--ai]
-  python3 sentinel/briefs.py daily   --asof 2026-12-16 ...
+  python3 sentinel/briefs.py daily   --asof 2026-12-16 [--format md|json] [--send] [--ai]
   python3 sentinel/briefs.py weekly  --asof 2026-12-14 ...      # asof = 周日；--send 时附上周报 docx
 
-- 晨报（每天 08:30）：昨天以来世纪的负面与风险、需要处理的工单、竞品要点、热榜命中、数据缺口。
-- 每日动态（每天 18:00）：今天世纪与竞品的内容动态、营销动作、交易平台新评价、指数变化、热榜。
-- 周报（每周一 09:00）：本周 vs 上周的声量/情感/问题结构、一级二级事件、竞品对比、数据完整性，并附 Word 周报。
+- 每日动态（每天 09:00，一天一份）：昨天以来世纪的要点、重点舆情、世纪动态、竞品动态、交易平台新评价、搜索热度、热榜。
+  2026-12-18 业主：晨报和每日动态合成一份，叫“每日动态”；morning 作为 daily 的旧名保留。
+- 周报（每周一 09:00）：本周 vs 上周的声量/情感/问题结构、一级二级事件、竞品对比，并附 Word 周报。
 所有数字都由数据库计算；--ai 时追加 DeepSeek 写的 2–3 句解读，解读里出现数据中没有的数字会被整段丢弃。
 渠道未采到时写“未采到”，不写“无新增”。
 """
@@ -319,28 +318,21 @@ def ota_today(it):
     return sorted(rows, key=lambda r: -r["n"])
 
 
-def morning(asof):
+def daily(asof):
+    """每日动态：昨天 00:00 起到生成时（09:00）的全部内容。"""
     A = pd.Timestamp(asof); since = (A - pd.Timedelta(days=1)).date().isoformat()
     L = load(since, asof); it, names = L["it"], display_names()
     cen = it[brand_mask(it, SELF)] if len(it) else it
     soc, ota = platform_mix(cen)
-    F = dict(kind="morning", asof=asof, window=[since, asof], self=sent_counts(cen), change7=baseline_change(L["c"], len(cen), asof, 2),
+    F = dict(kind="daily", asof=asof, window=[since, asof], self=sent_counts(cen), change7=baseline_change(L["c"], len(cen), asof, 2),
              platforms=soc, ota_platforms=ota, risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names),
              self_items=(si := self_candidates(cen, names, it=it)), self_comments=self_comments(cen, si), self_mix=poster_mix(cen),
              competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
-             hotlist=hotlist(L["c"], since), gaps=gaps(asof, L["fresh"], L["c"]))
+             ota=ota_today(it), index=index_moves(L["c"], asof), hotlist=hotlist(L["c"], since), gaps=gaps(asof, L["fresh"], L["c"]))
     return F
 
 
-def daily(asof):
-    L = load(asof, asof); it, names = L["it"], display_names()
-    cen = it[brand_mask(it, SELF)] if len(it) else it
-    soc, ota = platform_mix(cen)
-    F = dict(kind="daily", asof=asof, window=[asof, asof], self=sent_counts(cen), platforms=soc, ota_platforms=ota,
-             risks=risk_candidates(cen, names, 3), comp_items=comp_candidates(it, names, per=4), self_items=(si := self_candidates(cen, names, it=it)), self_comments=self_comments(cen, si), self_mix=poster_mix(cen),
-             competitors=[{k: v for k, v in c.items() if k != "highlights"} for c in comp_summary(it, names)],
-             ota=ota_today(it), index=index_moves(L["c"], asof), hotlist=hotlist(L["c"], asof), gaps=gaps(asof, L["fresh"], L["c"]))
-    return F
+morning = daily      # 旧名
 
 
 def first_collect_date(c):
@@ -473,9 +465,9 @@ def self_lines(F, W, fallback=3):
     return out
 
 
-def render_morning(F, W):
+def render_daily(F, W):
     s = F["self"]
-    L = [f"## 世纪游轮舆情晨报｜{cn_date(F['asof'])}", caliber(F, f"{int(F['window'][0][5:7])}月{int(F['window'][0][8:])}日以来")]
+    L = [f"## 世纪游轮每日动态｜{cn_date(F['asof'])}", caliber(F, f"{int(F['window'][0][5:7])}月{int(F['window'][0][8:])}日以来")]
     pts = W["要点"] or [f"世纪昨日以来相关内容 {s['n']} 条，负面 {s['neg']} 条" + ("，详见重点舆情" if F["risks"] else "，口碑平稳") + "。"]
     L += ["", "**今日要点**"] + [f"{i}. {t}" for i, t in enumerate(pts, 1)]
     rl = risk_lines(F, W)
@@ -484,25 +476,6 @@ def render_morning(F, W):
     sl = self_lines(F, W, fallback=0)
     if sl:
         L += ["", "**世纪动态**"] + sl
-    cl = comp_lines(F, W)
-    if cl:
-        L += ["", "**竞品动态**"] + cl
-    if F.get("hotlist"):
-        L += ["", "**热榜**"] + [f"- {h['platform']}{h['board'] or ''} 第 {int(h['rank'])} 位：{h['word']}" for h in F["hotlist"][:3]]
-    if W["AI解读"]:
-        L += ["", f"**AI 解读**：{W['AI解读']}"]
-    return "\n".join(L)
-
-
-def render_daily(F, W):
-    s = F["self"]
-    L = [f"## 世纪游轮每日动态｜{cn_date(F['asof'])}", caliber(F, "今日") + f"，互动 {s['eng']:,}"]
-    sl = self_lines(F, W)
-    if sl:
-        L += ["", "**世纪动态**"] + sl
-    rl = risk_lines(F, W)
-    if rl:
-        L += ["", "**负面与风险**"] + rl
     cl = comp_lines(F, W)
     if cl:
         L += ["", "**竞品动态**"] + cl
@@ -517,6 +490,9 @@ def render_daily(F, W):
     if W["AI解读"]:
         L += ["", f"**AI 解读**：{W['AI解读']}"]
     return "\n".join(L)
+
+
+render_morning = render_daily     # 旧名
 
 
 def render(F, ai_text=""):
@@ -645,14 +621,15 @@ EMPTY_W = {"要点": [], "重点舆情": [], "竞品动态": [], "世纪动态":
 
 
 def build(kind, asof, ai=False):
-    F = {"morning": morning, "daily": daily, "weekly": weekly}[kind](asof)
+    kind = "daily" if kind == "morning" else kind
+    F = {"daily": daily, "weekly": weekly}[kind](asof)
     if kind == "weekly":
         txt = ai_commentary(F) if ai else ""
         return dict(md=render(F, txt), facts=F, ai=bool(txt))
     import brief_writer as BW
     W = BW.compose({k: v for k, v in F.items() if k not in ("risks", "comp_items", "self_items", "gaps")}, F["risks"], F["comp_items"], F["self_items"],
                    comparisons(F), {display_names().get(b, b) for b in COMP}) if ai else dict(EMPTY_W)
-    md = render_morning(F, W) if kind == "morning" else render_daily(F, W)
+    md = render_daily(F, W)
     return dict(md=md, facts=F, writer=W, ai=any(W.values()))
 
 
@@ -660,7 +637,7 @@ def gap_notice(kind, asof, F):
     """数据缺口发运维群，不进业务简报（2026-12-16 业主要求业务版不写内部表述）。"""
     if not F.get("gaps"):
         return ""
-    return f"【数据缺口】{ {'morning': '晨报', 'daily': '每日动态', 'weekly': '周报'}[kind]} {asof[5:]}：" + "；".join(f"{g['channel']}（{g['reason']}）" for g in F["gaps"])
+    return f"【数据缺口】{ {'morning': '每日动态', 'daily': '每日动态', 'weekly': '周报'}[kind]} {asof[5:]}：" + "；".join(f"{g['channel']}（{g['reason']}）" for g in F["gaps"])
 
 
 def weekly_report(asof, ai=True):
@@ -683,7 +660,7 @@ def _engine_report(a, asof):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["morning", "daily", "weekly"])
-    ap.add_argument("--asof", default=None, help="默认：晨报/动态=今天，周报=最近的周日")
+    ap.add_argument("--asof", default=None, help="默认：每日动态=今天，周报=最近的周日")
     ap.add_argument("--format", choices=["md", "json"], default="md")
     ap.add_argument("--send", action="store_true"); ap.add_argument("--group", default="business")
     ap.add_argument("--ai", action="store_true", help="追加 DeepSeek 解读（数字不在数据里会被丢弃）")

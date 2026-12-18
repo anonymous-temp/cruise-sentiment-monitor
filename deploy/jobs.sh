@@ -5,8 +5,7 @@
 #   jobs.sh cycle      每天 07:00、17:00：TikHub 一档（本品牌+风险词+船名搜索）、热榜、传播追踪 → 合并 → 引擎 → 预警/工单
 #   jobs.sh watch      每 2 小时：只看热榜 + 已有一/二级事件的传播追踪（无事件时追踪不花钱；热榜约 0.0055 美元/次）→ 合并 → 引擎 → 预警
 #   jobs.sh daily      每天 07:30：携程公开点评、OTA 登录采集、TikHub 二三档（竞品/行业）、官方账号、指数 → 合并 → 引擎 → 预警 → 看板数据
-#   jobs.sh morning    每天 08:30：晨报（推业务群）
-#   jobs.sh dynamics   每天 18:00：每日动态（推业务群）
+#   jobs.sh dynamics   每天 09:00：每日动态（推业务群；2026-12-18 起晨报并入，一天一份）
 #   jobs.sh weekly     每周一 09:00：周报 markdown + Word 附件（推业务群）
 #   jobs.sh retry      每 10 分钟：重试未送达的预警，超时升级
 #   jobs.sh keepalive  每天 20:00：OTA 会话保活（快过期提前推二维码）
@@ -76,7 +75,6 @@ case "$JOB" in
     pipeline
     data_lock && { step analytics "$PY" sentinel/analytics.py --asof "$(date +%F)"; step dashboard "$PY" sentinel/build_dashboard.py; flock -u 8; }
     step housekeep housekeep ;;
-  morning)   step brief_morning "$PY" sentinel/briefs.py morning --send --ai ;;
   dynamics)  step brief_daily "$PY" sentinel/briefs.py daily --send --ai ;;
   weekly)    data_lock && { step brief_weekly "$PY" sentinel/briefs.py weekly --send --ai; flock -u 8; } ;;
   retry)     step retry "$PY" sentinel/workflow.py retry ;;
